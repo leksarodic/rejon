@@ -120,7 +120,7 @@
     if (/(kontakt|telefon|email|e mail|adresa|flight permissions|dgca|cad)/.test(q)) {
       return {
         text: 'Direktorat civilnog vazduhoplovstva: Skadarska 23, 11000 Beograd; tel. +381 11 292 7000; e-mail dgca@cad.gov.rs.\n\nOdobrenja leta i UAS: flight-permissions@cad.gov.rs; tel. +381 11 292 7016, 292 7019, 292 7047; radni dani 07:30–15:30.\n\nHitno: 112. CAD nije hitna služba.',
-        links: [link('https://cad.gov.rs', 'cad.gov.rs'), link('mailto:flight-permissions@cad.gov.rs', 'flight-permissions@'), link('vodic.html#kontakti', 'Svi kontakti')],
+        links: [link('https://cad.gov.rs', 'cad.gov.rs'), link('mailto:flight-permissions@cad.gov.rs', 'flight-permissions@cad.gov.rs'), link('vodic.html#kontakti', 'Svi kontakti')],
       };
     }
 
@@ -155,7 +155,7 @@
     if (/(prijav.*let|odobrenje.*let|odobrenje za let|alokacij.*prostor|flight permissions)/.test(q)) {
       return {
         text: 'Za let koji traži odobrenje obrati se Direktoratu: flight-permissions@cad.gov.rs, tel. +381 11 292 7016, 292 7019, 292 7047, radni dani 07:30–15:30. Za alokaciju vazdušnog prostora zahtev se podnosi jedinici za upravljanje vazdušnim prostorom u okviru SMATSA-e.\n\nDo 2027. odobrenje i alokacija traže se za let iznad 100 m, blizinu aerodroma, uslovno zabranjene zone i druge posebne letove. Od 2027. osnovna visina je 120 m, a geo-zone i pravila su u vodiču.',
-        links: [link('mailto:flight-permissions@cad.gov.rs', 'flight-permissions@'), link('vodic.html#let', 'Kada treba odobrenje'), link('vodic.html#zone-2027', 'Geo-zone')],
+        links: [link('mailto:flight-permissions@cad.gov.rs', 'flight-permissions@cad.gov.rs'), link('vodic.html#let', 'Kada treba odobrenje'), link('vodic.html#zone-2027', 'Geo-zone')],
       };
     }
 
