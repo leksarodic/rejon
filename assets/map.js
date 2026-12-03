@@ -50,12 +50,12 @@
   function pointToLayer(feature, latlng) {
     const layer = feature.properties.layer;
     if (layer === 'airport') {
-      return L.circleMarker(latlng, {radius: 4.5, color: '#14514E', weight: 2, fillColor: '#FBFCF8', fillOpacity: 1});
+      return L.circleMarker(latlng, {radius: 5.5, color: '#0B3B39', weight: 2.4, fillColor: '#FFFFFF', fillOpacity: 1, className: 'map-dot'});
     }
     if (layer === 'airspace') {
-      return L.circleMarker(latlng, {radius: 3.5, color: '#536B6F', weight: 1, fillColor: '#FBFCF8', fillOpacity: 1, dashArray: '2 2'});
+      return L.circleMarker(latlng, {radius: 4.2, color: '#0B3B39', weight: 1.8, fillColor: '#FFFFFF', fillOpacity: .96, dashArray: '2 2', className: 'map-dot'});
     }
-    return L.circleMarker(latlng, {radius: 3, color: '#536B6F', weight: 1, fillColor: '#FBFCF8', fillOpacity: 1});
+    return L.circleMarker(latlng, {radius: 4.2, color: '#0B3B39', weight: 1.8, fillColor: '#FFFFFF', fillOpacity: 1, className: 'map-dot'});
   }
 
   function popupFor(p) {
@@ -75,8 +75,9 @@
 
   data.features.forEach(feature => {
     const p = feature.properties;
+    const isPoint = feature.geometry.type === 'Point' || feature.geometry.type === 'MultiPoint';
     const layer = L.geoJSON(feature, {
-      style: () => styleFor(p.layer),
+      style: isPoint ? undefined : () => styleFor(p.layer),
       pointToLayer
     });
     layer.bindPopup(popupFor(p));
