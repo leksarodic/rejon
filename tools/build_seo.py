@@ -436,8 +436,8 @@ def build_comments_policy() -> str:
 
 def build_wiki_page() -> str:
     canonical = f"{BASE}/vodic.html"
-    title = "Dronovi u Srbiji: pravila, 250 g, registracija i kontakti | Rejon"
-    description = "Mali vodič kroz srpska pravila za dronove: šta važi ispod 250 g, kategorije 1–4, upis, 100 m/500 m/30 m, kontakti CAD-a i promene od 1. marta 2027."
+    title = "Dronovi u Srbiji i EU: pravila, 250 g, registracija i kontakti | Rejon"
+    description = "Mali vodič kroz srpska pravila za dronove i putovanje u EU: 250 g, kategorije, upis, 100/120 m, kontakti CAD-a, EASA pravila i promene od 1. marta 2027."
     faq = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -461,6 +461,11 @@ def build_wiki_page() -> str:
                 "@type": "Question",
                 "name": "Kome da se obratim za odobrenje leta drona?",
                 "acceptedAnswer": {"@type": "Answer", "text": "Za odobrenja i UAS pitanja koristi flight-permissions@cad.gov.rs ili telefone +381 11 292 7016, 292 7019 i 292 7047, radnim danima 07:30–15:30. Opšti kontakt Direktorata je dgca@cad.gov.rs, +381 11 292 7000."},
+            },
+            {
+                "@type": "Question",
+                "name": "Šta mi treba za let dronom u EU?",
+                "acceptedAnswer": {"@type": "Answer", "text": "U EASA prostoru važe evropska pravila: registracija operatera, vidljiv ID na dronu, remote ID gde je propisan, 120 m, VLOS i provera geo-zona. Kao nerezident registruješ se kod nacionalne vazduhoplovne vlasti prve EASA države u kojoj letiš; ta registracija važi i u drugim EASA državama."},
             },
             {
                 "@type": "Question",
@@ -488,6 +493,7 @@ def build_wiki_page() -> str:
       <a href="#let">Osnovna pravila leta</a>
       <a href="#od-2027">Šta važi od 2027.</a>
       <a href="#zone-2027">Geo-zone od 2027.</a>
+      <a href="#eu">Putovanje u EU</a>
       <a href="#izvori">Izvori</a>
     </aside>
     <article class="wiki">
@@ -620,6 +626,28 @@ def build_wiki_page() -> str:
         </table>
       </section>
 
+      <section id="eu">
+        <h2>Putovanje u EU i inostranstvo</h2>
+        <p>Kada pređeš granicu, letiš po pravilima države u kojoj se let odvija. U EU/EASA prostoru važi evropski okvir za dronove; srpska pravila i registracija nisu automatski zamena za njega.</p>
+        <h3>EASA prostor</h3>
+        <p>EASA pravila primenjuju se u 27 država EU i na Islandu, u Lihtenštajnu, Norveškoj i Švajcarskoj. Registracija operatera iz države prebivališta važi u celom EASA prostoru; ID mora biti vidljiv na dronu, a gde je propisano i u daljinskoj identifikaciji. Sertifikati daljinskih pilota izdati u jednoj EASA državi priznaju se u drugima.</p>
+        <h3>Ako dolaziš iz Srbije</h3>
+        <p>Srbija nije EASA država. Prema EASA uputstvu, nerezident se registruje kod nacionalne vazduhoplovne vlasti prve EASA države u kojoj namerava da leti. Ta registracija i sertifikat zatim važe u ostatku EASA prostora. Srpska registracija ili sertifikat se ne pretvaraju automatski u EASA dokument — proveri pre puta.</p>
+        <h3>Osnovno u EU otvorenoj kategoriji</h3>
+        <ul>
+          <li>Leti do 120 m, u vidnom polju i ne iznad okupljenih ljudi; poštuj potkategorije A1/A2/A3 i klase C0–C4.</li>
+          <li>Registracija operatera je potrebna za dron od 250 g ili više, za udar iznad 80 J ili za dron sa kamerom/senzorom za podatke o ličnosti.</li>
+          <li>Proveri geo-zone i nacionalnu vazduhoplovnu vlast; neke države traže dodatnu prijavu ili dozvolu.</li>
+          <li>Van EASA prostora važe nacionalna pravila; EASA ID i sertifikat nisu automatski priznati.</li>
+        </ul>
+        <div class="callout">
+          <strong>Ne pretpostavljaj da važi srpsko pravilo.</strong>
+          <p>Pre puta proveri EASA vodič, stranicu o putovanju sa dronom i nacionalnu vazduhoplovnu vlast države u koju ideš. Pravila o baterijama u avionu, osiguranju i prijavi leta mogu se razlikovati.</p>
+        </div>
+        <p><a href="https://www.easa.europa.eu/en/light/topics/guide-drone-operators" target="_blank" rel="noopener">EASA — Guide for drone operators</a><br>
+        <a href="https://www.easa.europa.eu/en/light/topics/travelling-drones" target="_blank" rel="noopener">EASA — Travelling with drones</a></p>
+      </section>
+
       <section id="izvori">
         <h2>Izvori i napomena</h2>
         <p>Podaci su provereni 3. decembra 2026. Propisi se menjaju; pre leta proveri zvanične izvore i svoj konkretan slučaj. Ovo nije pravni savet.</p>
@@ -630,6 +658,8 @@ def build_wiki_page() -> str:
           <a href="https://lexarhiva.rs/propisi/zakon-o-izmenama-i-dopunama-zakona-o-vazdusnom-saobracaju-19-2025/clan-4" target="_blank" rel="noopener">Zakon o vazdušnom saobraćaju, član 10a (19/2025)</a>
           <a href="https://cad.gov.rs/strana/23311/bespilotni-vazduhoplovi-dronovi" target="_blank" rel="noopener">CAD — bespilotni vazduhoplovi</a>
           <a href="https://cad.gov.rs/strana/34981/Contacts-and-Working-Hours" target="_blank" rel="noopener">CAD — kontakti i radno vreme</a>
+          <a href="https://www.easa.europa.eu/en/light/topics/guide-drone-operators" target="_blank" rel="noopener">EASA — Guide for drone operators</a>
+          <a href="https://www.easa.europa.eu/en/light/topics/travelling-drones" target="_blank" rel="noopener">EASA — Travelling with drones</a>
         </div>
         <p class="wiki-note">Ako primetiš grešku ili zastareo podatak, otvori komentar na stranici pitanja ili pošalji ispravku kroz GitHub. Za hitno stanje u vazduhu ne koristi komentare — pozovi 112.</p>
       </section>

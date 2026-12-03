@@ -96,6 +96,13 @@
     }
     if (/^(hvala|thanks|thank you)\b/.test(q)) return {text: 'Nema na čemu. Ako želiš, mogu da nađem još pitanja iz iste oblasti.', links: []};
 
+    if (/(\beu\b|easa|inostranstv|putovanj|travel|abroad|evrop)/.test(q)) {
+      return {
+        text: 'U EU/EASA prostoru važe evropska pravila: registracija operatera, vidljiv ID na dronu, remote ID gde je propisan, do 120 m, VLOS, A1/A2/A3 i provera geo-zona. EASA prostor čine 27 država EU plus Island, Lihtenštajn, Norveška i Švajcarska.\n\nSrbija nije EASA država: kao nerezident registruješ se kod nacionalne vazduhoplovne vlasti prve EASA države u kojoj letiš; ta registracija važi i dalje. Srpska registracija/sertifikat se ne pretvaraju automatski u EASA dokument.',
+        links: [link('https://www.easa.europa.eu/en/light/topics/guide-drone-operators', 'EASA vodič'), link('https://www.easa.europa.eu/en/light/topics/travelling-drones', 'EASA: putovanje'), link('vodic.html#eu', 'Vodič: EU')],
+      };
+    }
+
     const qnum = q.match(/(?:pitanje|pitanja)\s*(\d{1,3})/);
     if (qnum) {
       const doc = docs.find(d => d.kind === 'question' && d.qid === Number(qnum[1]));

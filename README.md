@@ -14,7 +14,7 @@ Mali, nezavisan projekat za vežbanje provere znanja o upravljanju bespilotnim v
 - Pitanja sa kombinacijama prikazuju tvrdnje `a–h` i ponuđene kombinacije, kao u izvornom dokumentu.
 - **142 statičke stranice pitanja** za SEO, indeks pitanja, sitemap i robots.txt.
 - **Interaktivna mapa** uslovno zabranjenih zona, aerodroma, 5 km i 1,5 km krugova i CTR zona iz KMZ izdanja 11.10.2021.
-- **Mali vodič** kroz srpska pravila: ispod 250 g, kategorije, upis, osnovna ograničenja, kontakti CAD-a i promene od 1. marta 2027.
+- **Mali vodič** kroz srpska pravila: ispod 250 g, kategorije, upis, osnovna ograničenja, kontakti CAD-a, promene od 1. marta 2027. i putovanje sa dronom u EU/EASA prostor.
 - **Lokalni asistent**: pretraga kroz pitanja, vodič i kontakte, bez servera i bez slanja upita. Nije generativni LLM i ne preuzima model.
 - **Pauza**: mala canvas igra „Leti između zona“. Otvara se linkom „Pauza“ u footeru ili kucanjem `dron` na početnoj.
 - Diskusija po pitanju preko GitHub Discussions (giscus), sa GitHub nalogom kao jedinim identitetom.
