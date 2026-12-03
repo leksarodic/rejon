@@ -468,7 +468,9 @@ kbd{font-family:var(--display);font-size:11px;font-weight:600;border:1px solid v
 .crumbs span{color:var(--muted)}
 .page-head{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:20px}
 .page-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.page-head h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch}
+.page-head h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch;text-wrap:balance}
+.page-head h1.long{font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.05;max-width:34ch}
+.page-head h1.xlong{font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.1;max-width:38ch}
 .page-head .stem{margin-top:14px;font-size:1.02rem;line-height:1.55;color:var(--ink-2);max-width:70ch}
 .page-intro{font-size:.86rem;color:var(--muted);line-height:1.6;margin-top:8px;max-width:68ch}
 .answer-block{margin-top:4px}
@@ -556,6 +558,8 @@ kbd{font-family:var(--display);font-size:11px;font-weight:600;border:1px solid v
   .comments-head{display:block}
   .comments-head p{margin-top:3px}
   .page-head h1{font-size:clamp(2rem,8vw,3rem)}
+  .page-head h1.long{font-size:clamp(1.35rem,4.2vw,1.8rem);line-height:1.08}
+  .page-head h1.xlong{font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.12}
 }
 a.nav-btn{text-decoration:none;display:inline-flex;align-items:center}
 [hidden]{display:none!important}

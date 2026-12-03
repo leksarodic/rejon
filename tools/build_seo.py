@@ -163,6 +163,8 @@ def question_page(q: dict, prev_q: dict | None, next_q: dict | None, similar: li
     qid = q["id"]
     num = f"{qid:03d}"
     title_short = shorten(q["prompt"].rstrip(","), 78).rstrip(":")
+    prompt_class = "xlong" if len(q["prompt"]) > 300 else "long" if len(q["prompt"]) > 180 else ""
+    prompt_class_attr = f' class="{prompt_class}"' if prompt_class else ""
     correct = answer_text(q)
     is_combo = q.get("type") == "combo" and q.get("statements")
     accepted = f"Tačna kombinacija: {q.get('key', correct)}. {q['explanation']}" if is_combo else f"{correct}. {q['explanation']}"
@@ -243,7 +245,7 @@ def question_page(q: dict, prev_q: dict | None, next_q: dict | None, similar: li
       <span class="badge">ref. {esc(q['ref'])}</span>
       {'<span class="badge orange">kombinacija</span>' if is_combo else ''}
     </div>
-    <h1>{esc(q['prompt'])}</h1>
+    <h1{prompt_class_attr}>{esc(q['prompt'])}</h1>
   </header>
   <section class="answer-block" aria-label="Ponuđeni odgovori">
     {statements}

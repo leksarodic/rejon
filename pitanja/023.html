@@ -487,7 +487,9 @@ kbd{font-family:var(--display);font-size:11px;font-weight:600;border:1px solid v
 .crumbs span{color:var(--muted)}
 .page-head{border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:20px}
 .page-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.page-head h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch}
+.page-head h1{font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch;text-wrap:balance}
+.page-head h1.long{font-size:clamp(1.55rem,3.2vw,2.3rem);line-height:1.05;max-width:34ch}
+.page-head h1.xlong{font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.1;max-width:38ch}
 .page-head .stem{margin-top:14px;font-size:1.02rem;line-height:1.55;color:var(--ink-2);max-width:70ch}
 .page-intro{font-size:.86rem;color:var(--muted);line-height:1.6;margin-top:8px;max-width:68ch}
 .answer-block{margin-top:4px}
@@ -575,6 +577,8 @@ kbd{font-family:var(--display);font-size:11px;font-weight:600;border:1px solid v
   .comments-head{display:block}
   .comments-head p{margin-top:3px}
   .page-head h1{font-size:clamp(2rem,8vw,3rem)}
+  .page-head h1.long{font-size:clamp(1.35rem,4.2vw,1.8rem);line-height:1.08}
+  .page-head h1.xlong{font-size:clamp(1.15rem,3.6vw,1.45rem);line-height:1.12}
 }
 a.nav-btn{text-decoration:none;display:inline-flex;align-items:center}
 [hidden]{display:none!important}
@@ -812,6 +816,7 @@ body.game-open{overflow:hidden}
 }
 .map-country-label{font-family:var(--display);font-size:19px;font-weight:600;line-height:1;color:var(--teal-deep);text-align:center;text-shadow:0 1px 0 #F7FAF4,1px 0 0 #F7FAF4,-1px 0 0 #F7FAF4;pointer-events:none;white-space:nowrap}
 .map-country-label.region{font-family:var(--body);font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.leaflet-attribution-flag{display:none!important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "QAPage", "mainEntity": {"@type": "Question", "name": "U kom dokumentu se publikuju podaci o aerodromima i referentnoj tački aerodroma?", "text": "U kom dokumentu se publikuju podaci o aerodromima i referentnoj tački aerodroma?", "answerCount": 4, "acceptedAnswer": {"@type": "Answer", "text": "AIP. Podaci o aerodromima i ARP-u publikuju se u AIP-u (Aeronautical Information Publication)."}, "suggestedAnswer": [{"@type": "Answer", "text": "Pravilniku o bespilotnim vazduhoplovima"}, {"@type": "Answer", "text": "AIC"}, {"@type": "Answer", "text": "Zakonu o vazdušnom saobraćaj"}]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Rejon", "item": "https://leksarodic.github.io/dron/"}, {"@type": "ListItem", "position": 2, "name": "Indeks pitanja", "item": "https://leksarodic.github.io/dron/pitanja/"}, {"@type": "ListItem", "position": 3, "name": "Pitanje 023", "item": "https://leksarodic.github.io/dron/pitanja/023.html"}]}</script>
