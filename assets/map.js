@@ -94,7 +94,6 @@
   else map.setView([44.05, 20.8], 7);
 
   countryLabel(44.28, 20.68, 'Srbija', '');
-  countryLabel(42.62, 20.88, 'Kosovo i Metohija', 'region');
 
   layerOrder.forEach(key => {
     if (defaultLayers.has(key)) groups[key].addTo(map);
