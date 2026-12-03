@@ -402,7 +402,7 @@ def build_comments_policy() -> str:
     status = (
         "Komentari su trenutno zatvoreni dok se GitHub Discussions ne poveže."
         if not COMMENTS.get("enabled")
-        else "Komentari su otvoreni kroz GitHub Discussions."
+        else "Komentari su povezani sa GitHub Discussions. Ako se ne prikažu, potrebna je jednokratna instalacija giscus aplikacije."
     )
     return f"""{head(title, description, canonical)}
 <body>

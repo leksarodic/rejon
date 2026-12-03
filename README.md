@@ -77,11 +77,13 @@ Komentari su namerno **strogi i bez anonimnog pristupa**:
 - moderacija, brisanje, zaključavanje i prijava zloupotrebe ostaju na GitHub-u;
 - giscus se učitava tek kada korisnik klikne „Učitaj komentare“, pa se GitHub ne poziva bez odluke korisnika.
 
-Komentari su podrazumevano **zatvoreni** dok se ne poveže repozitorijum. Postupak:
+Komentari su **povezani** sa repozitorijumom `leksarodic/dron`, kategorija `Q&A`. Ostaje jednokratna instalacija **giscus** aplikacije na repo; bez nje panel prikazuje link za instalaciju umesto iframe-a.
+
+Postupak za novi repo:
 
 1. Repozitorijum mora biti javan.
 2. Uključi **Discussions** u repozitorijumu.
-3. Instaliraj **giscus** na repozitorijum.
+3. Instaliraj **giscus** na repozitorijum: [github.com/apps/giscus/installations/new](https://github.com/apps/giscus/installations/new).
 4. Otvori [giscus.app](https://giscus.app), unesi repozitorijum i izaberi kategoriju `Q&A`.
 5. Iz stranice kopiraj `data-repo-id` i `data-category-id`.
 6. U `site.config.json` postavi:

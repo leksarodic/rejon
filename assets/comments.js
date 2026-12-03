@@ -33,6 +33,29 @@
     if (note) note.textContent = 'Bez anonimnog pristupa. Komentari se vezuju za GitHub nalog.';
   }
 
+  function setupNeeded() {
+    if (button) button.hidden = true;
+    if (holder) {
+      const box = document.createElement('div');
+      box.className = 'comments-disabled';
+      const strong = document.createElement('strong');
+      strong.textContent = 'Ostaje jedna instalacija.';
+      box.appendChild(strong);
+      box.appendChild(document.createTextNode(' Komentari su povezani sa GitHub Discussions, ali giscus aplikacija još nije instalirana na repo. '));
+      const install = document.createElement('a');
+      install.href = 'https://github.com/apps/giscus/installations/new';
+      install.target = '_blank';
+      install.rel = 'noopener';
+      install.textContent = 'Instaliraj giscus';
+      box.appendChild(install);
+      box.appendChild(document.createTextNode('. Posle instalacije osveži stranicu. '));
+      box.appendChild(policyLink());
+      box.appendChild(document.createTextNode('.'));
+      holder.replaceChildren(box);
+    }
+    if (note) note.textContent = 'Giscus se učitava samo posle instalacije aplikacije.';
+  }
+
   if (!cfg || !cfg.enabled) {
     disabled('Kada se GitHub Discussions poveže, ovde će se pojaviti diskusija za ovo pitanje.');
     return;
@@ -48,7 +71,7 @@
     accept.addEventListener('change', function () { button.disabled = !accept.checked; });
   }
 
-  button.addEventListener('click', function () {
+  function loadGiscus() {
     button.disabled = true;
     button.textContent = 'Učitavam komentare…';
     const s = document.createElement('script');
@@ -66,9 +89,19 @@
     s.setAttribute('data-emit-metadata', '0');
     s.setAttribute('data-input-position', 'top');
     s.setAttribute('data-theme', 'light');
-    s.setAttribute('data-lang', 'sr');
+    s.setAttribute('data-lang', 'en');
     s.setAttribute('data-loading', 'lazy');
     holder.replaceChildren(s);
     button.hidden = true;
+  }
+
+  button.addEventListener('click', function () {
+    button.disabled = true;
+    button.textContent = 'Proveravam…';
+    const api = `https://giscus.app/api/discussions?repo=${encodeURIComponent(cfg.repo)}&term=${encodeURIComponent(term)}&category=${encodeURIComponent(cfg.category || 'Q&A')}&number=0&strict=true&first=1`;
+    fetch(api).then((response) => {
+      if (response.status === 403) setupNeeded();
+      else loadGiscus();
+    }).catch(() => loadGiscus());
   });
 })();

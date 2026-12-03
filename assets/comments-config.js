@@ -1,7 +1,7 @@
 window.DRON_COMMENTS = {
-  "enabled": false,
+  "enabled": true,
   "repo": "leksarodic/dron",
-  "repoId": "",
+  "repoId": "R_kgDOWFZBxg",
   "category": "Q&A",
-  "categoryId": ""
+  "categoryId": "DIC_kwDOWFZBxs4DMkUw"
 };
