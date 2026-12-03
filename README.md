@@ -136,7 +136,7 @@ python3 -m http.server 8080
 | Putanja | Namena |
 | --- | --- |
 | `index.html` | Glavna SPA stranica: kviz, baza, statistika. |
-| `pitanja/` | 142 statičke stranice pitanja + indeks. |
+| `pitanja/` | 142 statičke stranice pitanja + indeks. CSS je ugrađen da stranice rade i kada se otvore direktno preko `file://`. |
 | `questions.json` | Baza pitanja, odgovora, referenci i objašnjenja. |
 | `assets/site.css` | Zajednički stil za SPA i statičke stranice. |
 | `assets/fonts/` | Lokalno hostovani fontovi (Barlow Condensed i Atkinson Hyperlegible, SIL OFL). |

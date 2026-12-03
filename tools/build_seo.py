@@ -15,6 +15,7 @@ import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+INLINE_CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8").replace("@import url('fonts/fonts.css');", "@import url('../assets/fonts/fonts.css');")
 QUESTIONS = json.loads((ROOT / "questions.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 BASE = CONFIG["baseUrl"].rstrip("/")
@@ -129,7 +130,7 @@ def footer(prefix: str) -> str:
 </footer>"""
 
 
-def head(title: str, description: str, canonical: str, extra_json: list[dict] | None = None, prefix: str = "", extra_head: str = "") -> str:
+def head(title: str, description: str, canonical: str, extra_json: list[dict] | None = None, prefix: str = "", extra_head: str = "", inline_css: bool = False) -> str:
     schemas = "\n".join(
         f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>'
         for s in (extra_json or [])
@@ -153,7 +154,7 @@ def head(title: str, description: str, canonical: str, extra_json: list[dict] | 
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
 {extra_head}
-<link rel="stylesheet" href="{prefix}assets/site.css">
+{("<style>" + INLINE_CSS + "</style>") if inline_css else f'<link rel="stylesheet" href="{prefix}assets/site.css">'}
 {schemas}
 </head>"""
 
@@ -229,7 +230,7 @@ def question_page(q: dict, prev_q: dict | None, next_q: dict | None, similar: li
         for s in similar
     )
 
-    return f"""{head(page_title, description, canonical, [qa_schema, crumbs], prefix="../")}
+    return f"""{head(page_title, description, canonical, [qa_schema, crumbs], prefix="../", inline_css=True)}
 <body>
 {header("../", "questions")}
 <main class="wrap page-shell">
@@ -321,7 +322,7 @@ def build_index() -> str:
             ],
         },
     }
-    return f"""{head(title, description, canonical, [collection_schema], prefix="../")}
+    return f"""{head(title, description, canonical, [collection_schema], prefix="../", inline_css=True)}
 <body>
 {header("../", "questions")}
 <main class="wrap index-shell">
