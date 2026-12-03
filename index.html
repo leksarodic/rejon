@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rejon — dron pravila, pitanja i mapa</title>
+<meta name="description" content="Interaktivna baza pitanja i kviz za pripremu ispita o bespilotnim vazduhoplovima. Mali projekat za vežbanje.">
+<meta name="theme-color" content="#F4F6F0">
+<link rel="canonical" href="https://leksarodic.github.io/dron/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rejon">
+<meta property="og:title" content="Rejon — dron pravila, pitanja i mapa">
+<meta property="og:description" content="Interaktivna baza od 142 pitanja sa objašnjenjima, režimom vežbe i ispita, statičkim stranicama pitanja i diskusijom.">
+<meta property="og:url" content="https://leksarodic.github.io/dron/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rejon","url":"https://leksarodic.github.io/dron/","description":"Mali projekat za vežbanje provere znanja o bespilotnim vazduhoplovima."}</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" id="brandHome" aria-label="Rejon, početna">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 12.5h6.2l2.1 3.4h5.4l2.1-3.4H29"/>
+          <path d="M10 12.5 7.5 10M26 12.5 28.5 10"/>
+          <path d="M18 15.9v6.2"/>
+          <circle cx="18" cy="25.6" r="3.1"/>
+          <path d="M11 16h-3v3.5M25 16h3v3.5"/>
+        </svg>
+      </span>
+      <span class="brand-name">Rejon<small>dron pravila i pitanja</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <button class="nav-btn active" data-view="home">Kviz</button>
+      <button class="nav-btn" data-view="browse">Baza pitanja</button>
+      <a class="nav-btn" href="vodic.html">Vodič</a>
+      <a class="nav-btn" href="mapa.html">Mapa</a>
+      <a class="nav-btn" href="asistent.html">Asistent</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="view-home" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>Priprema za ispit o bespilotnim vazduhoplovima.</h1>
+          <p class="lede">Vežbaj svih 142 pitanja iz zvaničnog dokumenta. Uz svaki odgovor dobijaš objašnjenje, referencu na propis i mogućnost da ponoviš samo ono što ti ne ide.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroStart">Započni vežbu</button>
+            <button class="btn btn-quiet" data-view="browse">Pregledaj pitanja</button>
+          </div>
+          <div class="hero-facts" aria-label="Sadržaj baze">
+            <div class="hero-fact"><strong>142</strong><span>pitanja</span></div>
+            <div class="hero-fact"><strong>7</strong><span>oblasti</span></div>
+            <div class="hero-fact"><strong>22</strong><span>kombinacije</span></div>
+          </div>
+        </div>
+
+        <figure class="chart" aria-labelledby="chartTitle">
+          <div class="chart-top">
+            <span class="chart-title" id="chartTitle">Rejoni leta I–IV</span>
+            <span class="chart-note">šematski prikaz</span>
+          </div>
+          <svg viewBox="0 0 560 430" role="img" aria-labelledby="chartSvgTitle chartSvgDesc">
+            <title id="chartSvgTitle">Šematski prikaz rejona leta od I do IV</title>
+            <desc id="chartSvgDesc">Četiri rejona su prikazana kao zone na letačkoj karti: rejon I je neizgrađen, rejon IV je gusto naseljen. Isprekidana ruta prelazi preko zona.</desc>
+            <rect width="560" height="430" fill="#EEF4EE"/>
+            <g opacity=".55" stroke="#C8D6CF" stroke-width=".7">
+              <path d="M0 43h560M0 86h560M0 129h560M0 172h560M0 215h560M0 258h560M0 301h560M0 344h560M0 387h560"/>
+              <path d="M43 0v430M86 0v430M129 0v430M172 0v430M215 0v430M258 0v430M301 0v430M344 0v430M387 0v430M430 0v430M473 0v430M516 0v430"/>
+            </g>
+            <g fill="none" stroke="#B7CBC2" stroke-width="1">
+              <path d="M17 352c34-25 31-62 61-73s53 9 75-12 20-49 51-54 42 21 64 10 34-39 62-35 41 30 69 25 48-15 66 2 16 47 42 61"/>
+              <path d="M2 121c31-18 36-45 65-51s44 10 66 1 29-33 54-34 42 17 62 9 33-24 58-16 29 32 53 37 43-1 60 15 16 39 34 48"/>
+              <path d="M44 410c21-25 52-24 69-45s6-46 29-59 47 1 63-20 13-45 38-53 46 12 65 3 30-28 50-25 27 24 49 29"/>
+            </g>
+            <g stroke-width="1.3">
+              <path d="M32 85 213 55 287 121 251 224 132 251 49 187Z" fill="#DDE8C9" stroke="#809B63"/>
+              <path d="M302 64 501 83 524 183 428 230 305 199 279 126Z" fill="#F5E8BF" stroke="#B7973D"/>
+              <path d="M65 265 239 243 301 329 218 393 87 369Z" fill="#F4DCD2" stroke="#C27C61"/>
+              <path d="M315 243 469 234 526 327 427 393 301 350Z" fill="#EBB49E" stroke="#A95032"/>
+            </g>
+            <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="600" fill="#172E33">
+              <text x="117" y="144" font-size="34">I</text>
+              <text x="391" y="145" font-size="34">II</text>
+              <text x="156" y="316" font-size="34">III</text>
+              <text x="395" y="316" font-size="34">IV</text>
+            </g>
+            <g font-family="Atkinson Hyperlegible, Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#365459">
+              <text x="117" y="163">neizgrađeno</text>
+              <text x="391" y="164">izgrađeno, nenaseljeno</text>
+              <text x="156" y="335">naseljeno</text>
+              <text x="395" y="335">gusto naseljeno</text>
+            </g>
+            <path class="route-line" d="M74 351C137 331 149 292 208 277s80 14 115-20 48-92 98-122" fill="none" stroke="#D45B35" stroke-width="2" stroke-linecap="round"/>
+            <path d="m420 136 14-7-2 15-4-5Z" fill="#D45B35"/>
+            <g class="drone-marker" transform="translate(302 243)">
+              <circle r="12" fill="#FBFCF8" stroke="#D45B35" stroke-width="1.5"/>
+              <path d="M-6-3h3l1 2h4l1-2h3M-4-3l-1-2M4-3l1-2M0-1v4M-3 3h6" fill="none" stroke="#172E33" stroke-width="1" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(486 38)">
+              <path d="M0 19V0l7 5-7 4" fill="none" stroke="#172E33" stroke-width="1.2"/>
+              <text x="-3" y="30" font-family="Barlow Condensed, sans-serif" font-size="12" font-weight="600" fill="#172E33">N</text>
+            </g>
+            <g transform="translate(34 405)">
+              <path d="M0 0h62M0-4v8M31-3v6M62-4v8" stroke="#365459" stroke-width="1" fill="none"/>
+              <text x="0" y="-8" font-family="Atkinson Hyperlegible, sans-serif" font-size="9" font-weight="700" fill="#365459">0</text>
+              <text x="27" y="-8" font-family="Atkinson Hyperlegible, sans-serif" font-size="9" font-weight="700" fill="#365459">1</text>
+              <text x="57" y="-8" font-family="Atkinson Hyperlegible, sans-serif" font-size="9" font-weight="700" fill="#365459">2 km</text>
+            </g>
+            <g transform="translate(336 188)">
+              <rect width="92" height="22" fill="#FBFCF8" stroke="#172E33" stroke-width="1"/>
+              <text x="7" y="15" font-family="Atkinson Hyperlegible, sans-serif" font-size="10" font-weight="700" fill="#172E33">≤ 100 m AGL</text>
+            </g>
+          </svg>
+          <figcaption class="chart-caption">
+            <p>Rizik raste od rejona I ka rejonu IV. Granice su šematske; merodavni su propisi i AIP.</p>
+            <div class="legend" aria-label="Legenda rejona">
+              <span><i style="background:#DDE8C9;border-color:#809B63"></i>I</span>
+              <span><i style="background:#F5E8BF;border-color:#B7973D"></i>II</span>
+              <span><i style="background:#F4DCD2;border-color:#C27C61"></i>III</span>
+              <span><i style="background:#EBB49E;border-color:#A95032"></i>IV</span>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <section class="plan" aria-labelledby="planTitle">
+        <div class="plan-head">
+          <h2 id="planTitle">Isplaniraj sledeću sesiju</h2>
+          <p>Izaberi režim, broj pitanja i oblast. Redosled ponuđenih odgovora se meša pri svakom pokretanju.</p>
+        </div>
+        <div class="plan-body">
+          <div class="plan-cell">
+            <span class="field-label">Režim</span>
+            <div class="mode-stack" role="group" aria-label="Režim rada">
+              <button class="mode-option active" data-mode="practice">
+                <span class="mode-check" aria-hidden="true"></span>
+                <span><strong>Vežba</strong><span>Tačan odgovor i objašnjenje odmah.</span></span>
+              </button>
+              <button class="mode-option" data-mode="exam">
+                <span class="mode-check" aria-hidden="true"></span>
+                <span><strong>Ispit</strong><span>Bez povratne informacije do kraja; analiza na kraju.</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="plan-cell">
+            <span class="field-label" id="sizeLabel">Broj pitanja</span>
+            <div class="seg" id="sizeSeg" role="group" aria-labelledby="sizeLabel">
+              <button data-size="10">10</button>
+              <button data-size="20" class="active">20</button>
+              <button data-size="30">30</button>
+              <button data-size="0">Sva</button>
+            </div>
+          </div>
+          <div class="plan-cell">
+            <label class="field-label" for="categorySelect">Oblast</label>
+            <select class="select" id="categorySelect" aria-label="Oblast kviza"></select>
+          </div>
+          <div class="plan-start">
+            <button class="btn btn-primary" id="startBtn">Započni</button>
+            <span class="small" id="startNote">20 pitanja iz svih oblasti.</span>
+          </div>
+        </div>
+        <div class="plan-foot">
+          <div class="stats-inline" aria-label="Tvoja statistika">
+            <div><span>Rešeno</span><strong id="statAttempts">—</strong></div>
+            <div><span>Tačnost</span><strong id="statAccuracy">—</strong></div>
+            <div><span>Jedinstveno</span><strong id="statUnique">—</strong></div>
+          </div>
+          <p>Statistika se čuva samo u ovom pregledaču.</p>
+        </div>
+      </section>
+
+      <div class="notice" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.8 2.6 18a2 2 0 0 0 1.8 3h15.2a2 2 0 0 0 1.8-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <div><strong>Mali projekat za vežbanje.</strong> Napravio sam ga kao lični projekat i nisam povezan sa Direktoratom civilnog vazduhoplovstva Republike Srbije (CAD). CAD ga nije odobrio niti podržao. Zvanični izvor pitanja je <a href="https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/Dokumentacija/Sadrzaj%20ispita%20za%20sticanje%20%20potvrde.pdf" target="_blank" rel="noopener">dokument na sajtu cad.gov.rs</a>. Pre ispita proverite važeće propise.</div>
+      </div>
+
+      <div class="home-lower">
+        <div>
+          <h2>Materijal je iz zvaničnog dokumenta, ne iz skraćenih beleški.</h2>
+          <p>Pitanja zadržavaju izvorni tekst i format. Kod kombinovanih pitanja vidiš tvrdnje označene slovima i biraš kombinaciju, isto kao na proveri znanja. Tačni odgovori su u dokumentu pod slovom „a“, a u kvizu se opcije mešaju da se ne bi učilo po poziciji.</p>
+          <p>Uz svako pitanje stoji referenca na propis i kratko objašnjenje. Ako se oslanjaš na propis iz 2020, proveri da li je i dalje na snazi.</p>
+        </div>
+        <div>
+          <h2>Kako teče sesija</h2>
+          <div class="session-steps">
+            <div class="step"><b>1</b><div><strong>Izaberi režim.</strong><span>Vežba za učenje, ispit za proveru bez pauze.</span></div></div>
+            <div class="step"><b>2</b><div><strong>Odgovori na pitanja.</strong><span>Opcije se mešaju; kombinovana pitanja zadržavaju slova.</span></div></div>
+            <div class="step"><b>3</b><div><strong>Pročitaj analizu.</strong><span>Tačan odgovor, objašnjenje i pitanja koja vredi ponoviti.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-quiz" class="view hidden">
+    <div class="wrap quiz-shell">
+      <div class="quiz-top">
+        <button class="back-btn" id="quitQuiz">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Prekini
+        </button>
+        <div class="quiz-meta">
+          <span class="mode-label" id="quizModeLabel">Vežba</span>
+          <span><strong id="quizCounter">1 / 20</strong></span>
+          <span>Vreme <span class="timer" id="timer">00:00</span></span>
+        </div>
+      </div>
+      <div class="route-track" aria-hidden="true">
+        <div class="route-fill" id="progressFill"></div>
+        <span class="route-drone" id="routeDrone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h4l2 3h4l2-3h4"/><path d="M6 8 4 6M18 8l2-2M12 11v4"/><circle cx="12" cy="18" r="2"/></svg>
+        </span>
+      </div>
+      <div class="brief">
+        <div class="brief-meta">
+          <span class="badge teal" id="qCategory">Oblast</span>
+          <span class="badge" id="qRef">ref.</span>
+          <span class="badge orange hidden" id="qComboBadge">kombinacija</span>
+        </div>
+        <h2 id="qPrompt"></h2>
+        <div id="qStatements"></div>
+        <div id="qOptions"></div>
+        <div id="feedback" role="status" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <span class="keyhint" id="keyHint"><kbd>1</kbd>–<kbd>4</kbd> izbor, <kbd>Enter</kbd> dalje</span>
+          <div class="right">
+            <button class="btn btn-primary" id="checkBtn">Proveri odgovor</button>
+            <button class="btn btn-primary hidden" id="nextBtn">Sledeće</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-result" class="view hidden">
+    <div class="wrap result-shell">
+      <div class="result-head">
+        <div class="result-copy">
+          <h1 id="resultTitle">Analiza vežbe</h1>
+          <p id="resultSubtitle"></p>
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryWrong">Ponovi pogrešna</button>
+            <button class="btn btn-quiet" id="newQuiz">Nova sesija</button>
+            <button class="btn btn-quiet" data-view="browse">Otvori bazu</button>
+          </div>
+        </div>
+        <div class="score-block">
+          <strong id="scorePct">0%</strong>
+          <span id="scoreDetail">0 od 0 tačno</span>
+          <div class="stamp" id="scoreStamp">rezultat</div>
+        </div>
+      </div>
+      <div class="result-grid">
+        <section>
+          <h2>Let u brojkama</h2>
+          <div class="result-facts">
+            <div><span>Tačno</span><strong id="resCorrect">0</strong></div>
+            <div><span>Netačno</span><strong id="resWrong">0</strong></div>
+            <div><span>Vreme</span><strong id="resTime">00:00</strong></div>
+            <div><span>Pitanja</span><strong id="resTotal">0</strong></div>
+          </div>
+        </section>
+        <section>
+          <h2>Tačnost po oblastima</h2>
+          <div class="breakdown" id="breakdown"></div>
+        </section>
+      </div>
+      <section class="review-section">
+        <h2>Pitanja i objašnjenja</h2>
+        <p>Otvori pitanje da vidiš svoj odgovor, tačan odgovor i objašnjenje.</p>
+        <div class="review-list" id="reviewList"></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="view-browse" class="view hidden">
+    <div class="wrap db-shell">
+      <div class="db-head">
+        <h1>142 pitanja, jedan indeks.</h1>
+        <p>Pretraži tekst, filtriraj oblast i otvori objašnjenje. Redosled odgovora je nasumičan; tačan odgovor je označen zelenom bojom. Kod kombinovanih pitanja prvo pročitaj tvrdnje, pa kombinaciju. <a href="pitanja/index.html">Otvori indeks svih pitanja</a>.</p>
+      </div>
+      <div class="db-toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input class="input" id="dbSearch" type="search" placeholder="Pretraži pitanja, odgovore ili objašnjenja" autocomplete="off" aria-label="Pretraži bazu pitanja">
+        </label>
+        <select class="select" id="dbCategory" aria-label="Filtriraj bazu po oblasti"></select>
+        <span class="db-count" id="dbCount"></span>
+      </div>
+      <div class="db-list" id="dbList"></div>
+    </div>
+  </section>
+
+  <section id="view-about" class="view hidden">
+    <div class="wrap about-shell">
+      <div class="about-head">
+        <h1>O izvoru i projektu.</h1>
+        <p>Ovo je mali, nezavisan projekat za vežbanje. Nije zvanični materijal Direktorata civilnog vazduhoplovstva i ne zamenjuje proveru znanja kod nadležnog organa.</p>
+      </div>
+      <section class="about-section">
+        <h2>Izvor pitanja</h2>
+        <div>
+          <p>Pitanja su preuzeta iz dokumenta „Sadržaj ispita za sticanje potvrde za upravljanje bespilotnim vazduhoplovima“, izdanje 02, datum 01.03.2020, objavljenog na sajtu CAD-a.</p>
+          <p><a href="https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/Dokumentacija/Sadrzaj%20ispita%20za%20sticanje%20%20potvrde.pdf" target="_blank" rel="noopener">Otvori zvanični PDF</a></p>
+        </div>
+      </section>
+      <section class="about-section">
+        <h2>Nezavisan projekat</h2>
+        <div><p><strong>Napravio sam ovaj projekat kao mali lični projekat i nisam povezan sa Direktoratom civilnog vazduhoplovstva Republike Srbije (CAD).</strong> CAD ga nije odobrio, podržao niti je na bilo koji način učestvovao u izradi ovog projekta. Svi zaštitni znaci i nazivi pripadaju njihovim vlasnicima.</p></div>
+      </section>
+      <section class="about-section">
+        <h2>Kako se računa tačnost</h2>
+        <div><p>U izvornom dokumentu tačni odgovori su pod slovom <strong>a</strong>. U kvizu se ponuđeni odgovori mešaju, a tačnost se računa prema sačuvanom ključu. Kod kombinovanih pitanja prikazane su tvrdnje a–h i ponuđene kombinacije; ne treba birati pojedinačnu tvrdnju, već kombinaciju.</p></div>
+      </section>
+      <section class="about-section">
+        <h2>Prečice i napredak</h2>
+        <div>
+          <ul>
+            <li><strong>Brojevi 1–4 ili 1–5</strong> biraju odgovor, zavisno od pitanja.</li>
+            <li><strong>Enter</strong> proverava ili prelazi dalje.</li>
+            <li>Statistika se čuva lokalno u pregledaču.</li>
+            <li>Opcije se mešaju pri svakom pokretanju kviza.</li>
+          </ul>
+          <p style="margin-top:10px"><button class="danger-btn" id="resetStats">Obriši lokalnu statistiku</button></p>
+        </div>
+      </section>
+      <section class="about-section">
+        <h2>Legenda referenci</h2>
+        <div class="legend-list">
+          <div><b>1</b><span>Zakon o vazdušnom saobraćaju</span></div>
+          <div><b>2</b><span>Pravilnik o bespilotnim vazduhoplovima</span></div>
+          <div><b>3</b><span>Uredba o upravljanju vazdušnim prostorom</span></div>
+          <div><b>4</b><span>Pravilnik o vazduhoplovnom informisanju</span></div>
+          <div><b>5</b><span>Zakon o obaveznom osiguranju u saobraćaju</span></div>
+          <div><b>6</b><span>Uredba o postupku za izdavanje odobrenja za snimanje iz vazduha</span></div>
+          <div><b>7</b><span>Pravilnik o letenju vazduhoplova</span></div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Mali projekat za vežbanje.</strong> Nije povezan sa Direktoratom civilnog vazduhoplovstva Republike Srbije. Pitanja su preuzeta iz javno dostupnog dokumenta; proverite važeće propise pre ispita. Tačni odgovori u izvorniku su pod slovom „a“, a u kvizu se opcije mešaju.</p>
+    <div class="footer-links">
+      <a href="#" data-view="home">Kviz</a>
+      <a href="#" data-view="browse">Baza pitanja</a>
+      <a href="pitanja/index.html">Indeks pitanja</a>
+      <a href="vodic.html">Vodič</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="asistent.html">Asistent</a>
+      <a href="o-izvoru.html">O izvoru</a>
+      <a href="komentari.html">Pravila komentara</a>
+      <a href="https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/Dokumentacija/Sadrzaj%20ispita%20za%20sticanje%20%20potvrde.pdf" target="_blank" rel="noopener">Zvanični PDF</a>
+    </div>
+  </div>
+</footer>
+
+<div class="confirm-toast hidden" id="confirmToast" role="alertdialog" aria-live="assertive" aria-labelledby="confirmText">
+  <p id="confirmText"></p>
+  <div class="confirm-actions">
+    <button class="btn btn-quiet" type="button" id="confirmCancel">Otkaži</button>
+    <button class="btn btn-primary" type="button" id="confirmOk">Prekini</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id":1,"ref":"2/2","category":"Osnove i definicije","prompt":"Definicija bespilotnog vazduhoplova je:","type":"single","statements":null,"options":["Daljinski upravljan vazduhoplov","Bespilotni vazduhoplov je vazduhoplov čija se posada ne nalazi u vazduhoplovu, kojim se upravlja daljinski ili čiji je let autonoman","Vazduhoplov koji je lakši od vazduha","Vazduhoplov čiji let nije kontrolisan od strane računara koji se nalazi u vazduhoplovu"],"correct":1,"key":"","comboPrompt":"","explanation":"Bespilotni vazduhoplov je vazduhoplov bez posade u njemu; njime se upravlja daljinski ili je let autonoman. Zato definicija mora obuhvatiti oba načina upravljanja, a ne samo daljinsko upravljanje."},{"id":2,"ref":"1,2,3,4,5","category":"Osnove i definicije","prompt":"Propis kojim se detaljno uređuje korišćenje bespilotnih vazduhoplova je:","type":"combo","statements":[{"id":"a","text":"Pravilnik o bespilotnim vazduhoplovima"},{"id":"b","text":"Zakon o vazdušnom saobraćaju"},{"id":"c","text":"Zakon o obaveznom osiguranju u Saobraćaju"},{"id":"d","text":"Uredba o upravljanju vazdušnim prostorom"}],"options":["a, c, d","a, b, d","a, b, c","a, b, c, d"],"correct":3,"key":"a, b, c, d","comboPrompt":"Šta od gore navedenog predstavlja kombinaciju tačnih odgovora:","explanation":"Korišćenje je detaljno uređeno Pravilnikom o bespilotnim vazduhoplovima; Zakon, uredbe i propis o osiguranju primenjuju se kao opšti okvir. Zvanični ključ ovog pitanja označava sve navedene propise kao relevantne."},{"id":3,"ref":"2/1","category":"Osnove i definicije","prompt":"Pravilnik o bespilotnim vazduhoplovima se ne odnosi na:","type":"combo","statements":[{"id":"a","text":"Bespilotne vazduhoplove čija je maksimalna masa na poletanju (MTOM) manja od 0,25 kg, pod uslovom da njihova maksimalna brzina ne prelazi 19 m/s i da ne mogu da postignu kinetičku energiju veću od 80 J"},{"id":"b","text":"Bespilotne vazduhoplove čija je maksimalna masa na poletanju (MTOM) veća od 150 kg"},{"id":"c","text":"Bespilotne vazduhoplove koji se koriste za operativne potrebe organa nadležnih za poslove odbrane, unutrašnjih poslova i carine"},{"id":"d","text":"Letenje bespilotnih vazduhoplova u zatvorenom prostoru"},{"id":"e","text":"Letenje u zatvorenom i ograđenom prostoru"}],"options":["a, b, c","a, b, c, d","a, c, d","a, b, e"],"correct":1,"key":"a, b, c, d","comboPrompt":"Šta od gore navedenog predstavlja kombinaciju tačnih odgovora:","explanation":"Pravilnik ne pokriva veoma male/energetski ograničene dronove, one teže od 150 kg, operacije državnih organa (odbrana, MUP, carina) i let u zatvorenom prostoru. Zato su a, b, c i d izuzeci, dok „zatvoren i ograđen prostor“ nije poseban izuzetak."},{"id":4,"ref":"2/1","category":"Osnove i definicije","prompt":"Za bezbednost lica prilikom leta bespilotnog vazduhoplova u zatvorenom prostoru nije odgovoran:","type":"single","statements":null,"options":["Organizator manifestacije u zatvorenom prostoru","MUP Republike Srbije i organizator manifestacije","Operater bespilotnog vazduhoplova i MUP Republike Srbije","Direktorat civilnog vazduhoplovstva Republike Srbije"],"correct":3,"key":"","comboPrompt":"","explanation":"Za bezbednost u zatvorenom prostoru odgovorni su operater i MUP/organizator; Direktorat nije nadležan za taj rizik. Zato „nije odgovoran“ znači Direktorat."},{"id":5,"ref":"2/26, 6","category":"Osnove i definicije","prompt":"Organ nadležan za odobravanje snimanja (video, filmska i ostala snimanja) iz vazdušnog prostora je:","type":"single","statements":null,"options":["Ministarstvo unutrašnjih poslova Republike Srbije","Direktorat civilnog vazduhoplovstva Republike Srbije","Ministarstvo odbrane i Ministarstvo unutrašnjih poslova Republike Srbije","Ministarstvo odbrane Republike Srbije"],"correct":3,"key":"","comboPrompt":"","explanation":"Snimanje iz vazdušnog prostora odobrava Ministarstvo odbrane; za pojedine aspekte mogu se tražiti i druga mišljenja ili saglasnosti. Direktorat nije organ koji izdaje to odobrenje."},{"id":6,"ref":"1/3","category":"Osnove i definicije","prompt":"Vazduhoplovni model je:","type":"single","statements":null,"options":["Bespilotni vazduhoplov operativne mase do 50 kg, ne računajući gorivo za let, koji se koristi u sportske ili rekreativne svrhe, a na koji se ne primenjuju odredbe Konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine","Bespilotni vazduhoplov operativne mase do 20 kg, ne računajući gorivo za let, koji se koristi u sportske ili rekreativne svrhe, na koji se primenjuju odredbe Konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine","Bespilotni vazduhoplov operativne mase do 20 kg, ne računajući gorivo za let, koji se koristi u sportske ili rekreativne svrhe, a na koji se ne primenjuju odredbe Konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine","Bespilotni vazduhoplov na koji se primenjuju odredbe Konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine"],"correct":2,"key":"","comboPrompt":"","explanation":"Vazduhoplovni model je do 20 kg operativne mase bez goriva, za sport ili rekreaciju, i na njega se ne primenjuje Čikaška konvencija. Zato 50 kg, 20 kg uz primenu Konvencije ili samo „primenjuje se Konvencija“ nisu tačni."},{"id":7,"ref":"1/3","category":"Osnove i definicije","prompt":"Vazduhoplovni model je bespilotni vazduhoplov:","type":"combo","statements":[{"id":"a","text":"Mase do 20 kg, ne računajući gorivo za let,"},{"id":"b","text":"Mase do 20 kg, računajući gorivo za let"},{"id":"c","text":"Koji se koristi u sportske ili rekreativne svrhe,"},{"id":"d","text":"Koji se koristi u komercijalne svrhe,"},{"id":"e","text":"Na koji se ne primenjuju odredbe konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine,"},{"id":"f","text":"Na koji se primenjuju odredbe konvencije o međunarodnom civilnom vazduhoplovstvu, Čikago 1944. Godine,"},{"id":"g","text":"Mase do 30 kg, ne računajući gorivo za let,"},{"id":"h","text":"Mase do 30 kg, računajući gorivo za let."}],"options":["a, c, e","c, f, h","a, d, e","c, e, g"],"correct":0,"key":"a, c, e","comboPrompt":"Šta od gore navedenog predstavlja kombinaciju tačnih odgovora:","explanation":"Model je ograničen na 20 kg bez goriva, koristi se u sportske ili rekreativne svrhe i nije obuhvaćen Čikaškom konvencijom. Kombinacija a, c, e zato je tačna; komercijalna upotreba i 30 kg nisu deo definicije."},{"id":8,"ref":"2/2","category":"Osnove i definicije","prompt":"Šta predstavlja “Let u vidnom polju\"?","type":"single","statements":null,"options":["Let bespilotnog vazduhoplova pri kojem lice koje upravlja bespilotnim vazduhoplovom nije u vizuelnom kontaktu sa bespilotnim vazduhoplovom","Let bespilotnog vazduhoplova pri kojem je lice koje upravlja bespilotnim vazduhoplovom neprekidno u vizuelnom kontaktu sa bespilotnim vazduhoplovom, bez korišćenja spoljnih optičkih ili elektronskih pomagala, pri čemu se sredstva za korekciju vida (naočare ili kontaktna sočiva) ne smatraju spoljnim pomagalom","Let bespilotnog vazduhoplova pri kojem je lice koje upravlja bespilotnim vazduhoplovom neprekidno u vizuelnom kontaktu sa bespilotnim vazduhoplovom, korišćenjem spoljnih optičkih ili elektronskih pomagala, pri čemu se sredstva za korekciju vida (naočare ili kontaktna sočiva) ne smatraju spoljnim pomagalom","Let bespilotnog vazduhoplova pri kojem je lice koje upravlja bespilotnim vazduhoplovom neprekidno u vizuelnom kontaktu sa bespilotnim vazduhoplovom, bez korišćenja spoljnih optičkih ili elektronskih pomagala, pri čemu se sredstva za korekciju vida (naočare ili kontaktna sočiva) smatraju spoljnim pomagalom"],"correct":1,"key":"","comboPrompt":"","explanation":"Let u vidnom polju (VLOS) znači neprekidan vizuelni kontakt operatera sa dronom, bez optičkih ili elektronskih pomagala. Naočare i sočiva za korekciju vida ne računaju se kao spoljno pomagalo."},{"id":9,"ref":"2/2","category":"Osnove i definicije","prompt":"\"Let u vidnom polju\" je let bespilotnog vazduhoplova pri kojem:","type":"combo","statements":[{"id":"a","text":"Lice koje upravlja bespilotnim vazduhoplovom ne mora biti u vizuelnom kontaktu sa vazduhoplovom ako postoje instalirane kamere koje daju sliku o položaju vazduhoplova"},{"id":"b","text":"Je lice koje upravlja bespilotnim vazduhoplovom neprekidno u vizuelnom kontaktu sa bespilotnim vazduhoplovom"},{"id":"c","text":"Bez korišćenja spoljnih optičkih pomagala, pri čemu se sredstva za korekciju vida (naočare ili kontaktna sočiva) ne smatraju spoljnim pomagalom"},{"id":"d","text":"Sa korišćenjem spoljnih optičkih pomagala, pri čemu se sredstva za korekciju vida (naočare ili kontaktna sočiva) ne smatraju spoljnim pomagalom"},{"id":"e","text":"Sa korišćenjem elektronskih pomagala"},{"id":"f","text":"Bez korišćenja elektronskih pomagala"}],"options":["b, c, f","b,4, f","b, c, e","a, c, f"],"correct":0,"key":"b, c, f","comboPrompt":"Šta od gore navedenog predstavlja kombinaciju tačnih odgovora:","explanation":"Tri elementa VLOS-a su: neprekidan vizuelni kontakt (b), bez optičkih pomagala (c) i bez elektronskih pomagala (f). Kamera ili FPV slika ne zamenjuju vizuelni kontakt."},{"id":10,"ref":"2/2","category":"Osnove i definicije","prompt":"Lice koje upravlja bespilotnim vazduhoplovom može biti:","type":"single","statements":null,"options":["Operater na zemlji, odnosno fizičko lice koje neposredno upravlja sistemom bespilotnog vazduhoplova, kontroliše njegov let, programira sistem upravljanja bespilotnim vazduhoplovom i koje je odgovorno za njegov let","Operater na zemlji, odnosno fizičko lice koje nema uticaj na let bespilotnog vazduhoplova ali programira sistem upravljanja bespilotnim vazduhoplovom i koje je odgovorno za njegov let","Operater u vazduhu, odnosno fizičko lice koje neposredno upravlja sistemom bespilotnog vazduhoplova putem optičkih uređaja, kontroliše njegov let, programira sistem upravljanja bespilotnim vazduhoplovom i koje je odgovorno za njegov let","Operater na zemlji, odnosno pravno lice koje neposredno upravlja sistemom bespilotnog vazduhoplova putem optičkih uređaja, kontroliše njegov let, programira sistem upravljanja bespilotnim vazduhoplovom i koje je odgovorno za njegov let"],"correct":0,"key":"","comboPrompt":"","explanation":"Lice koje upravlja je operater na zemlji: fizičko lice koje neposredno upravlja sistemom, kontroliše let, programira upravljanje i odgovorno je za let."},{"id":11,"ref":"2/2","category":"Osnove i definicije","prompt":"Rejon I leta bespilotnog vazduhoplova je:","type":"single","statements":null,"options":["Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad izgrađenog, ali nenaseljenog područja u kome postoje građevinski objekti koji nisu namenjeni za život ljudi, u kome je moguće povremeno kraće zadržavanje ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad neizgrađenog i nenaseljenog područja u kome nema ljudi, osim lica koje upravlja bespilotnim vazduhoplovom","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad naseljenog područja, u kome postoje građevinski objekti namenjeni za stalni život i boravak ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad gusto naseljenog područja, urbane ili centralne gradske zone, kao i svih područja na kojima se okuplja veliki broj ljudi"],"correct":1,"key":"","comboPrompt":"","explanation":"Rejon I je neizgrađeno i nenaseljeno područje bez ljudi, osim lica koje upravlja dronom. To je najmanje rizičan rejon."},{"id":12,"ref":"2/2","category":"Osnove i definicije","prompt":"Rejon II leta bespilotnog vazduhoplova je:","type":"single","statements":null,"options":["Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad gusto naseljenog područja, urbane ili centralne gradske zone, kao i svih područja na kojima se okuplja veliki broj ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad izgrađenog, ali nenaseljenog područja u kome postoje građevinski objekti koji nisu namenjeni za život ljudi, u kome je moguće povremeno kraće zadržavanje ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad neizgrađenog i nenaseljenog područja u kome nema ljudi, osim lica koje upravlja bespilotnim vazduhoplovom","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad naseljenog područja, u kome postoje građevinski objekti namenjeni za stalni život i boravak ljudi"],"correct":1,"key":"","comboPrompt":"","explanation":"Rejon II je izgrađeno, ali nenaseljeno područje, sa objektima koji nisu za stanovanje i mogućim kraćim zadržavanjem ljudi."},{"id":13,"ref":"2/2","category":"Osnove i definicije","prompt":"Rejon III leta bespilotnog vazduhoplova je:","type":"single","statements":null,"options":["Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad naseljenog područja, u kome postoje građevinski objekti namenjeni za stalni život i boravak ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad gusto naseljenog područja, urbane ili centralne gradske zone, kao i svih područja na kojima se okuplja veliki broj ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad izgrađenog, ali nenaseljenog područja u kome postoje građevinski objekti koji nisu namenjeni za život ljudi, u kome je moguće povremeno kraće zadržavanje ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad neizgrađenog i nenaseljenog područja u kome nema ljudi, osim lica koje upravlja bespilotnim vazduhoplovom"],"correct":0,"key":"","comboPrompt":"","explanation":"Rejon III je naseljeno područje sa objektima za stalni život i boravak ljudi."},{"id":14,"ref":"2/2","category":"Osnove i definicije","prompt":"Rejon IV leta bespilotnog vazduhoplova je:","type":"single","statements":null,"options":["Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad naseljenog područja, u kome postoje građevinski objekti namenjeni za stalni život i boravak ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad izgrađenog, ali nenaseljenog područja u kome postoje građevinski objekti koji nisu namenjeni za život ljudi, u kome je moguće povremeno kraće zadržavanje ljudi","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad neizgrađenog i nenaseljenog područja u kome nema ljudi, osim lica koje upravlja bespilotnim vazduhoplovom","Deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad gusto naseljenog područja, urbane ili centralne gradske zone, kao i svih područja na kojima se okuplja veliki broj ljudi"],"correct":3,"key":"","comboPrompt":"","explanation":"Rejon IV je gusto naseljeno područje, urbana ili centralna zona, ili mesto gde se okuplja veliki broj ljudi — najveći rizik."},{"id":15,"ref":"2/2","category":"Osnove i definicije","prompt":"Definicija \"deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad neizgrađenog i nenaseljenog područja u kome nema ljudi, osim lica koje upravlja bespilotnim vazduhoplovom\" predstavlja:","type":"single","statements":null,"options":["Rejon II","Rejon IV","Rejon I","Rejon III"],"correct":2,"key":"","comboPrompt":"","explanation":"Opis „neizgrađeno, nenaseljeno, nema ljudi osim operatera“ odgovara Rejonu I."},{"id":16,"ref":"2/2","category":"Osnove i definicije","prompt":"Definicija \"deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad izgrađenog, ali nenaseljenog područja u kome postoje građevinski objekti koji nisu namenjeni za život ljudi, u kome je moguće povremeno kraće zadržavanje ljudi\" predstavlja:","type":"single","statements":null,"options":["Rejon II","Rejon I","Rejon III","Rejon IV"],"correct":0,"key":"","comboPrompt":"","explanation":"Opis „izgrađeno ali nenaseljeno, objekti bez stalnog stanovanja, povremeno kraće zadržavanje ljudi“ odgovara Rejonu II."},{"id":17,"ref":"2/2","category":"Osnove i definicije","prompt":"Definicija \"deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad naseljenog područja, u kome postoje građevinski objekti namenjeni za stalni život i boravak ljudi\" predstavlja:","type":"single","statements":null,"options":["Rejon IV","Rejon I","Rejon III","Rejon II"],"correct":2,"key":"","comboPrompt":"","explanation":"Opis „naseljeno područje sa objektima za stalni život i boravak“ odgovara Rejonu III."},{"id":18,"ref":"2/2","category":"Osnove i definicije","prompt":"Definicije \"deo vazdušnog prostora u kome bespilotni vazduhoplov leti, a koji se nalazi iznad gusto naseljenog područja, urbane ili centralne gradske zone, kao i svih područja na kojima se okuplja veliki broj ljudi\" predstavlja:","type":"single","statements":null,"options":["Rejon I","Rejon III","Rejon II","Rejon IV"],"correct":3,"key":"","comboPrompt":"","explanation":"Opis „gusto naseljeno, urbana ili centralna zona, veliki broj ljudi“ odgovara Rejonu IV."},{"id":19,"ref":"2/2","category":"Osnove i definicije","prompt":"Šta predstavlja \"sistem bespilotnog vazduhoplova\" ili UAS\"?","type":"single","statements":null,"options":["Je skup elemenata koji omogućavaju let bespilotnog vazduhoplova, koji čine bespilotni vazduhoplov i komponente neophodne za upravljanje ili programiranje leta","Je skup elemenata koji omogućavaju let bespilotnog vazduhoplova, koji čine bespilotni vazduhoplov i komponente neophodne za kontrolisanje leta bespilotnog vazduhoplova","Je skup elemenata koji omogućavaju let bespilotnog vazduhoplova, odnosno komponente neophodne za upravljanje ili programiranje leta","Je skup elemenata koji omogućavaju let bespilotnog vazduhoplova, koji čine bespilotni vazduhoplov, komponente neophodne za upravljanje ili programiranje leta i komponente neophodne za kontrolisanje leta bespilotnog vazduhoplova"],"correct":3,"key":"","comboPrompt":"","explanation":"UAS čine sam vazduhoplov, komponente za upravljanje ili programiranje leta i komponente za kontrolu leta. Zato samo vazduhoplov ili samo deo komponenti nije potpuna definicija."},{"id":20,"ref":"2/2","category":"Osnove i definicije","prompt":"Šta predstavlja skraćenica ARP (Aerodrome Reference Point)?","type":"single","statements":null,"options":["Polovinu rastojanja između kontrolnog tornja i PSS","Referentnu tačku aerodroma","Referentnu tačku poletno-sletne staze","Referentnu tačku aerodromske pristanište zgrade"],"correct":1,"key":"","comboPrompt":"","explanation":"ARP je Aerodrome Reference Point — referentna tačka aerodroma."},{"id":21,"ref":"2/2","category":"Osnove i definicije","prompt":"Šta od sledećeg najtačnije opisuje referentna tačku aerodroma?","type":"single","statements":null,"options":["Određeni geografski položaj aerodroma, izražen u stepenima, minutima i sekundama geografske širine i dužine, pri čemu se kao Referentni geodetski sistem koristi Svetski geodetski sistem - 1984 (WGS-84)","Tačku koja se nalazi na polovini rastojanja između kontrolnog tornja i PSS","Određeni geografski položaj poletno-sletne staze","Određeni geografski položaj radio-navigacionog sredstva (VOR / DME ili NDB)"],"correct":0,"key":"","comboPrompt":"","explanation":"ARP je zvanični geografski položaj aerodroma u stepenima, minutima i sekundama, u WGS-84 sistemu. Nije lokacija navigacionog sredstva ni poletno-sletne staze."},{"id":22,"ref":"4/3","category":"Osnove i definicije","prompt":"Šta predstavlja skraćenica WGS-84?","type":"single","statements":null,"options":["84° Zapadne geografske dužine","84° Istočne geografske dužine","Svetski geografski sistem - 1984 (WGS-84)","Svetski geodetski sistem - 1984 (WGS-84)"],"correct":3,"key":"","comboPrompt":"","explanation":"WGS-84 je World Geodetic System 1984 — Svetski geodetski sistem 1984."},{"id":23,"ref":"4/P2","category":"Osnove i definicije","prompt":"U kom dokumentu se publikuju podaci o aerodromima i referentnoj tački aerodroma?","type":"single","statements":null,"options":["AIP","Pravilniku o bespilotnim vazduhoplovima","AIC","Zakonu o vazdušnom saobraćaj"],"correct":0,"key":"","comboPrompt":"","explanation":"Podaci o aerodromima i ARP-u publikuju se u AIP-u (Aeronautical Information Publication)."},{"id":24,"ref":"2/2","category":"Osnove i definicije","prompt":"Ko je operater bespilotnog vazduhoplova?","type":"single","statements":null,"options":["Svako fizičko lice koje neposredno koristi ili namerava da koristi jedan ili više bespilotnih vazduhoplova ili sistema bespilotnih vazduhoplova","Samo pravno lice koje koristi ili namerava da koristi jedan ili više bespilotnih vazduhoplova ili sistema bespilotnih vazduhoplova","Samo fizičko lice koje koristi ili namerava da koristi jedan ili više bespilotnih vazduhoplova ili sistema bespilotnih vazduhoplova","Operater bespilotnog vazduhoplova je fizičko lice koje neposredno upravlja sistemom bespilotnog vazduhoplova, kontroliše njegov let, programira sistem upravljanja bespilotnim vazduhoplovom i koje je odgovorno za njegov let"],"correct":3,"key":"","comboPrompt":"","explanation":"Prema ključu, operater je lice koje neposredno upravlja sistemom, kontroliše let, programira upravljanje i odgovorno je za let; to je operater na zemlji iz definicije."},{"id":25,"ref":"1/10","category":"Osnove i definicije","prompt":"Prema nameni bespilotni vazduhoplovi se mogu koristiti u:","type":"combo","statements":[{"id":"a","text":"Privredne svrhe"},{"id":"b","text":"Naučne i obrazovne svrhe"},{"id":"c","text":"Sportske i druge svrhe"},{"id":"d","text":"Komercijalne i / ili nekomercijalne svrhe"}],"options":["c","a, b, c","d, c","b, c"],"correct":1,"key":"a, b, c","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Namene obuhvataju privredne, naučne/obrazovne i sportske/druge svrhe. Kombinacija a, b, c je ključ; „komercijalno/nekomercijalno“ je šira podela, ali nije data kao trojka u ovom pitanju."},{"id":26,"ref":"1/10","category":"Osnove i definicije","prompt":"Na koji način je moguće koristiti bespilotne vazduhoplove?","type":"single","statements":null,"options":["Komercijalne, sportske i rekreativne svrhe tako da ne ugrožavaju život i zdravlje građana na zemlji","Privredne, naučne obrazovne i druge svrhe tako da ne ugrožavaju bezbednost građana na zemlji i njihovu imovinu","Privredne i rekreativne svrhe na bezbedan način","Privredne, naučne obrazovne i druge svrhe tako da ne ugrožavaju bezbednost vazdušnog saobraćaja"],"correct":3,"key":"","comboPrompt":"","explanation":"Dron se može koristiti u privredne, naučne, obrazovne i druge svrhe, ali tako da ne ugrožava bezbednost vazdušnog saobraćaja. Zato je odgovor a."},{"id":27,"ref":"2/3","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi se razvrstavaju prema;","type":"single","statements":null,"options":["Maksimalnoj masi na poletanju","Operativnoj masi","Operativnoj masi i performansama","Performansama"],"correct":0,"key":"","comboPrompt":"","explanation":"Osnovna podela je prema maksimalnoj masi na poletanju (MTOM), ne prema operativnoj masi ili performansama."},{"id":28,"ref":"2/3","category":"Klase i rejoni","prompt":"Na koliko kategorija se bespilotni vazduhoplovi razvrstavaju prema maksimalnoj masi na poletanju?","type":"single","statements":null,"options":["4 kategorije","4 kategorije i 2 pod kategorije (u zavisnosti od vrste vazduhoplova)","6 kategorija","2 kategorije"],"correct":0,"key":"","comboPrompt":"","explanation":"Pravilnik razvrstava dronove u 4 kategorije prema MTOM."},{"id":29,"ref":"2/3","category":"Klase i rejoni","prompt":"Kategorija 1 bespilotnih vazduhoplova obuhvata:","type":"single","statements":null,"options":["Bespilotne vazduhoplove čija je maksimalna masa na poletanju do 5 kg uključujući 5 kg","Bespilotne vazduhoplove čija je maksimalna masa na poletanju manja od 0,9 kg","Bespilotne vazduhoplove čija je operativna masa manja od 0,5 kg, sa maksimalnom visinom leta do 50 m, maksimalnom brzinom leta do 10 m/s i maksimalnim doletom do 130 m","Bespilotne vazduhoplove čija je operativna masa manja od 0,5 kg, sa maksimalnom visinom leta do 50 m, maksimalnom brzinom leta do 30 m/s i maksimalnim doletom do 100 m"],"correct":1,"key":"","comboPrompt":"","explanation":"Kategorija 1 obuhvata dronove čija je MTOM manja od 0,9 kg."},{"id":30,"ref":"2/10","category":"Klase i rejoni","prompt":"Maksimalni dolet bespilotnog vazduhoplova kategorije 1 je:","type":"single","statements":null,"options":["Ograničen na 200 m od stajne tačke operatera","Ograničen Pravilnikom na 500 m bez prethodnog odobrenja Direktorata za sve kategorije","Do 250 m od stajne tačke operatera","Do 100 m od stajne tačke operatera"],"correct":1,"key":"","comboPrompt":"","explanation":"Opšte ograničenje doleta je 500 m od operatera bez posebnog odobrenja; kategorija 1 nema posebno ograničenje od 100 m. Zato je ključ 500 m."},{"id":31,"ref":"2/7","category":"Klase i rejoni","prompt":"Maksimalna visina leta bespilotnog vazduhoplova kategorije 1 je:","type":"single","statements":null,"options":["Do 75 m iznad terena","Do 30 m iznad terena","Ograničena Pravilnikom na 100 m bez prethodnog odobrenja Direktorata za sve kategorije","Do 100 m iznad terena"],"correct":2,"key":"","comboPrompt":"","explanation":"Maksimalna visina bez prethodnog odobrenja je 100 m iznad tla za sve kategorije; kategorija 1 nema poseban limit od 30 m."},{"id":32,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna brzina leta bespilotnog vazduhoplova kategorije 1 je:","type":"single","statements":null,"options":["Do 30 m/s","Do 50 m/s","Nije ograničena Pravilnikom o bespilotnim vazduhoplovima","Do 55 m/s"],"correct":2,"key":"","comboPrompt":"","explanation":"Pravilnik ne propisuje posebno ograničenje maksimalne brzine za kategoriju 1."},{"id":33,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna masa na poletanju bespilotnih vazduhoplova kategorije 1 je:","type":"single","statements":null,"options":["Manja od 0,9 kg","Do 5 kg uključujući i gorivo / energiju potrebnu za let","Veća od 0,5 kg do 1 kg","Od 0,5 kg do 5 kg"],"correct":0,"key":"","comboPrompt":"","explanation":"MTOM kategorije 1 je manja od 0,9 kg."},{"id":34,"ref":"2/3","category":"Klase i rejoni","prompt":"Kategorija 2 bespilotnih vazduhoplova obuhvata:","type":"single","statements":null,"options":["Bespilotne vazduhoplove čija je operativna masa 5 kg, sa maksimalnom visinom leta do 50 m, maksimalnom brzinom leta do 10 m/s i maksimalnim doletom do 130 m","Bespilotne vazduhoplove čija je maksimalna masa na poletanju manja od 0,9 kg do 4 kg (ne uključujući 4 kg)","Bespilotne vazduhoplove čija je maksimalna masa na poletanju od 1 kg do 5 kg uključujući 5 kg","Bespilotne vazduhoplove čija je operativna masa manja od 5 kg, sa maksimalnom visinom leta do 50 m, maksimalnom brzinom leta do 30 m/s i maksimalnim doletom do 100 m"],"correct":1,"key":"","comboPrompt":"","explanation":"Kategorija 2 obuhvata MTOM od 0,9 kg do 4 kg, ne uključujući 4 kg."},{"id":35,"ref":"2/10","category":"Klase i rejoni","prompt":"Maksimalni dolet bespilotnog vazduhoplova kategorije 2 je:","type":"single","statements":null,"options":["Ograničen na 200 m od stajne tačke operatera","Do 250 m od stajne tačke operatera","Ograničen Pravilnikom na 500 m bez prethodnog odobrenja Direktorata za sve kategorije","Do 100 m od stajne tačke operatera"],"correct":2,"key":"","comboPrompt":"","explanation":"Za kategoriju 2 važi opšte pravilo doleta do 500 m od operatera bez posebnog odobrenja."},{"id":36,"ref":"2/7","category":"Klase i rejoni","prompt":"Maksimalna visina leta bespilotnog vazduhoplova kategorije 2 je:","type":"single","statements":null,"options":["Do 75 m iznad terena","Do 50 m iznad terena","Više od 100 m iznad terena","Ograničena Pravilnikom na 100 m bez prethodnog odobrenja Direktorata za sve kategorije"],"correct":3,"key":"","comboPrompt":"","explanation":"Visina leta je ograničena na 100 m iznad terena bez prethodnog odobrenja; kategorija 2 ne menja to pravilo."},{"id":37,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna brzina leta bespilotnog vazduhoplova kategorije 2 je:","type":"single","statements":null,"options":["Do 120 m/s","Od 50 m/s do 100 m/s","Nije ograničena Pravilnikom o bespilotnim vazduhoplovima","Od 50 m/s do 75 m/s"],"correct":2,"key":"","comboPrompt":"","explanation":"Pravilnik ne propisuje posebno ograničenje brzine za kategoriju 2."},{"id":38,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna masa na poletanju bespilotnih vazduhoplova kategorije 2 je:","type":"single","statements":null,"options":["Od 0,9 kg do 4 kg (ne uključujući 4 kg)","Veća od 1 kg do 5 kg (uključujući 1 kg)","Do 5 kg uključujući i gorivo / energiju potrebnu za let","Od 1 kg do 5 kg (ne uključujući 5 kg)"],"correct":0,"key":"","comboPrompt":"","explanation":"MTOM kategorije 2 je od 0,9 kg do 4 kg, ne uključujući 4 kg."},{"id":39,"ref":"2/3","category":"Klase i rejoni","prompt":"Kategorija 3 bespilotnih vazduhoplova obuhvata:","type":"single","statements":null,"options":["Bespilotne vazduhoplove čija je operativna masa 25 kg, sa maksimalnom visinom leta do 150 m, maksimalnom brzinom leta do 50 m/s i maksimalnim doletom većim od 500 m","Bespilotne vazduhoplove čija je maksimalna masa na poletanju 20 kg (ne uključujući 20 kg)","Bespilotne vazduhoplove čija je operativna masa 20 kg, sa maksimalnom visinom leta do 50 m, maksimalnom brzinom leta do 30 m/s i maksimalnim doletom do 100 m","Bespilotne vazduhoplove čija je maksimalna masa na poletanju manja od 4 kg do 25 kg (ne uključujući 25 kg)"],"correct":3,"key":"","comboPrompt":"","explanation":"Kategorija 3 obuhvata MTOM od 4 kg do 25 kg, ne uključujući 25 kg."},{"id":40,"ref":"2/10","category":"Klase i rejoni","prompt":"Maksimalni dolet bespilotnog vazduhoplova kategorije 3 je:","type":"single","statements":null,"options":["Ograničen Pravilnikom na 500 m bez prethodnog odobrenja Direktorata za sve kategorije za sve kategorije","Od 300 m do 500 m od stajne tačke operatera","Ograničen na 300 m od stajne tačke operatera (uključujući i 300)","Do 500 m od stajne tačke operatera (ne uključujući 500 m)"],"correct":0,"key":"","comboPrompt":"","explanation":"Dolet je ograničen na 500 m od operatera bez posebnog odobrenja; za kategoriju 3 ne važi poseban limit od 300 m."},{"id":41,"ref":"2/7","category":"Klase i rejoni","prompt":"Maksimalna visina leta bespilotnog vazduhoplova kategorije 3 je:","type":"single","statements":null,"options":["Ograničena Pravilnikom na 100 m bez prethodnog odobrenja Direktorata za sve kategorije","Više od 100 m iznad terena-bez ograničenja","Do 50 m iznad terena","Do 150 m iznad terena"],"correct":0,"key":"","comboPrompt":"","explanation":"Maksimalna visina bez odobrenja je 100 m iznad terena; 150 m nije opšti limit."},{"id":42,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna brzina leta bespilotnog vazduhoplova kategorije 3 je:","type":"single","statements":null,"options":["Nije ograničena Pravilnikom o bespilotnim vazduhoplovima","Više od 120 m/s-bez ograničenja","Od 75 m/s do 100 m/s","Od 100 m/s do 150 m/s"],"correct":0,"key":"","comboPrompt":"","explanation":"Pravilnik ne propisuje posebno ograničenje brzine za kategoriju 3."},{"id":43,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna masa na poletanju bespilotnih vazduhoplova kategorije 3 je:","type":"single","statements":null,"options":["Od 2 kg do 25 kg (uključujući 25 kg)","Od 4 kg do 25 kg (ne uključujući 25 kg)","Veća od 10 kg do 20 kg (uključujući 20 kg)","Do 25 kg uključujući i gorivo / energiju potrebnu za let"],"correct":1,"key":"","comboPrompt":"","explanation":"MTOM kategorije 3 je od 4 kg do 25 kg, ne uključujući 25 kg."},{"id":44,"ref":"2/3","category":"Klase i rejoni","prompt":"Kategorija 4 bespilotnih vazduhoplova obuhvata:","type":"single","statements":null,"options":["Bespilotne vazduhoplove čija je operativna masa 150 kg, sa maksimalnom visinom leta do 150 m, maksimalnom brzinom leta do 55 m/s i maksimalnim doletom većim od 500 m","Bespilotne vazduhoplove čija je maksimalna masa na poletanju manja od 25 kg do 150 kg","Bespilotne vazduhoplove čija je operativna masa do 100 kg, sa maksimalnom visinom leta do 150 m, maksimalnom brzinom leta do 55 m/s i maksimalnim doletom do 500 m","Bespilotne vazduhoplove čija je maksimalna masa na poletanju od 100 do 150 kg (ne uključujući 150 kg)"],"correct":1,"key":"","comboPrompt":"","explanation":"Kategorija 4 obuhvata MTOM od 25 kg do 150 kg."},{"id":45,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalni dolet bespilotnog vazduhoplova kategorije 4 je:","type":"single","statements":null,"options":["Ograničen na 500 m od stajne tačke operatera (uključujući i 500)","Od 400 m do 500 m od stajne tačke operatera","Bez ograničenja u doletu","Ograničen Pravilnikom na 500 m bez prethodnog odobrenja Direktorata"],"correct":3,"key":"","comboPrompt":"","explanation":"Dolet je ograničen na 500 m od operatera bez posebnog odobrenja; kategorija 4 nema poseban limit od 400 m."},{"id":46,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna visina leta bespilotnog vazduhoplova kategorije 4 je:","type":"single","statements":null,"options":["Više od 100 m iznad terena-bez ograničenja","Do 100 m iznad terena","Ograničena Pravilnikom na 100 m bez prethodnog odobrenja Direktorata za sve kategorije","Do 150 m iznad terena"],"correct":2,"key":"","comboPrompt":"","explanation":"Visina je ograničena na 100 m iznad terena bez prethodnog odobrenja; 150 m nije opšti limit."},{"id":47,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna brzina leta bespilotnog vazduhoplova kategorije 4 je:","type":"single","statements":null,"options":["Od 55 m/s do 75 m/s","Više od 100 m/s-bez ograničenja","Od 75 m/s do 100 m/s","Nije ograničena Pravilnikom o bespilotnim vazduhoplovima"],"correct":3,"key":"","comboPrompt":"","explanation":"Pravilnik ne propisuje posebno ograničenje brzine za kategoriju 4."},{"id":48,"ref":"2/3","category":"Klase i rejoni","prompt":"Maksimalna masa na poletanju bespilotnih vazduhoplova kategorije 4 je:","type":"single","statements":null,"options":["Od 25 kg do 150 kg","Od 4 kg do 150 kg","Do 25 kg uključujući i gorivo / energiju potrebnu za let","Veća od 10 kg do 20 kg (uključujući 20 kg)"],"correct":0,"key":"","comboPrompt":"","explanation":"MTOM kategorije 4 je od 25 kg do 150 kg."},{"id":49,"ref":"2/4","category":"Evidencija i održavanje","prompt":"Koji bespilotni vazduhoplovi se upisuju u evidenciju koju vodi Direktorat:","type":"combo","statements":[{"id":"a","text":"Svi bespilotni vazduhoplovi koji pripadaju kategorijama 3 i 4"},{"id":"b","text":"Bespilotni vazduhoplovi koji pripadaju kategoriji 1 ili 2 pod uslovima navedenim u Pravilniku:"},{"id":"c","text":"Bespilotni vazduhoplovi kategorija 3 i 4 pod uslovima propisanim Pravilnikom"},{"id":"d","text":"Bespilotni vazduhoplovi kategorija 2, 3 i 4"},{"id":"e","text":"Svi bespilotni vazduhoplovi"}],"options":["Samo c","b, c","a, b","Samo e"],"correct":2,"key":"a, b","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"U evidenciju se upisuju svi dronovi kategorija 3 i 4, a dronovi kategorija 1 i 2 samo pod posebnim uslovima (npr. let iznad 100 m, blizina aerodroma, iznad ljudi). Zato a i b."},{"id":50,"ref":"2/4","category":"Evidencija i održavanje","prompt":"Koji bespilotni vazduhoplovi kategorije 1 i 2 se upisuju u evidenciju koju vodi Direktorat:","type":"combo","statements":[{"id":"a","text":"Letenje na visinama većim od 100 m"},{"id":"b","text":"Letenje u blizini aerodroma"},{"id":"c","text":"Letenje na horizontalnoj udaljenosti većoj od 500 m od operatera bespilotnog vazduhoplova"},{"id":"d","text":"Letenje iznad ljudi"},{"id":"e","text":"Letenje u blizini ljudi"},{"id":"f","text":"Letenje u uslovno zabranjenoj zoni"},{"id":"g","text":"Letenje noću"},{"id":"h","text":"Izbacivanje tečnosti ili predmeta ili nošenje spoljnog tereta koji nije element strukture bespilotnog vazduhoplova"}],"options":["a, b, c, d, e, f, g, h","a, c, d, g, h","b, d, e, g","b, d, e, g, h"],"correct":0,"key":"a, b, c, d, e, f, g, h","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Kategorije 1 i 2 upisuju se kada se koriste za letove iznad 100 m, u blizini aerodroma, dalje od 500 m, iznad ili blizu ljudi, u uslovno zabranjenoj zoni, noću ili za spoljni teret i izbacivanje. Zato svi navedeni uslovi."},{"id":51,"ref":"2/4","category":"Evidencija i održavanje","prompt":"Koji bespilotni vazduhoplovi kategorije 3 i 4 se upisuju u evidenciju koju vodi Direktorat:","type":"combo","statements":[{"id":"a","text":"Svi bespilotni vazduhoplovi koji pripadaju kategorijama 3 i 4"},{"id":"b","text":"Bespilotni vazduhoplovi kategorije 3 koji se koriste za letenje na visinama većim od 100 m"},{"id":"c","text":"Bespilotni vazduhoplovi kategorije 3 koji se koriste letenje u blizini aerodroma"},{"id":"d","text":"Bespilotni vazduhoplovi kategorije 3 koji se koriste za letenje na horizontalnoj udaljenosti većoj od 500 m od operatera bespilotnog vazduhoplova"},{"id":"e","text":"Bespilotni vazduhoplovi kategorije 4 koji se koriste za letenje iznad ljudi"},{"id":"f","text":"Bespilotni vazduhoplovi kategorije 4 letenje u blizini ljudi"},{"id":"g","text":"Bespilotni vazduhoplovi kategorije 3 i 4 koji se koriste za letenje u uslovno zabranjenoj zoni"},{"id":"h","text":"Bespilotni vazduhoplovi kategorije 3 i 4 koji se koriste za letenje noću"},{"id":"i","text":"Bespilotni vazduhoplovi kategorije 4 koji se koriste za izbacivanje tečnosti ili predmeta ili nošenje spoljnog tereta koji nije element strukture bespilotnog vazduhoplova"},{"id":"j","text":"Svi bespilotni vazduhoplovi kategorije 4"}],"options":["a","a, c, d, g, h","b, d, e, g, h, j","b, d, e, j"],"correct":0,"key":"a","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Svi dronovi kategorija 3 i 4 upisuju se u evidenciju, bez dodatnih uslova. Zato je tačan samo a."},{"id":52,"ref":"2/4","category":"Evidencija i održavanje","prompt":"Koji bespilotni vazduhoplovi kategorije 1 i 2 se upisuju u evidenciju koju vodi Direktorat:","type":"combo","statements":[{"id":"a","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za letenje na visinama većim od 100 m"},{"id":"b","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste letenje u blizini aerodroma"},{"id":"c","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za letenje na horizontalnoj udaljenosti većoj od 500 m od operatera bespilotnog vazduhoplova"},{"id":"d","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za letenje iznad ljudi"},{"id":"e","text":"Bespilotni vazduhoplovi kategorije 1 i 2 letenje u blizini ljudi"},{"id":"f","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za letenje u uslovno zabranjenoj zoni"},{"id":"g","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za letenje noću"},{"id":"h","text":"Bespilotni vazduhoplovi kategorije 1 i 2 koji se koriste za izbacivanje tečnosti ili predmeta ili nošenje spoljnog tereta koji nije element strukture bespilotnog vazduhoplova"},{"id":"i","text":"Svi bespilotni vazduhoplovi kategorije 1 i 2"}],"options":["a, c, d, e, g, h","a, b, c, d, e, f, g, h, i","b, d, e, h","a, c, d, e, g"],"correct":1,"key":"a, b, c, d, e, f, g, h, i","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Za kategorije 1 i 2 registracija je obavezna u svim navedenim posebnim uslovima; ako se radi o svim dronovima tih kategorija, obuhvaćeni su svi. Ključ obuhvata a–i."},{"id":53,"ref":"2/4","category":"Evidencija i održavanje","prompt":"Na čiji zahtev se bespilotni vazduhoplovi upisuju u evidenciju koju vodi Direktorat:","type":"single","statements":null,"options":["Na zahtev korisnika bespilotnog vlasnika","Na zahtev vlasnika ili korisnika bespilotnog vazduhoplova, a po ovlašćenju vlasnika","Na zahtev korisnika ili operatera bespilotnog vazduhoplova, a uz odobrenje vlasnika","Na zahtev operatera bespilotnog vazduhoplova"],"correct":1,"key":"","comboPrompt":"","explanation":"Zahtev podnosi vlasnik ili korisnik, a korisnik samo uz ovlašćenje vlasnika."},{"id":54,"ref":"2/5","category":"Evidencija i održavanje","prompt":"Uz zahtev za upis u Evidenciju vazduhoplova, vlasnik ili operater, dostavljaju i:","type":"combo","statements":[{"id":"a","text":"Za bespilotne vazduhoplove svih kategorija dokaz o plaćenoj carini ako je vazduhoplov proizveden u inostranstvu ili overenu pismenu izjavu vlasnika ako je vazduhoplov proizveden u Republici Srbiji, odnosno ispravu kojom se dokazuje pravo svojine"},{"id":"b","text":"Za amaterski proizvedene bespilotne vazduhoplove se podnosi overena pismena izjava lica koje je proizvelo vazduhoplov, kao i isprava kojom se dokazuje pravo svojine ako lice koje je proizvelo vazduhoplov nije vlasnik tog vazduhoplova"},{"id":"c","text":"Za bespilotne vazduhoplove kategorija 1, 2 i 3 uputstvo proizvođača za korišćenje bespilotnog vazduhoplova, na srpskom ili na engleskom jeziku"},{"id":"d","text":"Za bespilotni vazduhoplov koji pripada kategoriji 4 podnosilac zahteva je dužan da dostavi Direktoratu tehničku dokumentaciju na osnovu koje može da se utvrdi sposobnost vazduhoplova za bezbedno letenje, kao i da omogući izvođenje demonstracionog leta uz prisustvo ovlašćenog službenog lica Direktorata"},{"id":"e","text":"Za sve kategorije bespilotnih vazduhoplova ugovor o osiguranju od odgovornosti za štetu koja se upotrebom bespilotnog vazduhoplova pričini trećim licima, u skladu sa zakonom kojim se uređuje obavezno osiguranje u saobraćaju"}],"options":["a, b, c, e","a, b, c, d, e","c, d, e","a, b, e"],"correct":1,"key":"a, b, c, d, e","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Uz zahtev se dostavljaju dokaz o carini ili pravo svojine, izjava za amaterski proizveden dron, uputstvo proizvođača, tehnička dokumentacija i demonstracioni let za kategoriju 4, kao i polisa osiguranja. Zato svi a–e."},{"id":55,"ref":"2/6","category":"Evidencija i održavanje","prompt":"Ko je odgovoran za održavanje bespilotnog vazduhoplova:","type":"single","statements":null,"options":["Direktorat, vlasnik ili korisnik","Vlasnik ili operater","Vlasnik ili korisnik","Proizvođač i vlasnik"],"correct":2,"key":"","comboPrompt":"","explanation":"Za održavanje je odgovoran vlasnik ili operater drona."},{"id":56,"ref":"2/6","category":"Evidencija i održavanje","prompt":"Održavanje bespilotnog vazduhoplova se vrši:","type":"single","statements":null,"options":["Individualno koristeći najbolju praksu","U skladu sa uputstvima proizvođača","U skladu sa uputstvima Direktorata","U ovlašćenom servisu"],"correct":1,"key":"","comboPrompt":"","explanation":"Održavanje se vrši prema uputstvu proizvođača, ne prema sopstvenoj proceni ili uputstvu Direktorata."},{"id":57,"ref":"2/7","category":"Aerodromi i vazdušni prostor","prompt":"Maksimalna dozvoljena visina leta bespilotnog vazduhoplova bez prethodnog odobrenja je:","type":"single","statements":null,"options":["U G klasi vazdušnog prostora do 150 m iznad terena (500 ft)","Do 150 m iznad terena (500 ft)","Maksimalna visina leta bespilotnog vazduhoplova nije ograničena Pravilnikom","Do 100 m iznad tla"],"correct":3,"key":"","comboPrompt":"","explanation":"Bez prethodnog odobrenja dron može leteti do 100 m iznad tla."},{"id":58,"ref":"2/7","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova na visinama većim od 100 m iznad terena potrebno je:","type":"single","statements":null,"options":["Prethodno odobrenje Direktorata","Izvršena alokacija vazdušnog prostora","Odobrenje Ministarstva odbrane Republike Srbije","Prethodno odobrenje Direktorata i izvršena alokacija vazdušnog prostora"],"correct":3,"key":"","comboPrompt":"","explanation":"Iznad 100 m potrebni su prethodno odobrenje Direktorata i alokacija vazdušnog prostora."},{"id":59,"ref":"2/7","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova na visinama većim od 100 m iznad terena operater mora:","type":"single","statements":null,"options":["Da podnese zahtev Direktoratu i da izvrši alokaciju vazdušnog prostora","Podnese nadležnoj kontroli letenja odobrenje Ministarstva odbrane Republike Srbije","Podnese Direktoratu dokaz o izvršenoj alokaciji vazdušnog prostora","Ne mora ništa od navedenog"],"correct":0,"key":"","comboPrompt":"","explanation":"Operater mora podneti zahtev Direktoratu i izvršiti alokaciju vazdušnog prostora pre leta iznad 100 m."},{"id":60,"ref":"2/8","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova na aerodromu (ograđeni deo aerodroma / helidroma) operater mora:","type":"single","statements":null,"options":["Pribaviti odobrenje Direktorata i izvršiti alokaciju vazdušnog prostora","Pribaviti odobrenje Direktorata i saglasnost operatera aerodroma / helidroma","Pribaviti odobrenje operatera aerodroma","Pribaviti odobrenje operatera aerodroma / helidroma i izvršiti alokaciju vazdušnog prostora"],"correct":2,"key":"","comboPrompt":"","explanation":"Za let u ograđenom delu aerodroma ili helidroma potrebno je odobrenje operatera aerodroma ili helidroma."},{"id":61,"ref":"2/8","category":"Aerodromi i vazdušni prostor","prompt":"Let bespilotnog vazduhoplova u granicama aerodroma / helidroma podrazumeva:","type":"single","statements":null,"options":["Let unutar ograđenog dela aerodroma / helidroma","Let unutar područja od 1,5 km od referentne tačke aerodroma (ARP)","Let unutar područja od 5 km od referentne tačke aerodroma (ARP)","Let u D klasi vazdušnog prostora do visine od 30m"],"correct":0,"key":"","comboPrompt":"","explanation":"Let u granicama aerodroma znači let unutar ograđenog dela aerodroma ili helidroma."},{"id":62,"ref":"2/8","category":"Aerodromi i vazdušni prostor","prompt":"Let bespilotnog vazduhoplova u blizini aerodroma / helidroma podrazumeva:","type":"single","statements":null,"options":["Let unutar ograđenog dela aerodroma / helidroma","Let unutar područja od 1,5 km od referentne tačke aerodroma (ARP)","Let van granica aerodroma u krugu poluprečnika 5 Km, odnosno 1,5 Km od referentne tačke aerodroma","Let unutar područja od 5 km od referentne tačke aerodroma (ARP)"],"correct":2,"key":"","comboPrompt":"","explanation":"Blizina aerodroma je van granica aerodroma, u krugu do 5 km od ARP-a, odnosno 1,5 km za aerodrome ili helidrome kod kojih je tako propisano."},{"id":63,"ref":"2/8","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova u blizini aerodroma operater mora:","type":"single","statements":null,"options":["Pribaviti odobrenje operatera aerodroma / helidroma i izvršiti alokaciju vazdušnog prostora","Pribaviti odobrenje Direktorata i saglasnost operatera aerodroma / helidroma","Pribaviti odobrenje Direktorata i izvršiti alokaciju vazdušnog prostora","Izvršiti alokaciju vazdušnog prostora"],"correct":2,"key":"","comboPrompt":"","explanation":"Za let u blizini aerodroma potrebno je odobrenje Direktorata i alokacija vazdušnog prostora; saglasnost operatera aerodroma traži se za let u granicama aerodroma."},{"id":64,"ref":"2, 3","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova u granicama i / ili blizini (do 5 Km od ARP-a) vojnog ili mešovitog aerodroma / helidroma operater mora:","type":"single","statements":null,"options":["Pribaviti odobrenje operatera aerodroma / helidroma i izvršiti alokaciju vazdušnog prostora","Pribaviti odobrenje Ministarstva odbrane i izvršiti alokaciju vazdušnog prostora","Pribaviti odobrenje Direktorata i saglasnost operatera aerodroma / helidroma","Pribaviti odobrenje Direktorata i izvršiti alokaciju vazdušnog prostora"],"correct":1,"key":"","comboPrompt":"","explanation":"Za vojni ili mešoviti aerodrom potrebno je odobrenje Ministarstva odbrane i alokacija vazdušnog prostora."},{"id":65,"ref":"3/15","category":"Aerodromi i vazdušni prostor","prompt":"Za let bespilotnog vazduhoplova u Zoni vazdušne bezbednosti unutar 1.000 m od administrativne linije sa Autonomnom pokrajinom Kosovo i Metohija operater mora:","type":"single","statements":null,"options":["Pribaviti odobrenje Ministarstva odbrane","Pribaviti odobrenje Ministarstva odbrane i izvršiti alokaciju vazdušnog prostora","Pribaviti saglasnost Ministarstva odbrane i izvršiti alokaciju vazdušnog prostora","Pribaviti odobrenje Direktorata i saglasnost Ministarstva odbrane"],"correct":0,"key":"","comboPrompt":"","explanation":"U zoni vazdušne bezbednosti unutar 1.000 m od administrativne linije sa Kosovom i Metohijom potrebno je odobrenje Ministarstva odbrane."},{"id":66,"ref":"3/15","category":"Aerodromi i vazdušni prostor","prompt":"Operater bespilotnog vazduhoplova za let bespilotnog vazduhoplova u Zoni vazdušne bezbednosti administrativne linije sa Autonomnom pokrajinom Kosovo i Metohija od Ministarstva odbrane traži odobrenje ako je let:","type":"single","statements":null,"options":["Unutar 500 m od administrativne linije","Unutar 1000 m od administrativne linije","Unutar 1500 m od administrativne linije","Unutar 250 m od administrativne linije, ako je prethodno izvršena i alokacija vazdušnog prostora"],"correct":1,"key":"","comboPrompt":"","explanation":"Ministarstvo odbrane se obaveštava, odnosno traži se odobrenje, kada je let unutar 1.000 m od administrativne linije."},{"id":67,"ref":"2/8/P","category":"Aerodromi i vazdušni prostor","prompt":"Blizina aerodroma od 5 Km od referentne tačke aerodroma / helidroma (ARP) primenjuje se na sledeće aerodrome / helidrome:","type":"single","statements":null,"options":["LYBE, LYBT, LYVR, LYNI, LYKV, LYUZ","LYBE, LYBA, LYBJ, LYBT, LYNI, LYKV","LYBJ, LYNS, LYBT, LYNI, LYKV, LYBE","LYBE, LYVR, LYNI, LYBJ, LYNS, LYPN"],"correct":0,"key":"","comboPrompt":"","explanation":"Pet kilometara primenjuje se na aerodrome LYBE, LYBT, LYVR, LYNI, LYKV i LYUZ."},{"id":68,"ref":"2/8/P","category":"Aerodromi i vazdušni prostor","prompt":"Blizina aerodroma od 5 Km od referentne tačke aerodroma / helidroma (ARP) primenjuje se na sledeće aerodrome / helidrome:","type":"single","statements":null,"options":["Beograd, LYBA, LYBJ, LYBT, Niš, Kraljevo-Morava","Nikola Tesla, Batajnica-Pukovnik-pilot Milenko Pavlović, Vršac, Konstantin Veliki, Morava, Ponikve","Lisičij Jarak, Novi Sad-Čenej, Batajnica, Niš, Kraljevo, Beograd","Nikola Tesla, LYVR, LYNI, LYBJ, LYNS, LYPN"],"correct":1,"key":"","comboPrompt":"","explanation":"To su Nikola Tesla, Batajnica, Vršac, Konstantin Veliki, Morava i Ponikve."},{"id":69,"ref":"3","category":"Aerodromi i vazdušni prostor","prompt":"Zvanični podaci o aerodromima / helidromima za koje se blizina aerodroma / helidroma smatra rastojanje od 1,5 Km od referentne tačke aerodroma / helidroma (ARP) nalaze se:","type":"single","statements":null,"options":["U AIP-u, koji je javno dostupan na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U NOTAM porukama i AIC-u, koji su javno dostupne na stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U NOTAM porukama, koje su javno dostupne na stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U AIP-u i AIC-u"],"correct":0,"key":"","comboPrompt":"","explanation":"Zvanični podaci o aerodromima i ARP-u nalaze se u AIP-u koji objavljuje SMATSA."},{"id":70,"ref":"3/15","category":"Aerodromi i vazdušni prostor","prompt":"Operater bespilotnog vazduhoplova je dužan da najkasnije 5 radnih dana pre nameravanog leta, odnosno najkasnije 24 časa pre nameravanog leta ako to zahtevaju razlozi hitnosti, o nameravanom letu obavesti mesno nadležnu organizacionu jedinicu policije ako planira:","type":"combo","statements":[{"id":"a","text":"Da let obavi iznad ljudi ili u blizini ljudi, po pribavljenom odobrenju Direktorata"},{"id":"b","text":"Da let obavi u blizini infrastrukturnih ili drugih značajnih objekata"},{"id":"c","text":"Da let obavi u uslovno zabranjenoj zoni, po pribavljenom odobrenju Direktorata, osim ako se let obavlja za potrebe ministarstva nadležnog za poslove odbrane, ministarstva nadležnog za unutrašnje poslove i poslove carine"},{"id":"d","text":"Da let obavi u blizini vojnog aerodroma / helidroma"},{"id":"e","text":"Da let obavlja iznad vojnih objekata"},{"id":"f","text":"Ukoliko let obavlja iznad Direktorata"}],"options":["a, b, f","a, b, c, f","a, b, c","c, d, f"],"correct":2,"key":"a, b, c","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Policija se obaveštava najkasnije 5 radnih dana pre leta (24 h u hitnim slučajevima) za let iznad ili blizu ljudi, blizu infrastrukturnih objekata ili u uslovno zabranjenoj zoni. Zato a, b, c."},{"id":71,"ref":"3/15","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova obavlja iznad ili u blizini ljudi, značajnih infrastrukturnih i drugih objekata ili u uslovno zabranjenoj zoni, operater o nameravanom letu obaveštava:","type":"single","statements":null,"options":["Ministarstvo odbrane, ako snima iz vazdušnog prostora i vrši alokaciju vazdušnog prostora","Mesno nadležnu organizacionu jedinicu policije","Direktorat i vrši alokaciju vazdušnog prostora","Najbližu policijsku stanicu i Direktorat"],"correct":1,"key":"","comboPrompt":"","explanation":"Obaveštava se mesno nadležna organizaciona jedinica policije, ne Direktorat ili najbliža stanica po automatizmu."},{"id":72,"ref":"3/15","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova obavlja iznad ili u blizini ljudi, značajnih infrastrukturnih i drugih objekata ili u uslovno zabranjenoj zoni, operater o nameravanom letu obaveštava mesno nadležnu organizacionu jedinicu policije:","type":"single","statements":null,"options":["5 radnih dana pre nameravanog leta, odnosno najkasnije 12 časova ako to zahtevaju razlozi hitnosti","5 radnih dana pre nameravanog leta, odnosno najkasnije 24 časa ako to zahtevaju razlozi hitnosti","7 radnih dana pre nameravanog leta, odnosno najkasnije 24 časa ako to zahtevaju razlozi hitnosti","5 radnih dana pre nameravanog leta, odnosno najkasnije 48 časova ako to zahtevaju razlozi hitnosti"],"correct":1,"key":"","comboPrompt":"","explanation":"Rok je 5 radnih dana, a u hitnim slučajevima najkasnije 24 časa pre leta."},{"id":73,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira na visinama većim od 100 m iznad tla:","type":"single","statements":null,"options":["Mora se prethodno izvršiti alokacija vazdušnog prostora","Pribaviti saglasnost Ministarstva unutrašnjih poslova i lokalne samouprave","Mora se prethodno dobiti odobrenje od Direktorata i Ministarstva odbrane","Mora se prethodno dobiti odobrenje od Direktorata i nadležne jedinice kontrole letenja"],"correct":0,"key":"","comboPrompt":"","explanation":"Za let iznad 100 m prethodno se alocira vazdušni prostor; odobrenje Direktorata se traži kada je propisom predviđeno."},{"id":74,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira u blizini aerodroma nezavisno od planirane visine leta:","type":"single","statements":null,"options":["Pribaviti saglasnost operatera aerodroma i nadležne jedinice kontrole letenja","Mora se prethodno izvršiti alokacija vazdušnog prostora","Mora se prethodno dobiti odobrenje od Direktorata i operatera aerodroma","Mora se prethodno dobiti odobrenje od Direktorata i nadležne jedinice kontrole letenja"],"correct":1,"key":"","comboPrompt":"","explanation":"Blizina aerodroma je poseban uslov: alokacija vazdušnog prostora potrebna je nezavisno od visine leta."},{"id":75,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira u blizini aerodroma na visini manjoj od 50 m iznad tla:","type":"single","statements":null,"options":["Mora se prethodno izvršiti alokacija vazdušnog prostora","Pribaviti saglasnost operatera aerodroma i nadležne jedinice kontrole letenja","Nisu potrebna odobrenja","Mora se prethodno dobiti odobrenje od Direktorata i operatera aerodroma"],"correct":0,"key":"","comboPrompt":"","explanation":"I ispod 50 m u blizini aerodroma potrebna je prethodna alokacija vazdušnog prostora; nema izuzetka „nisu potrebna odobrenja“."},{"id":76,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira u blizini aerodroma ili na visini većoj od 100 m iznad tla:","type":"single","statements":null,"options":["Mora se prethodno dobiti odobrenje od Direktorata i operatera aerodroma","Nisu potrebna odobrenja","Pribaviti saglasnost operatera aerodroma i nadležne jedinice kontrole letenja","Mora se prethodno izvršiti alokacija vazdušnog prostora"],"correct":3,"key":"","comboPrompt":"","explanation":"Ako je let u blizini aerodroma ili iznad 100 m, prethodno se vrši alokacija vazdušnog prostora."},{"id":77,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira u blizini aerodroma ili na visini većoj od 100 m iznad tla, zahtev za alokaciju vazdušnog prostora podnosi:","type":"single","statements":null,"options":["Direktorat ili Ministarstvo odbrane","Operater odnosno korisnik bespilotnog vazduhoplova","Vlasnik, odnosno operater bespilotnog vazduhoplova","Korisnik bespilotnog vazduhoplova"],"correct":2,"key":"","comboPrompt":"","explanation":"Zahtev za alokaciju podnosi vlasnik, odnosno operater drona."},{"id":78,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Ukoliko se let bespilotnog vazduhoplova planira u blizini aerodroma ili na visini većoj od 100 m iznad tla, zahtev za alokaciju vazdušnog prostora se podnosi:","type":"single","statements":null,"options":["Jedinici za upravljanje vazdušnim prostorom u okviru Kontrole letenja Srbije i Crne Gore (SMATSA)","Jedinici za upravljanje vazdušnim prostorom u okviru Direktorat","Službi traganja i spasavanja (SAR)","Nikome-alokacija vazdušnog prostora nije obavezna"],"correct":0,"key":"","comboPrompt":"","explanation":"Zahtev se podnosi jedinici za upravljanje vazdušnim prostorom u okviru SMATSA-e."},{"id":79,"ref":"3/6","category":"Aerodromi i vazdušni prostor","prompt":"Jedinica za upravljanje vazdušnim prostorom kojoj se podnosi zahtev za alokaciju vazdušnog prostora se nalazi u okviru:","type":"single","statements":null,"options":["Pružaoca usluga u vazdušnoj plovidbi-Kontrole letenja Srbije i Crne Gore (SMATSA)","Direktorata i Ministarstva odbrane","Ministarstva odbrane","Direktorata"],"correct":0,"key":"","comboPrompt":"","explanation":"Ta jedinica se nalazi u okviru pružaoca usluga u vazdušnoj plovidbi — Kontrole letenja Srbije i Crne Gore (SMATSA)."},{"id":80,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Zahtev za alokaciju vazdušnog prostora se podnosi jedinici za upravljanje vazdušnim prostorom u okviru Kontrole letenja Srbije i Crne Gore (SMATSA):","type":"single","statements":null,"options":["Najkasnije 5 radna dana, a izuzetno 2 sata pre nameravanog leta bespilotnog vazduhoplova ako je zahtev hitan","Najranije 5 a najkasnije 2 radna dana pre planiranog leta bespilotnog vazduhoplova","Najkasnije 2 radna dana pre nameravanog leta bespilotnog vazduhoplova","Najkasnije 5 radnih dana pre nameravanog leta bespilotnog vazduhoplova"],"correct":2,"key":"","comboPrompt":"","explanation":"Zahtev se podnosi najkasnije 2 radna dana pre planiranog leta."},{"id":81,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Zahtev za alokaciju vazdušnog prostora se podnosi posredstvom:","type":"single","statements":null,"options":["Faksa, elektronske pošte ili korišćenjem odgovarajuće aplikacije ili internet platforme, ako je ona dostupna","Elektronskom poštom isključivo","Elektronskom poštom, internet aplikacijom ili SMS porukom","Brzom poštom ili preporučenom pošiljkom"],"correct":0,"key":"","comboPrompt":"","explanation":"Zahtev se može podneti faksom, elektronskom poštom ili preko odgovarajuće aplikacije ili internet platforme."},{"id":82,"ref":"2, 3","category":"Aerodromi i vazdušni prostor","prompt":"O zahtevu za alokaciju vazdušnog prostora odlučuje:","type":"single","statements":null,"options":["Ministarstvo odbrane i Ministarstvo unutrašnjih poslova","Jedinica za upravljanje vazdušnim prostorom u okviru Kontrole letenja Srbije i Crne Gore (SMATSA)","Niko-izvršena alokacija znači da je let odobren i prihvaćen kako je i planirano","Direktorat i Ministarstvo odbrane"],"correct":1,"key":"","comboPrompt":"","explanation":"O zahtevu odlučuje jedinica za upravljanje vazdušnim prostorom u okviru SMATSA-e."},{"id":83,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Kada odlučuje o zahtevu za alokaciju vazdušnog prostora Jedinica za upravljanje vazdušnim prostorom može da:","type":"single","statements":null,"options":["Odobri li poništi zahtev","Odobri zahtev (jednom odobrena alokacija se ne može promeniti do isteka predviđenog vremena)","Donosi odluku o alokaciji vazdušnog prostora i objavljuje je","Donosi odluku o alokaciji vazdušnog prostora, objavljuje je i po potrebi, stavlja je van snage"],"correct":3,"key":"","comboPrompt":"","explanation":"Jedinica donosi odluku o alokaciji, objavljuje je i po potrebi stavlja van snage."},{"id":84,"ref":"3/7","category":"Aerodromi i vazdušni prostor","prompt":"u skladu a kojim propisom postupa Jedinica za upravljanje vazdušnim prostorom kada odlučuje o zahtevu za alokaciju vazdušnog prostora:","type":"single","statements":null,"options":["Dnevnim planom upotrebe vazdušnog prostora i dnevnim planovima letenja","Dnevnim planovima letenja i pravilima prioriteta","Zakonom o vazdušnom saobraćaju","Propisom kojim se uređuje upravljanja vazdušnim prostorom (Uredba o upravljanju vazdušnim prostorom)"],"correct":3,"key":"","comboPrompt":"","explanation":"Postupa po Uredbi o upravljanju vazdušnim prostorom."},{"id":85,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"U vazdušnom prostoru koji je prethodno alociran za potrebe drugog korisnika:","type":"single","statements":null,"options":["Nije dozvoljeno letenje bespilotnog vazduhoplova","Dozvoljeno je letenje bespilotnog vazduhoplova samo u uslovima vidljivosti","Dozvoljeno je letenje bespilotnog vazduhoplova","Dozvoljeno je letenje bespilotnog vazduhoplova, pod uslovom da je i drugi korisnik bespilotnim vazduhoplov"],"correct":0,"key":"","comboPrompt":"","explanation":"Ako je prostor već alociran drugom korisniku, let drona nije dozvoljen."},{"id":86,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Kada odlučuje o zahtevu za alokaciju vazdušnog prostora, Jedinica za upravljanje vazdušnim prostorom postupa:","type":"single","statements":null,"options":["U zavisnosti od broja operatera koji su se prijavili","U skladu sa meteorološkom situacijom u prijavljenom rejonu letenja","U zavisnosti od značaj operatera koji su se prijavili","Po pravilima prioriteta datim u propisu kojim se uređuje upravljanje vazdušnim prostorom"],"correct":3,"key":"","comboPrompt":"","explanation":"Jedinica postupa po pravilima prioriteta iz propisa o upravljanju vazdušnim prostorom."},{"id":87,"ref":"2, 3","category":"Aerodromi i vazdušni prostor","prompt":"Zahtev za alokaciju vazdušnog prostora podnosi se:","type":"single","statements":null,"options":["Slobodnim tekstom i pratećom tabelom","Na obrascu utvrđenim propisom kojim se reguliše upravljanje vazdušnim prostorom","Na memorandumu Direktorata","Na obrascu nadležne jedinice kontrole letenja"],"correct":1,"key":"","comboPrompt":"","explanation":"Zahtev se podnosi na propisanom obrascu."},{"id":88,"ref":"2/9","category":"Aerodromi i vazdušni prostor","prompt":"Uz zahtev za alokaciju vazdušnog prostora, vlasnik, odnosno korisnik podnosi i:","type":"single","statements":null,"options":["Odobrenje Direktorata iz član 7, stav 1 ili člana 8, stav 2 Pravilnika o bespilotnim vazduhoplovima","Odobrenje Direktorata i odobrenja ostalih nadležnih organa","Odobrenje po članovima 11, stav 2 i 12, stav 2 Pravilnika o bespilotnim vazduhoplovima","Polisu osiguranja za bespilotnim vazduhoplov"],"correct":0,"key":"","comboPrompt":"","explanation":"Uz zahtev se podnosi odobrenje Direktorata iz člana 7. stav 1. ili člana 8. stav 2. Pravilnika."},{"id":89,"ref":"3/14","category":"Aerodromi i vazdušni prostor","prompt":"Nadležna jedinica kontrole letenja ili jedinica za upravljanje vazdušnim prostorom može prekinuti aktivnosti u alociranom vazdušnom prostoru u sledećim slučajevima:","type":"single","statements":null,"options":["Ako kroz alocirani prostor mora da proleti vazduhoplov u stanju nužde","U slučaju letova vazduhoplovima sa STS indikatorima MEDEVAC/SAR/FFR u planu leta","U slučaju OAT letova za obavljanje hitnih operativnih poslova (MUP i Vojska Srbije)","Ako vazduhoplov izbegava meteorološku pojavu koja je opasna za letenje"],"correct":0,"key":"","comboPrompt":"","explanation":"Ključ iz dokumenta je a: prekid je dozvoljen kada kroz alocirani prostor mora da proleti vazduhoplov u stanju nužde. Napomena: isti režim prekida odnosi se i na OAT hitne letove, izbegavanje opasne meteo pojave i MEDEVAC/SAR/FFR."},{"id":90,"ref":"3/14","category":"Aerodromi i vazdušni prostor","prompt":"Ko može prekinuti aktivnosti u alociranom vazdušnom prostoru u slučajevima vazduhoplova u stanju nužde, OAT letova (Vojska Srbije i MUP) za hitne operativne potrebe, ako vazduhoplov izbegava meteorološku pojavu koja je opasna za letenje ili u slučaju leta sa STS indikatorima MEDEVAC/SAR/FFR navedenim u planu leta:","type":"single","statements":null,"options":["Nadležna jedinica kontrole letenja ili nadležna jedinica za upravljanje vazdušnim prostorom","Niko nema ovlašćenje za prekidanje aktivnosti u alociranom prostoru","Samo nadležna jedinica kontrole letenja","Samo jedinica za upravljanje vazdušnim prostorom"],"correct":0,"key":"","comboPrompt":"","explanation":"Aktivnosti može prekinuti nadležna jedinica kontrole letenja ili nadležna jedinica za upravljanje vazdušnim prostorom."},{"id":91,"ref":"3/14","category":"Aerodromi i vazdušni prostor","prompt":"Kada jedinica za upravljanje vazdušnim prostorom ili nadležna služba kontrole letenja prekine aktivnosti u alociranom vazdušnom prostoru, operater bespilotnog vazduhoplova:","type":"single","statements":null,"options":["Na manjoj visini od prijavljene menja rejon letenja","Vrši pojačano osmatranje vazdušnog prostora i izbegavanje sudara po potrebi","Odmah po obaveštenju prekida let bespilotnog vazduhoplova na bezbedan način i o tome obaveštava organ koji je prekinuo aktivnost","Vrši snižavanje bespilotnog vazduhoplova na bezbednu visinu"],"correct":2,"key":"","comboPrompt":"","explanation":"Operater odmah, bezbedno, prekida let i obaveštava organ koji je prekinuo aktivnost."},{"id":92,"ref":"2/10","category":"Aerodromi i vazdušni prostor","prompt":"Maksimalna dozvoljena udaljenost bespilotnog vazduhoplova od operatera iznosi:","type":"single","statements":null,"options":["500 m osim ako Direktorat nije odobrio veću udaljenost i podnosilac zahteva nije dostavio procenu rizika","500 m u D klasi vazdušnog prostora, i 1000 m u G klasi vazdušnog prostora","Do 1000 m uz odgovarajuću procenu rizika","500 m do visine leta od 100 m iznad tla i 250 m iznad visine od 100 m iznad tla"],"correct":0,"key":"","comboPrompt":"","explanation":"Maksimalna udaljenost je 500 m, osim ako Direktorat odobri veću uz procenu rizika."},{"id":93,"ref":"2/10","category":"Aerodromi i vazdušni prostor","prompt":"Ko može odobriti let na udaljenosti većoj od 500 m od operatera do bespilotnog vazduhoplova:","type":"single","statements":null,"options":["Nadležna služba kontrole letenja","Jedinica za upravljanje vazdušnim prostorom","Direktorat uz dostavljenu procenu rizika","Direktorat i nadležna jedinica kontrole letenja"],"correct":2,"key":"","comboPrompt":"","explanation":"Veću udaljenost od 500 m odobrava Direktorat na osnovu procene rizika."},{"id":94,"ref":"2/11","category":"Bezbednost i zabrane","prompt":"Letenje iznad ljudi je zabranjeno:","type":"single","statements":null,"options":["Osim ako MUP Republike Srbije ne odobri takvo letenje","Nije definisano Pravilnikom o bespilotnim vazduhoplovima","Osim ako Direktorat ne odobri takvo letenje","Osim za let na visinama većim od 100 m iznad tla"],"correct":2,"key":"","comboPrompt":"","explanation":"Letenje iznad ljudi je zabranjeno, osim kada ga Direktorat izričito odobri."},{"id":95,"ref":"2/11","category":"Bezbednost i zabrane","prompt":"Da bi Direktorat odobrio letenje iznad ljudi potrebno je:","type":"single","statements":null,"options":["Bespilotni vazduhoplov bude kategorije 1 ili kategorije 2 uz uslov maksimalne brzine do 19 m/s i kinetičke energije do 80 J","Nije definisano Pravilnikom o bespilotnim vazduhoplovima","Bespilotni vazduhoplov bude kategorije 1 maksimalne brzine 5 m/s i kinetičke energije do 8 J","Da masa bespilotnog vazduhoplova bude do 4 Kg, maksimalna brzina do 19 m/s"],"correct":0,"key":"","comboPrompt":"","explanation":"Direktorat može odobriti let iznad ljudi za kategoriju 1 ili 2, uz maksimalnu brzinu do 19 m/s i kinetičku energiju do 80 J."},{"id":96,"ref":"2/12","category":"Bezbednost i zabrane","prompt":"Horizontalna udaljenost bespilotnog vazduhoplova od ljudi ne sme da bude manja od:","type":"combo","statements":[{"id":"a","text":"30 m, osim ako su ispunjeni uslovi da Direktorat odobri drugačije"},{"id":"b","text":"25 m osim ako MUP Republike Srbije ne odobri drugačije"},{"id":"c","text":"5 m"},{"id":"d","text":"15 m"},{"id":"e","text":"i ako su lica osigurana od povrede"},{"id":"f","text":"ako je bespilotni vazduhoplov kategorije 1 ili 2"}],"options":["b, e, f","b, f","a","c, e, f"],"correct":2,"key":"a","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Horizontalna udaljenost od ljudi ne sme biti manja od 30 m, osim ako su ispunjeni uslovi za odobrenje drugačijeg leta."},{"id":97,"ref":"2/12","category":"Bezbednost i zabrane","prompt":"Let bespilotnog vazduhoplova na horizontalnoj udaljenosti manjoj od 30 m od ljudi Direktorat odobrava u sledećim slučajevima:","type":"combo","statements":[{"id":"a","text":"Da se ne leti na horizontalnoj udaljenosti manjoj od 5 m od ljudi"},{"id":"b","text":"Da je bespilotni vazduhoplov kategorije 1 ili 2"},{"id":"c","text":"Da je bespilotni vazduhoplov kategorije 1"},{"id":"d","text":"Da je bespilotni vazduhoplov kategorije 2"},{"id":"e","text":"Da se ne leti na horizontalnoj udaljenosti manjoj od 3 m od ljudi"},{"id":"f","text":"Da bespilotni vazduhoplov kategorije 2 može leteti brzinom manjom od 3 m/s (low speed mode)"},{"id":"g","text":"Da bespilotni vazduhoplov kategorije 1 može leteti brzinom manjom od 3 m/s (low speed mode)"},{"id":"h","text":"Ako je kinetička energija do 80 J i bespilotni vazduhoplov je opremljen \" low speed mode\""}],"options":["b","b, e, f, g","c, d, e, h","a, b, f"],"correct":3,"key":"a, b, f","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Odobrenje za let bliže od 30 m vezuje se za kategoriju 1 ili 2, zabranu prilaska bliže od 5 m i low-speed režim za kategoriju 2 (manje od 3 m/s). Zato a, b, f."},{"id":98,"ref":"2, 3","category":"Bezbednost i zabrane","prompt":"Let bespilotnog vazduhoplova na horizontalnoj udaljenosti manjoj od 500 m od objekata Narodne skupštine, Vlade, Generalnog sekretarijata predsednika Republike, republičkih i pokrajinskih organa državne uprave i lokalne samouprave, Vojske Srbije, sudova, javnih tužilaštva, stranih diplomatskih predstavništva, kao i od značajnih infrastrukturnih objekata u oblasti energetike, saobraćaja, telekomunikacija i vodosnabdevanja:","type":"combo","statements":[{"id":"a","text":"Nije dozvoljeno bez prethodnog odobrenja vlasnika ili korisnika objekta i obaveštenja mesno nadležne jedinice policije MUP-a Republike Srbije"},{"id":"b","text":"Dozvoljeno je ako korisnik ili vlasnik bespilotnog vazduhoplova ima odobrenje vlasnika ili korisnika objekta"},{"id":"c","text":"Dozvoljeno je ako je obaveštena mesno nadležna jedinica policije MUP-a Republike Srbije"},{"id":"d","text":"Dozvoljeno je ako je to prethodno odobrio MUP Republike Srbije i Ministarstvo odbrane Republike Srbije"},{"id":"e","text":"Da je bespilotni vazduhoplov kategorije 1 ili 2 i da je izvršena alokacija vazdušnog prostora"}],"options":["a","b, e","a, e","d, e"],"correct":0,"key":"a","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Let bliže od 500 m od ključnih državnih objekata i značajne infrastrukture nije dozvoljen bez prethodnog odobrenja vlasnika ili korisnika objekta i obaveštenja mesno nadležnoj policiji."},{"id":99,"ref":"3/15","category":"Bezbednost i zabrane","prompt":"Obaveštenje mesno nadležnoj jedinici policije za let bespilotnog vazduhoplova na horizontalnoj udaljenosti manjoj od 500 m od objekata Narodne skupštine, Vlade, Generalnog sekretarijata predsednika Republike, republičkih i pokrajinskih organa državne uprave i lokalne samouprave, Vojske Srbije, sudova, javnih tužilaštva, stranih diplomatskih predstavništva, kao i od značajnih infrastrukturnih objekata u oblasti energetike, saobraćaja, telekomunikacija i vodosnabdevanja:","type":"single","statements":null,"options":["Vrši se najkasnije 48 časova pre nameravanog leta, odnosno najkasnije 24 časa ako to razlozi hitnosti nalažu","Vrši se pisanim putem najkasnije 48 časova pre nameravanog leta preko pisarnice Direktorata","Vrši se najkasnije 5 radnih dana pre nameravanog leta, odnosno najkasnije 24 časa ako to razlozi hitnosti nalažu","Vrši se elektronskom poštom ili faksom"],"correct":2,"key":"","comboPrompt":"","explanation":"Obaveštenje policiji šalje se najkasnije 5 radnih dana pre leta, odnosno 24 časa u hitnim slučajevima."},{"id":100,"ref":"2/14","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi kategorija 1 i 2 mogu se koristiti:","type":"single","statements":null,"options":["U rejonima I, II, III i IV bez prethodnog odobrenja Direktorata","U rejonima I i II","U rejonima I i II i u rejonima III i IV uz odobrenje Direktorata","U svim rejonima uz prethodno odobrenje Direktorata"],"correct":0,"key":"","comboPrompt":"","explanation":"Kategorije 1 i 2 mogu se koristiti u rejonima I–IV bez prethodnog odobrenja Direktorata."},{"id":101,"ref":"2/14","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi kategorija 1 mogu se koristiti:","type":"single","statements":null,"options":["U rejonima I, II, III i IV bez prethodnog odobrenja Direktorata","U svim rejonima uz prethodno odobrenje Direktorata","U rejonima I i II","U rejonima I i II i u rejonima III i IV uz odobrenje Direktorata"],"correct":0,"key":"","comboPrompt":"","explanation":"Kategorija 1 može u svim rejonima bez prethodnog odobrenja."},{"id":102,"ref":"2/14","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi kategorija 2 mogu se koristiti:","type":"single","statements":null,"options":["U rejonima I i II","U svim rejonima uz prethodno odobrenje Direktorata","U rejonima I, II, III i IV bez prethodnog odobrenja Direktorata","U rejonima I i II i u rejonima III i IV uz odobrenje Direktorata"],"correct":2,"key":"","comboPrompt":"","explanation":"Kategorija 2 može u svim rejonima bez prethodnog odobrenja."},{"id":103,"ref":"2/14","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi kategorije 3 mogu se koristiti:","type":"single","statements":null,"options":["U rejonima I, II bez prethodnog odobrenja Direktorata i u rejonima III i IV uz prethodno odobrenje Direktorata","U svim rejonima bez prethodnog odobrenja Direktorata","U rejonima I i II, III i IV uz prethodno odobrenje Direktorata","U rejonima I i II"],"correct":0,"key":"","comboPrompt":"","explanation":"Kategorija 3 može u rejonima I i II bez odobrenja, a u III i IV uz prethodno odobrenje Direktorata."},{"id":104,"ref":"2/14","category":"Klase i rejoni","prompt":"Bespilotni vazduhoplovi kategorije 4 mogu se koristiti:","type":"single","statements":null,"options":["U rejonima I, II bez prethodnog odobrenja Direktorata i u rejonima III i IV uz prethodno odobrenje Direktorata","U rejonima I i II","U rejonima I i II, III i IV uz prethodno odobrenje Direktorata","U svim rejonima bez prethodnog odobrenja Direktorata"],"correct":1,"key":"","comboPrompt":"","explanation":"Kategorija 4 može samo u rejonima I i II."},{"id":105,"ref":"2/14","category":"Klase i rejoni","prompt":"U rejonima I i II se mogu koristiti bespilotni vazduhoplovi sledećih klasa:","type":"single","statements":null,"options":["Bespilotni vazduhoplovi svih klasa bez prethodnog odobrenja Direktorata","Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja Direktorata i klasa 3 i 4 uz prethodnu alokaciju vazdušnog prostora","Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja i klasa 3 i 4 uz prethodno odobrenje Direktorata","Bespilotni vazduhoplovi 3 i 4"],"correct":0,"key":"","comboPrompt":"","explanation":"U rejonima I i II sve klase mogu leteti bez prethodnog odobrenja Direktorata."},{"id":106,"ref":"2/14","category":"Klase i rejoni","prompt":"U rejonima III se mogu koristiti bespilotni vazduhoplovi sledećih klasa:","type":"single","statements":null,"options":["Bespilotni vazduhoplovi klasa 1, 2 i klase 3 uz prethodno odobrenje Direktorata","Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja i klasa 3 i 4 uz prethodno odobrenje Direktorata","Bespilotni vazduhoplovi 1 i 2","Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja Direktorata i klasa 3 i 4 uz prethodnu alokaciju vazdušnog prostora"],"correct":0,"key":"","comboPrompt":"","explanation":"U rejonu III klase 1 i 2 lete bez odobrenja, a klasa 3 uz prethodno odobrenje Direktorata."},{"id":107,"ref":"2/14","category":"Klase i rejoni","prompt":"U rejonima IV se mogu koristiti bespilotni vazduhoplovi sledećih klasa:","type":"single","statements":null,"options":["Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja i klasa 3 i 4 uz prethodno odobrenje Direktorata","Bespilotni vazduhoplovi 1 i 2","Bespilotni vazduhoplovi klasa 1, 2 i klase 3 uz prethodno odobrenje Direktorata","Bespilotni vazduhoplovi klasa 1 i 2 bez prethodnog odobrenja Direktorata i klasa 3 i 4 uz prethodnu alokaciju vazdušnog prostora"],"correct":2,"key":"","comboPrompt":"","explanation":"U rejonu IV klase 1 i 2 lete bez odobrenja, a klasa 3 uz prethodno odobrenje Direktorata."},{"id":108,"ref":"1, 2","category":"Klase i rejoni","prompt":"U uslovno zabranjenoj zoni LYR-8 Beograd, mogu leteti bespilotni vazduhoplovi:","type":"single","statements":null,"options":["Uz prethodno odobrenje Direktorata koji pribavlja mišljenje MUP-a i Ministarstva odbrane Republike Srbije","Uz prethodno odobrenje Direktorata i MUP-a Republike Srbije","Uz prethodno odobrenje Ministarstva odbrane Republike Srbije i obaveštenje mesno nadležnoj jedinici policije","Ne mogu leteti bespilotni vazduhoplovi bez izvršene alokacije vazdušnog prostora"],"correct":0,"key":"","comboPrompt":"","explanation":"U LYR-8 Beogradu potrebno je prethodno odobrenje Direktorata, koji pribavlja mišljenje MUP-a i Ministarstva odbrane."},{"id":109,"ref":"2/16","category":"Bezbednost i zabrane","prompt":"Bespilotni vazduhoplov može da leti u uslovima vidljivosti koji omogućavaju:","type":"single","statements":null,"options":["Da bespilotni vazduhoplov bude stalno u vidnom polju operatera danju i noću samo u rejonima I i II","Da bespilotni vazduhoplov bude stalno u vidnom polju operatera danju i noću uz prethodno odobrenje Direktorata","Da bespilotni vazduhoplov bude stalno u vidnom polju operatera danju i noću ako je opremljen svetlima","Danju i noću bez prethodnih odobrenja ako je bespilotni vazduhoplov stalno u vidnom polju operatera"],"correct":1,"key":"","comboPrompt":"","explanation":"Let je dozvoljen u uslovima vidljivosti koji omogućavaju da dron bude stalno u vidnom polju operatera; noću je potrebno prethodno odobrenje Direktorata."},{"id":110,"ref":"2/16","category":"Bezbednost i zabrane","prompt":"Smatra se da je bespilotni vazduhoplov u vidnom polju operatera ako:","type":"single","statements":null,"options":["Je operater neprekidno u vizuelnom kontaktu sa bespilotnim vazduhoplovom, bez korišćenja spoljnih optičkih ili elektronskih pomagala","Operater minimalno 95% vremena leta može odrediti položaj u prostoru, poziciju, visinu, brzinu i pravac leta bespilotnog vazduhoplova","Bespilotni vazduhoplov leti danju kad operater vidi bespilotni vazduhoplov tokom leta i noću ako tokom leta može da utvrdi poziciju bespilotnog vazduhoplova","Operater može odrediti položaj u prostoru, poziciju, visinu, brzinu i pravac leta bespilotnog vazduhoplova"],"correct":0,"key":"","comboPrompt":"","explanation":"Dron je u vidnom polju ako je operater neprekidno u vizuelnom kontaktu sa njim, bez optičkih ili elektronskih pomagala; instrumentalni podaci sami po sebi nisu dovoljni."},{"id":111,"ref":"2/16","category":"Bezbednost i zabrane","prompt":"Sredstva za korekciju vida (naočare ili kontaktna sočiva) ne smatraju spoljnim pomagalom:","type":"single","statements":null,"options":["Smatraju se optičkim ili elektronskim pomagalom za održavanje vizuelnog kontakta operatera sa bespilotnim vazduhoplovom i ako se koristi oprema za letenje iz prvog lica (FPV-first person view)","Smatraju se optičkim ili elektronskim pomagalom za održavanje vizuelnog kontakta operatera sa bespilotnim vazduhoplovom","Ne smatraju se optičkim ili elektronskim pomagalom za održavanje vizuelnog kontakta operatera sa bespilotnim vazduhoplovom","Ne smatraju se optičkim ili elektronskim pomagalom za održavanje vizuelnog kontakta operatera sa bespilotnim vazduhoplovom, ako se koristi oprema za letenje iz prvog lica (FPV-first person view)"],"correct":2,"key":"","comboPrompt":"","explanation":"Naočare i kontaktna sočiva za korekciju vida ne smatraju se spoljnim optičkim ili elektronskim pomagalom."},{"id":112,"ref":"2/16","category":"Bezbednost i zabrane","prompt":"Bespilotni vazduhoplov može da leti u uslovima vidljivosti:","type":"single","statements":null,"options":["Danju i noću bez prethodnih odobrenja, i izvršenu alokaciju vazdušnog prostora","Danju u svim rejonima i noću samo u rejonima I i II","Danju","Danju i noću uz prethodno odobrenje Direktorata"],"correct":3,"key":"","comboPrompt":"","explanation":"Let danju je moguć u VLOS-u; noću je potrebno prethodno odobrenje Direktorata."},{"id":113,"ref":"2/17","category":"Bezbednost i zabrane","prompt":"Bespilotnim vazduhoplovom je zabranjeno:","type":"single","statements":null,"options":["Prevoziti ljude i životinje","Prevoziti ljude, životinje i opasnu robu","Prevoziti opasnu robu i ljude, dok je životinje moguće prevoziti samo danju u rejonima I i II","Prevoziti opasne materije"],"correct":1,"key":"","comboPrompt":"","explanation":"Zabranjen je prevoz ljudi, životinja i opasne robe."},{"id":114,"ref":"2/17","category":"Bezbednost i zabrane","prompt":"Prilikom korišćenja bespilotnih vazduhoplova zabranjeno je:","type":"single","statements":null,"options":["Upravljati sa više bespilotnih vazduhoplova istovremeno ili upravljati sa ili iz objekta u pokretu","Upravljati sa više bespilotnih vazduhoplova istovremeno bez odobrenja Direktorata ili upravljati sa ili iz objekta u pokretu","Upravljati sa više bespilotnih vazduhoplova istovremeno","Upravljati bespilotnim vazduhoplovom sa ili iz objekta u pokretu"],"correct":0,"key":"","comboPrompt":"","explanation":"Zabranjeno je upravljati sa više dronova istovremeno ili sa objekta u pokretu, odnosno iz njega; za to nije predviđeno automatsko odobrenje."},{"id":115,"ref":"2/17","category":"Bezbednost i zabrane","prompt":"Prilikom korišćenja bespilotnog vazduhoplova zabranjeno je:","type":"combo","statements":[{"id":"a","text":"Prevoziti ljude, životinje i opasnu robu"},{"id":"b","text":"Prevoziti ljude i opasne materije"},{"id":"c","text":"Prevoziti životinje bez odobrenja Direktorata"},{"id":"d","text":"Upravljati bespilotnim vazduhoplovom sa ili iz vozila u pokretu"},{"id":"e","text":"Upravljati bespilotnim vazduhoplovom iz drugog vazduhoplova"},{"id":"f","text":"Upravljati sa više bespilotnih vazduhoplova istovremeno"},{"id":"g","text":"Upravljati sa više bespilotnih vazduhoplova istovremeno, osim ako nisu kategorije 1"},{"id":"h","text":"Prevoziti ljude, opasne materije i upravljati sa više bespilotnih vazduhoplova istovremeno"}],"options":["b, e, f, g","b","a, d, f","b, c, e, f"],"correct":2,"key":"a, d, f","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Zabranjeni su prevoz ljudi, životinja i opasne robe, upravljanje iz vozila u pokretu i upravljanje sa više dronova istovremeno. Zato a, d, f."},{"id":116,"ref":"2/17","category":"Bezbednost i zabrane","prompt":"Prilikom korišćenja bespilotnih vazduhoplova zabranjeno je:","type":"single","statements":null,"options":["Nošenje spoljnog tereta koji nije element strukture i opreme tog bespilotnog vazduhoplova","Nošenje spoljnog tereta koji nije element strukture i opreme tog bespilotnog vazduhoplova, ili izbacivanje predmeta i tečnosti bez prethodnog odobrenja Direktorata","Nošenje spoljnog tereta ili izbacivanje predmeta ili tečnosti bez prethodnog odobrenja Direktorata","Nošenje spoljnog tereta ili izbacivanje predmeta i tečnosti bez prethodnog odobrenja Direktorata"],"correct":1,"key":"","comboPrompt":"","explanation":"Nošenje spoljnog tereta koji nije deo strukture i opreme, kao i izbacivanje predmeta ili tečnosti, zabranjeno je bez prethodnog odobrenja Direktorata."},{"id":117,"ref":"2/17","category":"Bezbednost i zabrane","prompt":"Prilikom korišćenja bespilotnog vazduhoplova zabranjeno je:","type":"combo","statements":[{"id":"a","text":"Nošenje spoljnog tereta koji nije element strukture i opreme tog bespilotnog vazduhoplova bez prethodnog odobrenja Direktorata"},{"id":"b","text":"Nošenje spoljnog tereta težeg od težine vazduhoplova (max 1,25 težine)"},{"id":"c","text":"Prevoziti ljude, životinje i opasnu robu"},{"id":"d","text":"Prevoziti ljude i opasan teret"},{"id":"e","text":"Upravljati bespilotnim vazduhoplovom iz drugog vazduhoplova"},{"id":"f","text":"Upravljati bespilotnim vazduhoplovom sa ili iz objekata u pokretu"},{"id":"g","text":"Upravljati sa više bespilotnih vazduhoplova istovremeno"},{"id":"h","text":"Upravljati sa više bespilotnih vazduhoplova istovremeno, osim ako nisu kategorije 1"},{"id":"i","text":"Izbacivati predmete i tečnosti bez prethodnog odobrenja Direktorata"}],"options":["a, c, f, h, i","b, d, f, g, i","a, c, f, g, i","b, d, f, g, h"],"correct":2,"key":"a, c, f, g, i","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Zabranjeni su spoljni teret bez odobrenja, prevoz ljudi, životinja i opasne robe, upravljanje iz objekta u pokretu, upravljanje sa više dronova istovremeno i izbacivanje predmeta ili tečnosti bez odobrenja. Zato a, c, f, g, i."},{"id":118,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Kada je to propisano Pravilnikom o bespilotnim vazduhoplovima zahtevi za odobrenja Direktorata se:","type":"single","statements":null,"options":["Podnose po pravilu najkasnije 15 dana pre planiranog leta ili serije letova na propisanom obrascu","Podnose po pravilu bar 10 dana pre planiranog leta ili serije letova na propisanom obrascu","Podnose po pravilu bar 5 dana pre planiranog leta ili 10 dana za planiranu seriju letova uz polisu osiguranja važeću za dati period","Podnose po pravilu najkasnije 15 dana pre planiranog leta ili serije letova na propisanom obrascu uz dostavljanje važeće polise osiguranja prema trećim licima"],"correct":3,"key":"","comboPrompt":"","explanation":"Zahtev se po pravilu podnosi najkasnije 15 dana pre leta ili serije letova, na propisanom obrascu, uz važeću polisu osiguranja."},{"id":119,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Kada je to propisano Pravilnikom o bespilotnim vazduhoplovima zahtevi za odobrenja Direktorata se podnose:","type":"single","statements":null,"options":["Najkasnije 10 dana pre planiranog leta ili serije letova na propisanom obrascu, elektronskom poštom","Podnose po pravilu bar 10 dana pre planiranog leta ili bar 15 dana za planiranu seriju letova, pisanim putem na pisarnici Direktorata ukoliko je to moguće","Po pravilu najkasnije 15 dana pre planiranog leta ili serije letova na propisanom obrascu uz dostavljanje važeće polise osiguranja prema trećim licima","Najkasnije 10 dana pre planiranog leta ili serije letova na propisanom obrascu, pisanim putem"],"correct":2,"key":"","comboPrompt":"","explanation":"Isti rok je 15 dana pre planiranog leta ili serije, na propisanom obrascu, uz polisu osiguranja."},{"id":120,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Zahtev za izdavanje odobrenja Direktorata prema odredbama Pravilnika o bespilotnim vazduhoplovima koji se po pravilu podnosi najkasnije 15 dana pre planiranog leta se:","type":"single","statements":null,"options":["Podnosi na propisanim obrascima isključivo putem elektronske pošte","Podnosi na propisanim obrascima, pisanim putem na pisarnici Direktorata kad god je to moguće","Podnosi na propisanim obrascima uz važeći ugovor o osiguranju prema trećim licima, isključivo putem elektronske pošte","Podnosi na propisanim obrascima uz važeći ugovor o osiguranju prema trećim licima, na bilo koji način predviđen propisom kojim se propisuje opšti upravni postupak"],"correct":3,"key":"","comboPrompt":"","explanation":"Zahtev se podnosi na propisanim obrascima sa važećim osiguranjem, na način predviđen propisom o opštem upravnom postupku."},{"id":121,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Zahtev za izdavanje odobrenja Direktorata prema odredbama Pravilnika o bespilotnim vazduhoplovima koji se po pravilu podnosi najkasnije 15 dana pre planiranog leta može da se:","type":"single","statements":null,"options":["Odnosi na ukupno 10 letova pojedinačno ili u seriji i to u periodu od najviše 30 dana, računajući od dana kad je planiran prvi let","Odnosi na 1 let ili seriju letova u periodu od najviše 30 dana, računajući od dana kad je planiran prvi let","Odnosi na pojedinačni let ili seriju letova bez vremenskih ograničenja i drugih ograničenja","Odnosi na ukupno 50 letova pojedinačno ili u seriji i to u periodu od najviše 60 dana, računajući od dana kad je planiran prvi let"],"correct":1,"key":"","comboPrompt":"","explanation":"Odobrenje može da se odnosi na jedan let ili seriju letova u periodu od najviše 30 dana od prvog planiranog leta."},{"id":122,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Na osnovu Pravilnika o bespilotnim vazduhoplovima Direktorat može:","type":"single","statements":null,"options":["Samo da zahtev odbaci ili odobri let pod inicijalnim uslovima datim u zahtevu","U zavisnosti od okolnosti konkretnog slučaja, da odredi dopunske uslove koje podnosilac zahteva mora da ispuni, ako na osnovu činjenica u postupku utvrdi da je ispunjavanje tih dodatnih uslova neophodno za bezbedno letenje bespilotnog vazduhoplova","Da zahtev odbije ili odbaci na način kako je to regulisano propisom kojim se reguliše upravni postupak","U zavisnosti od konkretnog slučaja, da uslovi izvršenje leta dodatnim odobrenjima drugih nadležnih organa"],"correct":1,"key":"","comboPrompt":"","explanation":"Direktorat može, zavisno od okolnosti, odrediti dodatne uslove potrebne za bezbedno letenje."},{"id":123,"ref":"2/18","category":"Odobrenja i dokumentacija","prompt":"Zahtev za odobrenje letenja koji se podnosi Direktoratu:","type":"combo","statements":[{"id":"a","text":"Podnosi se, po pravilu, najkasnije 15 dana pre planiranog leta, na obrascima čiju sadržinu i izgled utvrđuje Direktorat"},{"id":"b","text":"Podnosi se po pravilu najkasnije 10 dana pre početka serije letova"},{"id":"c","text":"Se odnosi na 1 let ili seriju letova u periodu od najviše 30 dana, računajući od dana kada se planira prvi let"},{"id":"d","text":"Se odnosi na pojedinačni let ili na najviše 30 letova u periodu od najviše 60 dana"},{"id":"e","text":"Sadrži i kopiju važećeg ugovora o osiguranju od odgovornosti za štetu koja se upotrebom bespilotnog vazduhoplova pričini trećim licima"},{"id":"f","text":"Sadrži i odobrenja ostalih nadležnih organa kada je to propisano posebnim propisom"}],"options":["b, c, f","b, d, f","b, d, e","a, c, e"],"correct":3,"key":"a, c, e","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Zahtev se podnosi najkasnije 15 dana pre leta, može obuhvatiti jedan let ili seriju do 30 dana i sadrži kopiju važeće polise osiguranja. Zato a, c, e."},{"id":124,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan da obezbedi da let bespilotnog vazduhoplova:","type":"single","statements":null,"options":["Da ne ugrožava život, zdravlje i imovinu ljudi kao i da ne narušava red i mir","Da ne ugrožava život, zdravlje i imovinu ljudi, niti privatnost lica","Da ne ugrožava život i zdravlje ljudi, kao i da ne narušava privatnost lica","Da ne ugrožava život i zdravlje ljudi, kao i da ne narušava javni red i mir"],"correct":0,"key":"","comboPrompt":"","explanation":"Operater mora da obezbedi da let ne ugrožava život, zdravlje i imovinu ljudi i ne narušava red i mir."},{"id":125,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan da:","type":"single","statements":null,"options":["Koristi bespilotni vazduhoplov na bezbedan način","Koristi bespilotni vazduhoplov na način kojim se obezbeđuje poštovanje svih odredbi Pravilnika o bespilotnim vazduhoplovima","Koristi bespilotni vazduhoplov na način kojim se obezbeđuje poštovanje pravila letenja propisanih Pravilnikom o bespilotnim vazduhoplovima","Koristi bespilotni vazduhoplov na način kojim se obezbeđuje poštovanje pravila letenja propisanih Pravilnikom o letenju vazduhoplova"],"correct":2,"key":"","comboPrompt":"","explanation":"Operater koristi dron uz poštovanje pravila letenja iz Pravilnika o bespilotnim vazduhoplovima."},{"id":126,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je odgovoran:","type":"single","statements":null,"options":["Da se kada je vazdušni prostor alociran, let bespilotnog vazduhoplova u potpunosti odvija u granicama tog prostora (ne mora biti dostupan-prostor je prethodno alociran)","Da se u slučaju prekida leta ili odustajanja od istog javi nadležnoj jedinici kontrole letenja radi otkazivanja alokacije, i da bude dostupan nadležnoj jedinici kontrole letenja radi eventualnog prekida ponovo započetog leta","Da se kada je vazdušni prostor alociran, let bespilotnog vazduhoplova odvija u granicama tog prostora, kada je to moguće, a da se svaki izlazak iz alociranog prostora javi nadležnoj jedinici kontrole letenja","Da se kada je vazdušni prostor alociran, let bespilotnog vazduhoplova u potpunosti odvija u granicama tog prostora, kao i da bude dostupan nadležnoj jedinici kontrole letenja radi eventualnog prekida leta"],"correct":3,"key":"","comboPrompt":"","explanation":"Kada je prostor alociran, operater je odgovoran da let ostane u granicama alokacije i da bude dostupan kontroli letenja radi prekida."},{"id":127,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan da:","type":"single","statements":null,"options":["Da održava bespilotni vazduhoplov u skladu sa uputstvom proizvođača i da pre leta obavezno proveri stanje baterija","Da se uveri u ispravnost sistema bespilotnog vazduhoplova, kao i da proveri količinu pogonskog goriva, odnosno stanje baterija","Da pre leta proveri količinu pogonskog goriva, odnosno stanje baterija i da proceni vetar u rejonu letenja","Da se uveri u ispravnost sistema bespilotnog vazduhoplova, kao i da stanje baterija"],"correct":1,"key":"","comboPrompt":"","explanation":"Pre leta operater proverava ispravnost sistema i količinu goriva, odnosno stanje baterija."},{"id":128,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan da:","type":"single","statements":null,"options":["Da je spoljni teret koji nije deo strukture bespilotnog vazduhoplova bude na odgovarajući način pričvršćen i da je količina tečnosti za prskanje u skladu sa uputstvom proizvođača","Da se uveri da je sva oprema bespilotnog vazduhoplova podešena a predmeti pričvršćeni","Obezbedi da sva oprema bespilotnog vazduhoplova, uključujući predmete i spoljni teret, bude na odgovarajući način pričvršćena","Obezbedi da predmeti i spoljni teret budu na odgovarajući način pričvršćeni i da je količina tečnosti za prskanje u skladu sa uputstvom proizvođača"],"correct":2,"key":"","comboPrompt":"","explanation":"Sva oprema, uključujući predmete i spoljni teret, mora biti na odgovarajući način pričvršćena."},{"id":129,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan da:","type":"single","statements":null,"options":["Prethodno izvrši procenu svih prepreka u planiranom rejonu leta","Prethodno izvrši procenu vetra i svih prepreka u planiranom rejonu leta","Obezbedi da bespilotni vazduhoplov tokom leta bude bezbedno udaljen od prepreka","Obezbedi da obezbedi da bespilotni vazduhoplov tokom leta bude udaljen od prepreka minimalno 30m"],"correct":2,"key":"","comboPrompt":"","explanation":"Operater mora da obezbedi da dron tokom leta bude bezbedno udaljen od prepreka."},{"id":130,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova:","type":"single","statements":null,"options":["Ne sme da bude pod uticajem alkohola ili psiho-aktivnih supstanci","Ne sme da bude pod uticajem alkohola ili lekova koji bi doveli do nebezbednog upravljanja bespilotnim vazduhoplovom (lekovi sa znakom trougla)","Ne sme da bude pod uticajem alkohola ili psiho-aktivnih supstanci, niti u takvom psihofizičkom stanju koje ga onemogućava da bezbedno upravlja bespilotnim vazduhoplovom","Ne sme da bude u takvom psihofizičkom stanju koje ga onemogućava da bezbedno upravlja bespilotnim vazduhoplovom"],"correct":2,"key":"","comboPrompt":"","explanation":"Operater ne sme biti pod uticajem alkohola ili psihoaktivnih supstanci, niti u psihofizičkom stanju koje onemogućava bezbedno upravljanje."},{"id":131,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova je dužan:","type":"combo","statements":[{"id":"a","text":"Da prikupi sve potrebne informacije za bezbedno obavljanje planiranog leta"},{"id":"b","text":"Da se uveri da meteorološki i ostali uslovi u području leta obezbeđuju njegovo bezbedno izvođenje"},{"id":"c","text":"Da ukoliko ne alocira vazdušni prostor da se uveri da taj prostor nije prethodno alociran drugom korisniku"},{"id":"d","text":"Da se uveri da ne postoje ograničenja za obavljanje planiranog leta"},{"id":"e","text":"Da prethodno upozori građane ako je let planiran u rejonima III i IV"},{"id":"f","text":"Da dobije prethodno odobrenje Direktorata kada je to potrebno, da kontaktira mesno nadležnu stanicu policije i izvrši alokaciju vazdušnog prostora"}],"options":["a, b, d, e, f","a, c, d, e","a, b, c, d","a, c, d, e, f"],"correct":2,"key":"a, b, c, d","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Dužnosti obuhvataju prikupljanje informacija, proveru meteo uslova, proveru da prostor nije alociran drugom (ako se ne alocira) i proveru ograničenja. Zato a, b, c, d."},{"id":132,"ref":"2/19","category":"Operater i odgovornosti","prompt":"Dužnosti operatera bespilotnog vazduhoplova su:","type":"combo","statements":[{"id":"a","text":"Da ne ugrožava život, zdravlje i imovinu ljudi kao i da ne narušava red i mir"},{"id":"b","text":"Koristi bespilotni vazduhoplov na način kojim se obezbeđuje poštovanje pravila letenja propisanih Pravilnikom o bespilotnim vazduhoplovima"},{"id":"c","text":"Da se kada je vazdušni prostor alociran, let bespilotnog vazduhoplova u potpunosti odvija u granicama tog prostora, kao i da bude dostupan nadležnoj jedinici kontrole letenja radi eventualnog prekida leta"},{"id":"d","text":"Da se uveri u ispravnost sistema bespilotnog vazduhoplova, kao i da proveri količinu pogonskog goriva, odnosno stanje baterija"},{"id":"e","text":"Obezbedi da sva oprema bespilotnog vazduhoplova, uključujući predmete i spoljni teret, bude na odgovarajući način pričvršćena"},{"id":"f","text":"Obezbedi da bespilotni vazduhoplov tokom leta bude bezbedno udaljen od prepreka"},{"id":"g","text":"Ne sme da bude pod uticajem alkohola ili psiho-aktivnih supstanci, niti u takvom psihofizičkom stanju koje ga onemogućava da bezbedno upravlja bespilotnim vazduhoplovom"},{"id":"h","text":"Da prikupi sve potrebne informacije za bezbedno obavljanje planiranog leta"},{"id":"i","text":"Da se uveri da meteorološki i ostali uslovi u području leta obezbeđuju njegovo bezbedno izvođenje"},{"id":"j","text":"Da ukoliko ne alocira vazdušni prostor da se uveri da taj prostor nije prethodno alociran drugom korisniku"},{"id":"k","text":"Da se uveri da ne postoje ograničenja za obavljanje planiranog leta"}],"options":["a, b, d, e, f, g, h, i, j, k","a, b, c, d, e, f, g","a, b, c, d, e, f, g","a, b, c, d, e, f, g, h, i, j, k","a, b, d, e, f, g, h, i, k"],"correct":3,"key":"a, b, c, d, e, f, g, h, i, j, k","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Sve navedene stavke su dužnosti operatera: bezbednost, pridržavanje pravila, ostanak u alokaciji, provera sistema, tereta, prepreka, alkohola, informacija, meteo uslova, alokacije i ograničenja. Zato a–k."},{"id":133,"ref":"4/29-38","category":"Aerodromi i vazdušni prostor","prompt":"Sve informacije o vazdušnom prostoru i o potencijalnim ograničenjima u vazdušnom prostoru, kao i aerodromima, operater bespilotnog vazduhoplova može naći:","type":"single","statements":null,"options":["U AIP-u (Aeronautical Information Publication), koji je javno dostupan na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U AIP-u i NOTAM-ima, koje su javno dostupne na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U NOTAM-ima (Notice to Airmen), koji su javno dostupni na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U sredstvima javnog informisanja i Integrisanom vazduhoplovnom informativnom paketu (Integrated Aeronautical Information Package)"],"correct":1,"key":"","comboPrompt":"","explanation":"Informacije o vazdušnom prostoru, aerodromima i ograničenjima dostupne su u AIP-u i NOTAM-ima na sajtu SMATSA-e."},{"id":134,"ref":"3, 4","category":"Aerodromi i vazdušni prostor","prompt":"Korisnici vazdušnog prostora podatke o alociranim delovima vazdušnog prostora mogu naći:","type":"single","statements":null,"options":["U AUP-u (Airspace Usage Plan) i UUP-u (Updated Usage Plan), u AIP-u (Aeronautical Information Publication) i u NOTAM-ima (Notice to Airmen), koji su javno dostupni na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U NOTAM-ima (Notice to Airmen), koji su javno dostupni na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U AUP-u (Airspace Usage Plan) i UUP-u (Updated Usage Plan), koji su javno dostupni na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd","U AIP-u (Aeronautical Information Publication), koji je javno dostupan na internet stranici Kontrole letenja Srbije i Crne Gore, SMATSA doo Beograd"],"correct":0,"key":"","comboPrompt":"","explanation":"Podaci o alociranim delovima prostora nalaze se u AUP-u i UUP-u, AIP-u i NOTAM-ima."},{"id":135,"ref":"2/25","category":"Odobrenja i dokumentacija","prompt":"U skladu sa odredbama Pravilnika o bespilotnim vazduhoplovima svaki događaj koji je nastao prilikom korišćenja bespilotnog vazduhoplova, a koji je ugrozio ili koji je mogao da ugrozi bezbednost vazdušnog saobraćaja, kao i bezbednost lica i imovine:","type":"single","statements":null,"options":["Vlasnik ili korisnik bespilotnog vazduhoplova je dužan da prijavi Direktoratu neposredno po saznanju o događaju, a najkasnije 72 sata od nastanka događaja, kao i drugom nadležnom organu ako je takva obaveza ustanovljena drugim propisom","Vlasnik ili korisnik bespilotnog vazduhoplova je dužan da prijavi Direktoratu neposredno po saznanju o događaju, a najkasnije 12 sata od nastanka događaja, kao i MUP-u Republike Srbije","Vlasnik ili korisnik bespilotnog vazduhoplova je dužan da prijavi Direktoratu neposredno po saznanju o događaju, a najkasnije 72 sata od nastanka događaja","Operater bespilotnog vazduhoplova je dužan da prijavi Direktoratu najkasnije 36 sata od nastanka događaja"],"correct":0,"key":"","comboPrompt":"","explanation":"Događaj se prijavljuje Direktoratu odmah po saznanju, najkasnije u roku od 72 sata, i drugom nadležnom organu ako je to propisano."},{"id":136,"ref":"2/25","category":"Odobrenja i dokumentacija","prompt":"U skladu sa odredbama Pravilnika o bespilotnim vazduhoplovima svaki događaj koji je nastao prilikom korišćenja bespilotnog vazduhoplova, a koji je ugrozio ili koji je mogao da ugrozi bezbednost vazdušnog saobraćaja, kao i bezbednost lica i imovine, Direktoratu prijavljuje:","type":"single","statements":null,"options":["Vlasnik ili korisnik bespilotnog vazduhoplova","Vazduhoplovni inspektor","Operater bespilotnog vazduhoplova","Svaki građanin"],"correct":0,"key":"","comboPrompt":"","explanation":"Događaj prijavljuje vlasnik ili korisnik drona."},{"id":137,"ref":"2/25","category":"Odobrenja i dokumentacija","prompt":"U skladu sa odredbama Pravilnika o bespilotnim vazduhoplovima svaki događaj koji je nastao prilikom korišćenja bespilotnog vazduhoplova, a koji je ugrozio ili koji je mogao da ugrozi bezbednost vazdušnog saobraćaja, kao i bezbednost lica i imovine, Vlasnik ili korisnik bespilotnog vazduhoplova su dužni da:","type":"single","statements":null,"options":["Samo nadležnom organu ako je takva obaveza ustanovljena drugim propisom","Prijave Direktoratu i drugom nadležnom organu ako je takva obaveza ustanovljena drugim propisom","Nije dužan da prijavi događaj nikome ako nije bilo materijalne štete i / ili žrtava","Samo Direktoratu"],"correct":1,"key":"","comboPrompt":"","explanation":"Vlasnik ili korisnik prijavljuje Direktoratu i drugom nadležnom organu kada je takva obaveza propisana."},{"id":138,"ref":"2/26","category":"Odobrenja i dokumentacija","prompt":"Osim odobrenja Direktorata, vlasnik, odnosno operater je dužan:","type":"single","statements":null,"options":["Da pribavi dozvole drugih nadležnih organa koje su neophodne za obavljanje delatnosti kojom namerava da se bavi","Da pribavi odobrenje MUP-a Republike Srbije i Ministarstva odbrane","Nije dužan da pribavlja nikakva odobrenja mimo Pravilnika o bespilotnim vazduhoplovima","Samo da se obrati Direktoratu koji će sve dozvole pribaviti za njega"],"correct":0,"key":"","comboPrompt":"","explanation":"Pored odobrenja Direktorata, vlasnik ili operater mora pribaviti i dozvole drugih nadležnih organa potrebne za delatnost."},{"id":139,"ref":"2/26","category":"Odobrenja i dokumentacija","prompt":"Dozvole drugih nadležnih organa koje su neophodne za obavljanje delatnosti kojom namerava da se bavi:","type":"single","statements":null,"options":["Za vlasnika ili korisnika može pribaviti i treće lice po ovlašćenju","Dužan je da pribavi operater bespilotnog vazduhoplova","Dužan je da pribavi vlasnik ili korisnik bespilotnog vazduhoplova","Dužan je da pribavi vlasnik ili operater bespilotnog vazduhoplova"],"correct":3,"key":"","comboPrompt":"","explanation":"Te dozvole pribavlja vlasnik ili operater drona."},{"id":140,"ref":"2/20","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova u Republici Srbiji može biti:","type":"combo","statements":[{"id":"a","text":"Punoletno lice, odnosno zdravstveno sposobno lice koje je položilo predviđenu proveru znanja"},{"id":"b","text":"Punoletno lice ili maloletno lice starije od 15 godina ako namerava da koristi bespilotni vazduhoplov kategorije 1 na način da nije potrebna alokacija vazdušnog prostora"},{"id":"c","text":"Maloletno lice mlađe od 15 godina pod neposrednim nadzorom punoletnog lica ako namerava da koristi bespilotni vazduhoplov kategorije 1 na način da nije potrebna alokacija vazdušnog prostora"},{"id":"d","text":"Punoletno zdravstveno sposobno lice koje je položilo predviđenu proveru znanja za sve kategorije bespilotnih vazduhoplova"},{"id":"e","text":"Maloletno lice starije od 10 godina zdravstveno sposobno lice za bespilotne vazduhoplove kategorija 1 i 2"},{"id":"f","text":"Maloletno lice starije od 10 godina zdravstveno sposobno lice za bespilotne vazduhoplove kategorija 1 i 2, a pod neposrednim nadzorom punoletnog zdravstveno sposobnog lica koje je položilo predviđenu procenu znanja za kategorije 3 i 4 bespilotnih vazduhoplova"},{"id":"g","text":"Što se primenjuje i na strane državljane"}],"options":["b, c, e, g","a, b, d, f","a, b, f, g","a, b, c, g"],"correct":3,"key":"a, b, c, g","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Operater može biti punoletno zdravstveno sposobno lice sa položenom proverom znanja; maloletnik stariji od 15 za kategoriju 1 bez alokacije; maloletnik mlađi od 15 pod nadzorom punoletnog lica za kategoriju 1 bez alokacije; pravilo važi i za strane državljane. Zato a, b, c, g."},{"id":141,"ref":"2/21","category":"Operater i odgovornosti","prompt":"Operater bespilotnog vazduhoplova u Republici Srbiji može biti zdravstveno sposobno, mentalno i fizički sposobno lice koje:","type":"combo","statements":[{"id":"a","text":"Poseduje važeće lekarsko uverenje klase 1, 2, ili 3 izdato u skladu sa propisom kojim se uređuju dozvole, centri za obuku i zdravstvena sposobnost letačkog osoblja i kontrolora letenja"},{"id":"b","text":"Poseduje važeću vozačku dozvolu"},{"id":"c","text":"Poseduje lekarsko uverenje izdato u skladu sa zakonom kojim se uređuje bezbednost saobraćaja na putevima, koje nije starije od pet godina"},{"id":"d","text":"Poseduje ili je posedovalo pilotsku ili dozvolu kontrolora letenja"},{"id":"e","text":"Poseduje važeću vozačku dozvolu sledećih kategorija A, B, C i D"},{"id":"f","text":"Da redovno prolazi sistematski pregled"}],"options":["b, d, f","a, e, f","a, b, c","d, e, f"],"correct":2,"key":"a, b, c","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Zdravstvena sposobnost dokazuje se važećim lekarskim uverenjem klase 1, 2 ili 3, vozačkom dozvolom ili lekarskim uverenjem po propisima o bezbednosti saobraćaja na putevima ne starijim od 5 godina. Zato a, b, c."},{"id":142,"ref":"2/23","category":"Odobrenja i dokumentacija","prompt":"Operater bespilotnog vazduhoplova prilikom upravljanja bespilotnim vazduhoplovima kod sebe mora imati sledeću dokumentaciju:","type":"combo","statements":[{"id":"a","text":"Potvrdu o položenoj proveri znanja kada je ona predviđena pravilnikom"},{"id":"b","text":"Odobrenja Direktorata predviđena Pravilnikom o bespilotnim vazduhoplovom, ako su ona obavezna odredbama Pravilnika o bespilotnim vazduhoplovima"},{"id":"c","text":"Uputstvo proizvođača za korišćenje bespilotnog vazduhoplova, u štampanom ili elektronskom formatu"},{"id":"d","text":"Dokument kojim se dokazuje zdravstvena sposobnost operatera bespilotnog vazduhoplova"},{"id":"e","text":"Odobrenja MUP-a Republike Srbije i Ministarstva odbrane"},{"id":"f","text":"Kopije odobrenja drugih nadležnih organa kada su ona obavezna"},{"id":"g","text":"Važeću vozačku dozvolu"},{"id":"h","text":"Overenu zdravstvenu knjižicu"}],"options":["a, e, g, h","a, c, d, e","a, b, c, d","a, c, d, e, f, g, h"],"correct":2,"key":"a, b, c, d","comboPrompt":"Šta od gore navedenog predstavlja tačan odgovor ili kombinaciju tačnih odgovora:","explanation":"Operater kod sebe mora imati potvrdu o položenoj proveri znanja, odobrenja Direktorata kada su obavezna, uputstvo proizvođača i dokaz zdravstvene sposobnosti. Zato a, b, c, d."}];
+const $ = (sel, root=document) => root.querySelector(sel);
+const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = (arr) => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const fmtTime = (sec) => `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+const REF_NAMES = {
+  '1':'Zakon o vazdušnom saobraćaju',
+  '2':'Pravilnik o bespilotnim vazduhoplovima',
+  '3':'Uredba o upravljanju vazdušnim prostorom',
+  '4':'Pravilnik o vazduhoplovnom informisanju',
+  '5':'Zakon o obaveznom osiguranju u saobraćaju',
+  '6':'Uredba o snimanju iz vazduha',
+  '7':'Pravilnik o letenju vazduhoplova'
+};
+const refLabel = (ref) => {
+  const first = String(ref).split(',')[0].split('/')[0].trim();
+  return REF_NAMES[first] || 'Referenca iz dokumenta';
+};
+
+const STATS_KEY = 'dronIspitStatsV1';
+let stats = loadStats();
+function loadStats(){
+  try{
+    const raw = localStorage.getItem(STATS_KEY);
+    if(!raw) return {attempts:0, correct:0, byId:{}};
+    const s = JSON.parse(raw);
+    return {attempts:s.attempts||0, correct:s.correct||0, byId:s.byId||{}};
+  }catch(e){ return {attempts:0, correct:0, byId:{}}; }
+}
+function saveStats(){ try{ localStorage.setItem(STATS_KEY, JSON.stringify(stats)); }catch(e){} }
+function recordAnswer(q, ok){
+  stats.attempts++;
+  if(ok) stats.correct++;
+  const b = stats.byId[q.id] || {a:0,c:0};
+  b.a++; if(ok) b.c++;
+  stats.byId[q.id] = b;
+  saveStats();
+  renderHomeStats();
+}
+function renderHomeStats(){
+  const attempts = stats.attempts;
+  const acc = attempts ? Math.round(stats.correct/attempts*100) : 0;
+  const unique = Object.keys(stats.byId).length;
+  $('#statAttempts').textContent = attempts ? attempts : '—';
+  $('#statAccuracy').textContent = attempts ? `${acc}%` : '—';
+  $('#statUnique').textContent = unique ? `${unique}/142` : '—';
+}
+
+const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))];
+const CAT_COUNTS = Object.fromEntries(CATEGORIES.map(c => [c, QUESTIONS.filter(q => q.category===c).length]));
+
+const state = {
+  view:'home', mode:'practice', size:20, category:'all',
+  questions:[], index:0, selected:null, checked:false, answers:[],
+  startTime:0, elapsed:0, timerId:null, dbQuery:'', dbCat:'all', browseOrders:{}
+};
+
+function showView(view){
+  state.view = view;
+  $$('.view').forEach(el => el.classList.add('hidden'));
+  const target = $(`#view-${view}`);
+  if(target) target.classList.remove('hidden');
+  $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function goHome(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  showView('home');
+  renderHomeStats();
+}
+function buildRuntime(q){
+  const opts = q.options.map((text,i) => ({text, correct:i===q.correct}));
+  const shuffled = shuffle(opts);
+  return {...q, opts:shuffled, correctIndex: shuffled.findIndex(o => o.correct)};
+}
+function startQuiz(mode='practice', poolOverride=null, sizeOverride=null){
+  let pool = poolOverride ? poolOverride.slice() : QUESTIONS.filter(q => state.category==='all' || q.category===state.category);
+  if(!pool.length){ alert('Nema pitanja u izabranoj oblasti.'); return; }
+  const sizeSetting = sizeOverride !== null ? sizeOverride : state.size;
+  const count = sizeSetting === 0 ? pool.length : Math.min(sizeSetting, pool.length);
+  const picked = shuffle(pool).slice(0, count).map(buildRuntime);
+  state.mode = mode;
+  state.questions = picked;
+  state.index = 0;
+  state.selected = null;
+  state.checked = false;
+  state.answers = [];
+  state.startTime = Date.now();
+  state.elapsed = 0;
+  if(state.timerId) clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    state.elapsed = Math.floor((Date.now() - state.startTime)/1000);
+    const t = $('#timer'); if(t) t.textContent = fmtTime(state.elapsed);
+  }, 1000);
+  $('#quizModeLabel').textContent = mode === 'exam' ? 'Ispit' : 'Vežba';
+  showView('quiz');
+  renderQuestion();
+}
+function currentQ(){ return state.questions[state.index]; }
+
+function renderQuestion(){
+  const q = currentQ(); if(!q) return;
+  state.selected = null; state.checked = false;
+  $('#quizCounter').textContent = `${state.index+1} / ${state.questions.length}`;
+  const pct = ((state.index+1)/state.questions.length)*100;
+  $('#progressFill').style.width = `${pct}%`;
+  $('#routeDrone').style.left = `calc(${pct}% - 7px)`;
+  $('#qCategory').textContent = q.category;
+  $('#qRef').textContent = `ref. ${q.ref}`;
+  $('#qComboBadge').classList.toggle('hidden', q.type!=='combo');
+  $('#qPrompt').textContent = q.prompt;
+  $('#keyHint').innerHTML = `<kbd>1</kbd>–<kbd>${q.opts.length}</kbd> izbor, <kbd>Enter</kbd> dalje`;
+
+  const st = $('#qStatements');
+  if(q.type === 'combo' && q.statements){
+    st.innerHTML = `<div class="statements">${q.statements.map(s => `<div class="statement"><span class="letter">${esc(s.id)}</span><p>${esc(s.text)}</p></div>`).join('')}</div>`;
+  } else { st.innerHTML = ''; }
+
+  const options = $('#qOptions');
+  options.innerHTML = `
+    ${q.type==='combo' ? '<p class="combo-label">Izaberi kombinaciju koja sadrži sve tačne tvrdnje</p>' : ''}
+    <div class="options" role="group" aria-label="Ponuđeni odgovori">
+      ${q.opts.map((o,i) => `
+        <button class="option ${q.type==='combo'?'combo':''}" data-opt="${i}" aria-pressed="false">
+          <span class="option-letter">${q.type==='combo' ? i+1 : String.fromCharCode(65+i)}</span>
+          <span class="option-text">${esc(o.text)}</span>
+          <span class="option-mark" aria-hidden="true"></span>
+        </button>`).join('')}
+    </div>`;
+  $$('.option', options).forEach(btn => btn.addEventListener('click', () => selectOption(Number(btn.dataset.opt))));
+
+  $('#feedback').innerHTML = '';
+  $('#feedback').className = '';
+  const checkBtn = $('#checkBtn'); const nextBtn = $('#nextBtn');
+  if(state.mode === 'exam'){
+    checkBtn.classList.add('hidden');
+    nextBtn.classList.remove('hidden');
+    nextBtn.textContent = state.index === state.questions.length-1 ? 'Završi ispit' : 'Sledeće';
+    nextBtn.disabled = true;
+  } else {
+    checkBtn.classList.remove('hidden');
+    checkBtn.disabled = true;
+    nextBtn.classList.add('hidden');
+    nextBtn.disabled = false;
+  }
+  $('#timer').textContent = fmtTime(state.elapsed);
+}
+
+function selectOption(i){
+  if(state.checked) return;
+  const q = currentQ(); if(!q || i < 0 || i >= q.opts.length) return;
+  state.selected = i;
+  $$('#qOptions .option').forEach((btn, idx) => {
+    const on = idx === i;
+    btn.classList.toggle('selected', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if(state.mode === 'practice') $('#checkBtn').disabled = false;
+  else $('#nextBtn').disabled = false;
+}
+
+function checkAnswer(){
+  const q = currentQ(); if(!q || state.selected === null || state.checked) return;
+  state.checked = true;
+  const ok = state.selected === q.correctIndex;
+  state.answers.push({id:q.id, selected:state.selected, correct:ok, prompt:q.prompt, category:q.category, type:q.type});
+  recordAnswer(q, ok);
+  const feedback = $('#feedback');
+  feedback.className = `debrief ${ok ? 'ok' : 'bad'}`;
+  const correctText = q.opts[q.correctIndex].text;
+  const selectedText = q.opts[state.selected].text;
+  const chosen = `Tvoj odgovor: <strong>${esc(selectedText)}</strong>`;
+  const correct = q.type === 'combo'
+    ? `Tačna kombinacija: <strong class="combo-answer">${esc(correctText)}</strong>`
+    : `Tačan odgovor: <strong>${esc(correctText)}</strong>`;
+  feedback.innerHTML = `
+    <div class="debrief-head"><h3>${ok ? 'Tačno.' : 'Netačno.'}</h3></div>
+    <p class="expl">${esc(q.explanation)}</p>
+    <div class="answer-line">${chosen}${ok ? '' : `<br>${correct}`}</div>
+    <div class="source-line"><span class="ref">${esc(q.ref)}</span><span>${esc(refLabel(q.ref))}</span><a href="pitanja/${String(q.id).padStart(3,'0')}.html#komentari" target="_blank" rel="noopener">Stranica pitanja i komentari</a></div>`;
+  $$('#qOptions .option').forEach((btn, idx) => {
+    btn.disabled = true;
+    btn.classList.remove('selected');
+    const mark = $('.option-mark', btn);
+    if(idx === q.correctIndex){ btn.classList.add('correct'); mark.textContent = 'tačno'; }
+    else if(idx === state.selected){ btn.classList.add('wrong'); mark.textContent = 'tvoj izbor'; }
+    else btn.classList.add('dim');
+  });
+  $('#checkBtn').classList.add('hidden');
+  const nextBtn = $('#nextBtn');
+  nextBtn.classList.remove('hidden');
+  nextBtn.textContent = state.index === state.questions.length-1 ? 'Prikaži rezultat' : 'Sledeće';
+  nextBtn.disabled = false;
+}
+
+function nextQuestion(){
+  const q = currentQ(); if(!q) return;
+  if(state.mode === 'exam' && !state.checked){
+    const ok = state.selected !== null && state.selected === q.correctIndex;
+    state.answers.push({id:q.id, selected:state.selected, correct:ok, prompt:q.prompt, category:q.category, type:q.type});
+    recordAnswer(q, ok);
+  }
+  if(state.index >= state.questions.length-1){ finishQuiz(); return; }
+  state.index++; renderQuestion();
+}
+
+function finishQuiz(){
+  if(state.startTime) state.elapsed = Math.floor((Date.now() - state.startTime)/1000);
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  const total = state.questions.length;
+  const correct = state.answers.filter(a => a.correct).length;
+  const answered = state.answers.length;
+  const pct = total ? Math.round(correct/total*100) : 0;
+  $('#scorePct').textContent = `${pct}%`;
+  $('#scoreDetail').textContent = `${correct} od ${total} tačno`;
+  $('#resCorrect').textContent = correct;
+  $('#resWrong').textContent = total - correct;
+  $('#resTime').textContent = fmtTime(state.elapsed);
+  $('#resTotal').textContent = total;
+  $('#scoreStamp').textContent = state.mode === 'exam' ? 'ispit završen' : 'vežba završena';
+  $('#scoreStamp').style.borderColor = pct >= 60 ? 'var(--green)' : 'var(--orange)';
+  $('#scoreStamp').style.color = pct >= 60 ? 'var(--green)' : 'var(--orange-deep)';
+  $('#resultTitle').textContent = state.mode === 'exam' ? 'Analiza ispita' : 'Analiza vežbe';
+  let sub;
+  if(pct >= 90) sub = 'Visoka tačnost. Prođi još jednom kroz pitanja koja nisu bila sigurna i proveri važeće propise.';
+  else if(pct >= 75) sub = 'Osnove su tu. Otvori oblasti sa najnižom tačnošću i ponovi pogrešna pitanja.';
+  else if(pct >= 60) sub = 'Solidan rezultat, ali vredi još jedan prolaz kroz objašnjenja i pogrešna pitanja.';
+  else sub = 'Kreni od baze pitanja, čitaj objašnjenja i ponovi kviz po oblastima.';
+  if(answered < total) sub += ' Neka pitanja su ostala bez odgovora.';
+  $('#resultSubtitle').textContent = sub;
+
+  const byCat = {};
+  state.questions.forEach(q => { if(!byCat[q.category]) byCat[q.category] = {total:0, correct:0}; byCat[q.category].total++; });
+  state.answers.forEach(a => { if(byCat[a.category]) byCat[a.category].correct += a.correct ? 1 : 0; });
+  $('#breakdown').innerHTML = Object.entries(byCat).map(([cat,v]) => {
+    const p = Math.round(v.correct/v.total*100);
+    return `<div class="break-row"><div class="break-name"><strong>${esc(cat)}</strong><span>${v.correct} od ${v.total}</span></div><div class="break-value">${p}%</div><div class="break-bar"><i style="width:${p}%"></i></div></div>`;
+  }).join('');
+
+  $('#reviewList').innerHTML = state.questions.map((q, i) => {
+    const a = state.answers.find(x => x.id === q.id);
+    const ok = a && a.correct;
+    const selectedText = a && a.selected !== null ? q.opts[a.selected].text : 'nije odgovoreno';
+    const correctText = q.opts[q.correctIndex].text;
+    return `<details class="review-item">
+      <summary><span class="review-num">${String(i+1).padStart(2,'0')}</span><span class="review-prompt"><small>${esc(q.category)}, ref. ${esc(q.ref)}</small>${esc(q.prompt)}</span><span class="review-status ${ok?'ok':'bad'}">${ok?'tačno':'netačno'}</span></summary>
+      <div class="review-body">
+        <div class="ans">Tvoj odgovor: <b class="${ok?'':'bad'}">${esc(selectedText)}</b><br>Tačan odgovor: <b>${esc(correctText)}</b></div>
+        <p>${esc(q.explanation)}</p>
+        ${q.type==='combo' ? `<div class="stmts">${q.statements.map(s=>`<div class="stmt"><b>${esc(s.id)}.</b> ${esc(s.text)}</div>`).join('')}</div>` : ''}
+      </div>
+    </details>`;
+  }).join('');
+
+  const wrongQ = state.questions.filter(q => { const a = state.answers.find(x => x.id === q.id); return !a || !a.correct; });
+  $('#retryWrong').disabled = wrongQ.length === 0;
+  $('#retryWrong').onclick = () => {
+    if(!wrongQ.length) return;
+    const ids = new Set(wrongQ.map(q => q.id));
+    startQuiz('practice', QUESTIONS.filter(q => ids.has(q.id)), 0);
+  };
+  showView('result');
+}
+function quitQuiz(){
+  askConfirm('Prekinuti kviz? Trenutni rezultat neće biti sačuvan u pregledu.', 'Prekini', () => {
+    if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+    goHome();
+  });
+}
+
+/* Inline confirm */
+const confirmToast = $('#confirmToast');
+let confirmAction = null;
+let confirmReturnFocus = null;
+
+function askConfirm(message, okLabel, action){
+  confirmReturnFocus = document.activeElement;
+  $('#confirmText').textContent = message;
+  $('#confirmOk').textContent = okLabel;
+  confirmAction = action;
+  confirmToast.classList.remove('hidden');
+  $('#confirmCancel').focus();
+}
+function closeConfirm(restoreFocus = true){
+  confirmToast.classList.add('hidden');
+  confirmAction = null;
+  if(restoreFocus && confirmReturnFocus) confirmReturnFocus.focus();
+}
+$('#confirmCancel').addEventListener('click', () => closeConfirm());
+$('#confirmOk').addEventListener('click', () => {
+  const action = confirmAction;
+  closeConfirm(false);
+  if(action) action();
+});
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'Escape' && !confirmToast.classList.contains('hidden')){
+    e.preventDefault();
+    closeConfirm();
+  }
+});
+
+/* Browse */
+function getBrowseOrder(item){
+  if(!state.browseOrders[item.id]) state.browseOrders[item.id] = shuffle(item.options.map((_,i)=>i));
+  return state.browseOrders[item.id];
+}
+function renderBrowse(){
+  const q = norm(state.dbQuery);
+  const list = QUESTIONS.filter(item => {
+    if(state.dbCat !== 'all' && item.category !== state.dbCat) return false;
+    if(!q) return true;
+    const hay = norm([item.prompt, item.category, item.ref, item.explanation, ...(item.statements||[]).map(s=>s.text), ...item.options].join(' '));
+    return hay.includes(q);
+  });
+  $('#dbCount').textContent = `${list.length} / ${QUESTIONS.length} pitanja`;
+  $('#dbList').innerHTML = list.map(item => {
+    const statements = item.type==='combo' && item.statements
+      ? `<div class="db-statements">${item.statements.map(s=>`<div class="statement"><span class="letter">${esc(s.id)}</span><p>${esc(s.text)}</p></div>`).join('')}</div>` : '';
+    const order = getBrowseOrder(item);
+    const opts = order.map((orig, shown) => {
+      const letter = item.type==='combo' ? shown+1 : String.fromCharCode(65+shown);
+      const o = item.options[orig];
+      return `<div class="db-opt ${orig===item.correct?'correct':''}"><span class="letter">${letter}</span><span>${esc(o)}${orig===item.correct?' <strong>tačno</strong>':''}</span></div>`;
+    }).join('');
+    return `<details class="db-item">
+      <summary><span class="db-num">${String(item.id).padStart(3,'0')}</span><span class="db-main"><span class="db-cat">${esc(item.category)}, ref. ${esc(item.ref)}</span><span class="db-prompt">${esc(item.prompt)}</span></span><span class="db-chev">+</span></summary>
+      <div class="db-body">${statements}<div>${opts}</div><div class="db-expl"><strong>Objašnjenje</strong><p>${esc(item.explanation)}</p></div><div class="db-ref"><span class="ref">${esc(item.ref)}</span>${esc(refLabel(item.ref))}${item.type==='combo'?`, ključ: ${esc(item.key)}`:''}</div></div>
+    </details>`;
+  }).join('');
+}
+
+/* Setup */
+function buildCategorySelect(select, includeAll=true){
+  const opts = includeAll ? [`<option value="all">Sve oblasti (${QUESTIONS.length})</option>`] : [];
+  CATEGORIES.forEach(c => opts.push(`<option value="${esc(c)}">${esc(c)} (${CAT_COUNTS[c]})</option>`));
+  select.innerHTML = opts.join('');
+}
+function updateStartNote(){
+  const poolCount = state.category==='all' ? QUESTIONS.length : CAT_COUNTS[state.category] || 0;
+  const n = state.size===0 ? poolCount : Math.min(state.size, poolCount);
+  const mode = state.mode==='exam' ? 'ispit' : 'vežba';
+  $('#startNote').textContent = `${n} ${n===1?'pitanje':'pitanja'}, ${mode}, ${state.category==='all'?'sve oblasti':state.category}.`;
+}
+
+/* Events */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-view]');
+  if(!el) return;
+  e.preventDefault();
+  const target = el.dataset.view;
+  if(state.view === 'quiz'){
+    askConfirm('Prekinuti kviz i otići na drugi ekran?', 'Prekini i izađi', () => {
+      if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+      showView(target);
+      if(target === 'browse') renderBrowse();
+    });
+    return;
+  }
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  showView(target);
+  if(target === 'browse') renderBrowse();
+});
+$('#brandHome').addEventListener('click', (e) => { e.preventDefault(); if(state.view==='quiz'){ quitQuiz(); } else { goHome(); } });
+$('#heroStart').addEventListener('click', () => { document.querySelector('.plan').scrollIntoView({behavior:'smooth',block:'center'}); });
+$$('.mode-option').forEach(btn => btn.addEventListener('click', () => {
+  state.mode = btn.dataset.mode;
+  $$('.mode-option').forEach(b => b.classList.toggle('active', b===btn));
+  updateStartNote();
+}));
+$$('#sizeSeg button').forEach(btn => btn.addEventListener('click', () => {
+  state.size = Number(btn.dataset.size);
+  $$('#sizeSeg button').forEach(b => b.classList.toggle('active', b===btn));
+  updateStartNote();
+}));
+$('#categorySelect').addEventListener('change', (e) => { state.category = e.target.value; updateStartNote(); });
+$('#startBtn').addEventListener('click', () => startQuiz(state.mode));
+$('#quitQuiz').addEventListener('click', quitQuiz);
+$('#checkBtn').addEventListener('click', checkAnswer);
+$('#nextBtn').addEventListener('click', nextQuestion);
+$('#newQuiz').addEventListener('click', () => { goHome(); });
+$('#resetStats').addEventListener('click', () => {
+  askConfirm('Obrisati lokalnu statistiku napretka?', 'Obriši', () => {
+    stats = {attempts:0, correct:0, byId:{}};
+    saveStats(); renderHomeStats();
+  });
+});
+$('#dbSearch').addEventListener('input', (e) => { state.dbQuery = e.target.value; renderBrowse(); });
+$('#dbCategory').addEventListener('change', (e) => { state.dbCat = e.target.value; renderBrowse(); });
+
+document.addEventListener('keydown', (e) => {
+  if(state.view !== 'quiz') return;
+  const q = currentQ(); if(!q) return;
+  if(e.key >= '1' && e.key <= '9'){
+    const i = Number(e.key)-1;
+    if(i < q.opts.length && !state.checked){ e.preventDefault(); selectOption(i); }
+  }
+  if(e.key === 'Enter'){
+    if(state.mode === 'practice'){
+      if(state.checked){ e.preventDefault(); nextQuestion(); }
+      else if(state.selected !== null){ e.preventDefault(); checkAnswer(); }
+    } else if(state.selected !== null){ e.preventDefault(); nextQuestion(); }
+  }
+});
+
+/* Init */
+buildCategorySelect($('#categorySelect'));
+buildCategorySelect($('#dbCategory'));
+$('#dbCategory').value = 'all';
+renderHomeStats();
+updateStartNote();
+const qParam = new URLSearchParams(location.search).get('q');
+if(qParam){
+  const item = QUESTIONS.find(q => q.id === Number(qParam));
+  if(item) startQuiz('practice', [item], 1);
+}
+</script>
+</body>
+</html>

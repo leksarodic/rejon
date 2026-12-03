@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leksarodic.github.io/dron/sitemap.xml

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lokalni asistent za pitanja o dronovima | Rejon</title>
+<meta name="description" content="Pitaj lokalnog asistenta o pravilima za dronove, 250 g, registraciji, kontaktima CAD-a, rejonima i pitanjima iz baze. Radi u pregledaču, bez servera.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://leksarodic.github.io/dron/asistent.html">
+<meta property="og:locale" content="sr_RS">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rejon">
+<meta property="og:title" content="Lokalni asistent za pitanja o dronovima | Rejon">
+<meta property="og:description" content="Pitaj lokalnog asistenta o pravilima za dronove, 250 g, registraciji, kontaktima CAD-a, rejonima i pitanjima iz baze. Radi u pregledaču, bez servera.">
+<meta property="og:url" content="https://leksarodic.github.io/dron/asistent.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Lokalni asistent za pitanja o dronovima | Rejon">
+<meta name="twitter:description" content="Pitaj lokalnog asistenta o pravilima za dronove, 250 g, registraciji, kontaktima CAD-a, rejonima i pitanjima iz baze. Radi u pregledaču, bez servera.">
+
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Lokalni asistent — Rejon", "url": "https://leksarodic.github.io/dron/asistent.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "description": "Pitaj lokalnog asistenta o pravilima za dronove, 250 g, registraciji, kontaktima CAD-a, rejonima i pitanjima iz baze. Radi u pregledaču, bez servera.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RSD"}}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Rejon, početna">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 12.5h6.2l2.1 3.4h5.4l2.1-3.4H29"/>
+          <path d="M10 12.5 7.5 10M26 12.5 28.5 10"/>
+          <path d="M18 15.9v6.2"/>
+          <circle cx="18" cy="25.6" r="3.1"/>
+          <path d="M11 16h-3v3.5M25 16h3v3.5"/>
+        </svg>
+      </span>
+      <span class="brand-name">Rejon<small>dron pravila i pitanja</small></span>
+    </a>
+    <nav class="nav" aria-label="Glavna navigacija">
+      <a class="nav-btn" href="index.html">Kviz</a>
+      <a class="nav-btn" href="pitanja/index.html">Baza pitanja</a>
+      <a class="nav-btn" href="vodic.html">Vodič</a>
+      <a class="nav-btn" href="mapa.html">Mapa</a>
+      <a class="nav-btn active" href="asistent.html">Asistent</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap assistant-shell">
+  <header class="assistant-head">
+    <div>
+      <h1>Pitaj asistenta.</h1>
+      <p>Odgovara iz 142 pitanja, vodiča i kontakata. Radi lokalno u pregledaču, bez servera i bez slanja upita. Može da nađe i pitanje po broju.</p>
+    </div>
+    <span class="assistant-status"><i></i>radi lokalno</span>
+  </header>
+  <div class="chat-panel">
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Razgovor sa asistentom">
+      <div class="chat-msg bot"><span class="chat-who">Asistent</span><p>Zdravo. Pitaj me o pravilima, dronovima ispod 250 g, registraciji, kontaktima, rejonima ili konkretnom pitanju iz baze. Na primer: „Šta važi ispod 250 g?“ ili „Pitanje 83“.</p></div>
+    </div>
+    <div class="chat-suggestions" aria-label="Predložena pitanja">
+      <button type="button" data-prompt="Šta važi za dron ispod 250 g?">Ispod 250 g</button>
+      <button type="button" data-prompt="Kontakt Direktorata i hitni brojevi">Kontakt CAD-a</button>
+      <button type="button" data-prompt="Kada se registruje dron?">Registracija</button>
+      <button type="button" data-prompt="Kolika je maksimalna visina leta?">Max visina</button>
+      <button type="button" data-prompt="Šta je rejon IV?">Rejon IV</button>
+      <button type="button" data-prompt="Kako da vežbam u aplikaciji?">Kako da vežbam</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <textarea class="chat-input" id="chatInput" rows="2" placeholder="Napiši pitanje…" aria-label="Tvoje pitanje" autocomplete="off"></textarea>
+      <button class="btn btn-primary" type="submit">Pošalji</button>
+    </form>
+    <p class="chat-note">Lokalni asistent nije pravni savet. Za hitno stanje pozovi <a href="tel:112">112</a>. Odgovori se oslanjaju na <a href="vodic.html">vodič</a> i bazu pitanja; uvek proveri zvanične izvore.</p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p><strong>Mali projekat za vežbanje.</strong> Nije povezan sa Direktoratom civilnog vazduhoplovstva Republike Srbije. Pitanja su preuzeta iz javno dostupnog dokumenta; proverite važeće propise pre ispita. Tačni odgovori u izvorniku su pod slovom „a“, a u kvizu se opcije mešaju.</p>
+    <div class="footer-links">
+      <a href="index.html">Kviz</a>
+      <a href="pitanja/index.html">Indeks pitanja</a>
+      <a href="vodic.html">Vodič</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="asistent.html">Asistent</a>
+      <a href="o-izvoru.html">O izvoru</a>
+      <a href="komentari.html">Pravila komentara</a>
+      <a href="https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/Dokumentacija/Sadrzaj%20ispita%20za%20sticanje%20%20potvrde.pdf" target="_blank" rel="noopener">Zvanični PDF</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/assistant-data.js"></script>
+<script src="assets/assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "baseUrl": "https://leksarodic.github.io/dron",
+  "siteName": "Rejon",
+  "comments": {
+    "enabled": false,
+    "provider": "giscus",
+    "repo": "leksarodic/dron",
+    "repoId": "",
+    "category": "Q&A",
+    "categoryId": ""
+  }
+}
