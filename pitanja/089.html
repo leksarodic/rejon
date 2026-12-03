@@ -235,7 +235,9 @@ p{margin:0}
 .badge.teal{color:var(--teal-deep);border-color:var(--teal);background:var(--teal-soft)}
 .badge.orange{color:var(--orange-deep);border-color:var(--orange);background:var(--orange-soft)}
 .badge.green{color:var(--green);border-color:var(--green);background:var(--green-soft)}
-.brief h2{font-family:var(--display);font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 21px;max-width:28ch}
+.brief h2{font-family:var(--display);font-size:clamp(1.8rem,3.8vw,3rem);line-height:1.02;letter-spacing:-.01em;margin:0 0 21px;max-width:28ch;text-wrap:balance}
+.brief h2.long{font-size:clamp(1.45rem,3vw,2.15rem);line-height:1.06;max-width:36ch}
+.brief h2.xlong{font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.1;max-width:40ch}
 .statements{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 20px;background:var(--paper)}
 .statement{display:grid;grid-template-columns:28px 1fr;gap:9px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.5}
 .statement:last-child{border-bottom:0}
@@ -441,6 +443,8 @@ kbd{font-family:var(--display);font-size:11px;font-weight:600;border:1px solid v
   .home-lower h2{max-width:none}
   .brief{padding:20px 17px}
   .brief h2{font-size:clamp(1.75rem,7vw,2.4rem)}
+  .brief h2.long{font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.1}
+  .brief h2.xlong{font-size:clamp(1.1rem,4.8vw,1.35rem);line-height:1.12}
   .quiz-shell{padding-top:18px}
   .quiz-meta{gap:11px}
   .quiz-meta .mode-label{display:none}
@@ -856,7 +860,7 @@ body.game-open{overflow:hidden}
       <span class="badge">ref. 3/14</span>
       
     </div>
-    <h1>Nadležna jedinica kontrole letenja ili jedinica za upravljanje vazdušnim prostorom može prekinuti aktivnosti u alociranom vazdušnom prostoru u sledećim slučajevima:</h1>
+    <h1 class="long">Nadležna jedinica kontrole letenja ili jedinica za upravljanje vazdušnim prostorom može prekinuti aktivnosti u alociranom vazdušnom prostoru u sledećim slučajevima:</h1>
   </header>
   <section class="answer-block" aria-label="Ponuđeni odgovori">
     

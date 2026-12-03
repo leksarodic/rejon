@@ -163,7 +163,7 @@ def question_page(q: dict, prev_q: dict | None, next_q: dict | None, similar: li
     qid = q["id"]
     num = f"{qid:03d}"
     title_short = shorten(q["prompt"].rstrip(","), 78).rstrip(":")
-    prompt_class = "xlong" if len(q["prompt"]) > 300 else "long" if len(q["prompt"]) > 180 else ""
+    prompt_class = "xlong" if len(q["prompt"]) > 300 else "long" if len(q["prompt"]) > 160 else ""
     prompt_class_attr = f' class="{prompt_class}"' if prompt_class else ""
     correct = answer_text(q)
     is_combo = q.get("type") == "combo" and q.get("statements")

@@ -520,7 +520,7 @@ function renderQuestion(){
   $('#qRef').textContent = `ref. ${q.ref}`;
   $('#qComboBadge').classList.toggle('hidden', q.type!=='combo');
   $('#qPrompt').textContent = q.prompt;
-  $('#qPrompt').className = 'q-prompt' + (q.prompt.length > 300 ? ' xlong' : q.prompt.length > 200 ? ' long' : '');
+  $('#qPrompt').className = 'q-prompt' + (q.prompt.length > 300 ? ' xlong' : q.prompt.length > 160 ? ' long' : '');
   $('#keyHint').innerHTML = `<kbd>1</kbd>–<kbd>${q.opts.length}</kbd> izbor, <kbd>Enter</kbd> dalje`;
 
   const st = $('#qStatements');
