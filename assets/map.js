@@ -26,7 +26,7 @@
     return L.marker([lat, lng], {
       interactive: false,
       keyboard: false,
-      icon: L.divIcon({className: 'map-country-label ' + (className || ''), html: text, iconSize: [width, 24], iconAnchor: [width / 2, 12]}),
+      icon: L.divIcon({className: 'map-country-label ' + (className || ''), html: '<span>' + text + '</span>', iconSize: [width, 24], iconAnchor: [width / 2, 12]}),
       zIndexOffset: 1000
     }).addTo(map);
   };
