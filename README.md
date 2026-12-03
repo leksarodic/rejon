@@ -130,7 +130,7 @@ python3 tools/build_assistant_data.py
 
 ## Mapa
 
-Mapa je informativni prikaz KMZ izdanja od 11.10.2021. Nije zamena za važeći AIP, NOTAM ili odobrenje. Podaci o zonama i aerodromima se učitavaju iz `assets/map-data.js`, a granica Srbije je lokalna vektorska granica (Natural Earth) koja uključuje Kosovo i Metohiju. Nema eksternih pločica ni zastava.
+Mapa je informativni prikaz KMZ izdanja od 11.10.2021. Nije zamena za važeći AIP, NOTAM ili odobrenje. Podaci o zonama i aerodromima se učitavaju iz `assets/map-data.js`, granica Srbije je lokalna vektorska granica (Natural Earth) koja uključuje Kosovo i Metohiju, a podloga je satelitski snimak Esri World Imagery. Nema zastava u podlozi.
 
 ## Lokalno otvaranje
 

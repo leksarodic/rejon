@@ -3,7 +3,11 @@
   const container = document.getElementById('airspaceMap');
   if (!data || !container || !window.L) return;
 
-  const map = L.map(container, {zoomControl: false, scrollWheelZoom: true}).setView([44.05, 20.8], 7);
+  const map = L.map(container, {zoomControl: false, scrollWheelZoom: true});
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 18,
+    attribution: 'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community'
+  }).addTo(map);
   L.control.zoom({position: 'topright'}).addTo(map);
   L.control.scale({imperial: false, position: 'bottomright'}).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>');
@@ -14,15 +18,18 @@
   if (data.boundary) {
     boundaryLayer = L.geoJSON(data.boundary, {
       interactive: false,
-      style: {color: '#14514E', weight: 1.8, fillColor: '#F7FAF4', fillOpacity: 1}
+      style: {color: '#F7FAF4', weight: 2.2, fillOpacity: 0}
     }).addTo(map);
   }
-  const countryLabel = (lat, lng, text, className) => L.marker([lat, lng], {
-    interactive: false,
-    icon: L.divIcon({className: 'map-country-label ' + (className || ''), html: text, iconSize: [0, 0]})
-  }).addTo(map);
-  countryLabel(44.10, 20.75, 'Srbija', '');
-  countryLabel(42.64, 20.88, 'Kosovo i Metohija', 'region');
+  const countryLabel = (lat, lng, text, className) => {
+    const width = text.length > 12 ? 190 : 100;
+    return L.marker([lat, lng], {
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({className: 'map-country-label ' + (className || ''), html: text, iconSize: [width, 24], iconAnchor: [width / 2, 12]}),
+      zIndexOffset: 1000
+    }).addTo(map);
+  };
   const norm = (value) => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const layerOrder = Object.keys(data.layers).sort((a, b) => data.layers[a].order - data.layers[b].order);
   const defaultLayers = new Set(['zone', 'radius5', 'airport', 'airspace']);
@@ -81,6 +88,12 @@
     featureLayers[p.id] = layer;
     featureMeta[p.id] = feature;
   });
+
+  if (boundaryLayer) map.fitBounds(boundaryLayer.getBounds(), {padding: [26, 26], maxZoom: 7});
+  else map.setView([44.05, 20.8], 7);
+
+  countryLabel(44.28, 20.68, 'Srbija', '');
+  countryLabel(42.62, 20.88, 'Kosovo i Metohija', 'region');
 
   layerOrder.forEach(key => {
     if (defaultLayers.has(key)) groups[key].addTo(map);
