@@ -4,15 +4,25 @@
   if (!data || !container || !window.L) return;
 
   const map = L.map(container, {zoomControl: false, scrollWheelZoom: true}).setView([44.05, 20.8], 7);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
-    subdomains: 'abc',
-    maxZoom: 19
-  }).addTo(map);
   L.control.zoom({position: 'topright'}).addTo(map);
   L.control.scale({imperial: false, position: 'bottomright'}).addTo(map);
+  map.attributionControl.setPrefix('<a href="https://leafletjs.com" title="A JavaScript library for interactive maps">Leaflet</a>');
+  map.attributionControl.addAttribution('Granica: Natural Earth · Zone: CAD KMZ 11.10.2021');
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let boundaryLayer = null;
+  if (data.boundary) {
+    boundaryLayer = L.geoJSON(data.boundary, {
+      interactive: false,
+      style: {color: '#14514E', weight: 1.8, fillColor: '#F7FAF4', fillOpacity: 1}
+    }).addTo(map);
+  }
+  const countryLabel = (lat, lng, text, className) => L.marker([lat, lng], {
+    interactive: false,
+    icon: L.divIcon({className: 'map-country-label ' + (className || ''), html: text, iconSize: [0, 0]})
+  }).addTo(map);
+  countryLabel(44.10, 20.75, 'Srbija', '');
+  countryLabel(42.64, 20.88, 'Kosovo i Metohija', 'region');
   const norm = (value) => String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const layerOrder = Object.keys(data.layers).sort((a, b) => data.layers[a].order - data.layers[b].order);
   const defaultLayers = new Set(['zone', 'radius5', 'airport', 'airspace']);
@@ -142,6 +152,7 @@
   search.addEventListener('input', filterList);
   document.getElementById('mapFit').addEventListener('click', () => {
     let bounds = L.latLngBounds([]);
+    if (boundaryLayer) bounds.extend(boundaryLayer.getBounds());
     layerOrder.forEach(key => {
       if (!map.hasLayer(groups[key])) return;
       groups[key].eachLayer(layer => {
@@ -157,6 +168,7 @@
   map.whenReady(() => {
     map.invalidateSize();
     let bounds = L.latLngBounds([]);
+    if (boundaryLayer) bounds.extend(boundaryLayer.getBounds());
     layerOrder.forEach(key => {
       if (!defaultLayers.has(key)) return;
       groups[key].eachLayer(layer => {

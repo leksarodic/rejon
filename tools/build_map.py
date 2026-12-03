@@ -189,7 +189,12 @@ def main() -> None:
     # Sort by layer order, then name; zones first.
     features.sort(key=lambda f: (LAYER_META[f["properties"]["layer"]]["order"], f["properties"]["name"]))
 
+    boundary_path = ROOT / "sources" / "serbia-boundary.geojson"
+    boundary = json.loads(boundary_path.read_text(encoding="utf-8"))
+    boundary_geometry = boundary["features"][0]["geometry"] if boundary.get("features") else None
+
     payload = {
+        "boundary": boundary_geometry,
         "source": "LY_11.10.2021.kmz",
         "sourceUrl": "https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/2021/LY_11.10.2021.kmz",
         "date": "2021-10-11",

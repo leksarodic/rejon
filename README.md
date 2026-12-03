@@ -119,7 +119,7 @@ python3 tools/build_assistant_data.py
 
 ## Mapa
 
-Mapa je informativni prikaz KMZ izdanja od 11.10.2021. Nije zamena za važeći AIP, NOTAM ili odobrenje. Podaci o zonama i aerodromima se učitavaju iz `assets/map-data.js`, a podlogu čine OpenStreetMap pločice.
+Mapa je informativni prikaz KMZ izdanja od 11.10.2021. Nije zamena za važeći AIP, NOTAM ili odobrenje. Podaci o zonama i aerodromima se učitavaju iz `assets/map-data.js`, a granica Srbije je lokalna vektorska granica (Natural Earth) koja uključuje Kosovo i Metohiju. Nema eksternih pločica ni zastava.
 
 ## Lokalno otvaranje
 
@@ -151,6 +151,7 @@ python3 -m http.server 8080
 | `assets/map-data.js` | GeoJSON iz KMZ fajla, generisan lokalno. |
 | `assets/vendor/leaflet/` | Lokalno hostovan Leaflet. |
 | `sources/LY_11.10.2021.kmz` | Izvorni KMZ fajl. |
+| `sources/serbia-boundary.geojson` | Lokalna granica Srbije (Natural Earth), uključuje Kosovo i Metohiju. |
 | `tools/build_map.py` | Pretvara KMZ u `assets/map-data.js`. |
 | `assets/comments.js` | Učitavanje giscus komentara na klik. |
 | `assets/comments-config.js` | Generisana konfiguracija komentara. |
