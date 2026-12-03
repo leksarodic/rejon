@@ -2,7 +2,16 @@
 
 Mali, nezavisan projekat za vežbanje provere znanja o upravljanju bespilotnim vazduhoplovima.
 
+**Repo:** https://github.com/leksarodic/rejon  
+**Live:** https://leksarodic.github.io/rejon/
+
 > **Nisam povezan sa Direktoratom civilnog vazduhoplovstva Republike Srbije (CAD).** CAD ga nije odobrio, podržao niti je učestvovao u izradi ovog projekta. Zvanični izvor pitanja je dokument objavljen na sajtu `cad.gov.rs`; pre ispita proverite važeće propise.
+
+## Screenshots
+
+<img src="docs/home.jpg" alt="Rejon — početna" width="720" style="display:block;margin:12px 0">
+<img src="docs/quiz.jpg" alt="Kviz" width="720" style="display:block;margin:12px 0">
+<img src="docs/map.jpg" alt="Mapa vazdušnog prostora" width="720" style="display:block;margin:12px 0">
 
 ## Šta je unutra
 
@@ -48,7 +57,7 @@ Mali, nezavisan projekat za vežbanje provere znanja o upravljanju bespilotnim v
 U `site.config.json` je podrazumevani `baseUrl`:
 
 ```json
-"baseUrl": "https://leksarodic.github.io/dron"
+"baseUrl": "https://leksarodic.github.io/rejon"
 ```
 
 Ako se repozitorijum zove drugačije, promeni ovu vrednost pre objavljivanja i ponovo pokreni generator:
@@ -77,7 +86,7 @@ Komentari su namerno **strogi i bez anonimnog pristupa**:
 - moderacija, brisanje, zaključavanje i prijava zloupotrebe ostaju na GitHub-u;
 - giscus se učitava tek kada korisnik klikne „Učitaj komentare“, pa se GitHub ne poziva bez odluke korisnika.
 
-Komentari su **povezani** sa repozitorijumom `leksarodic/dron`, kategorija `Q&A`. Ostaje jednokratna instalacija **giscus** aplikacije na repo; bez nje panel prikazuje link za instalaciju umesto iframe-a.
+Komentari su **povezani** sa repozitorijumom `leksarodic/rejon`, kategorija `Q&A`. Ostaje jednokratna instalacija **giscus** aplikacije na repo; bez nje panel prikazuje link za instalaciju umesto iframe-a.
 
 Postupak za novi repo:
 

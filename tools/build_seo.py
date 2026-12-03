@@ -430,7 +430,7 @@ def build_comments_policy() -> str:
   <p>Zato nema posebnog admin panela, registracije na sajtu ni anonimnog komentarisanja. Ako ne želiš da koristiš GitHub, pitanja i objašnjenja su dostupni bez komentara.</p>
   <h2>Kako se otvara diskusija</h2>
   <p>Na svakoj stranici pitanja otvori odeljak „Diskusija“ i klikni na „Učitaj komentare“. Prvi komentar pokreće GitHub nit za to pitanje. Giscus se učitava tek na klik, pa se treća strana ne poziva bez tvoje odluke.</p>
-  <p><a href="{esc('https://github.com/' + COMMENTS.get('repo', 'leksarodic/dron') + '/discussions')}" target="_blank" rel="noopener">Otvori GitHub Discussions</a></p>
+  <p><a href="{esc('https://github.com/' + COMMENTS.get('repo', 'leksarodic/rejon') + '/discussions')}" target="_blank" rel="noopener">Otvori GitHub Discussions</a></p>
 </main>
 {footer("")}
 </body>
@@ -863,7 +863,7 @@ def main() -> None:
     # Keep the SPA canonical and WebSite URL aligned with site.config.json.
     index_path = ROOT / "index.html"
     index_html = index_path.read_text(encoding="utf-8")
-    index_html = index_html.replace("https://leksarodic.github.io/dron", BASE)
+    index_html = index_html.replace("https://leksarodic.github.io/rejon", BASE)
     index_path.write_text(index_html, encoding="utf-8")
     print(f"Wrote {len(QUESTIONS)} question pages, index, about, policy, sitemap, robots.")
 
