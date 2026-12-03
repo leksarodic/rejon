@@ -16,6 +16,7 @@ Mali, nezavisan projekat za vežbanje provere znanja o upravljanju bespilotnim v
 - **Interaktivna mapa** uslovno zabranjenih zona, aerodroma, 5 km i 1,5 km krugova i CTR zona iz KMZ izdanja 11.10.2021.
 - **Mali vodič** kroz srpska pravila: ispod 250 g, kategorije, upis, osnovna ograničenja, kontakti CAD-a i promene od 1. marta 2027.
 - **Lokalni asistent**: pretraga kroz pitanja, vodič i kontakte, bez servera i bez slanja upita. Nije generativni LLM i ne preuzima model.
+- **Pauza**: mala canvas igra „Leti između zona“. Otvara se linkom „Pauza“ u footeru ili kucanjem `dron` na početnoj.
 - Diskusija po pitanju preko GitHub Discussions (giscus), sa GitHub nalogom kao jedinim identitetom.
 - Svetla tema inspirisana letačkom kartom; bez eksternih biblioteka i bez build koraka za sam sajt.
 
@@ -141,6 +142,7 @@ python3 -m http.server 8080
 | `assets/fonts/` | Lokalno hostovani fontovi (Barlow Condensed i Atkinson Hyperlegible, SIL OFL). |
 | `vodic.html` | Mali vodič kroz pravila, kontakte i promene od 2027. |
 | `asistent.html` | Lokalni asistent za pitanja. |
+| `assets/game.js` | Mala canvas igra „Leti između zona“. |
 | `assets/assistant.js` | BM25 pretraga i odgovori iz baze. |
 | `assets/assistant-data.js` | Generisana baza za asistenta. |
 | `tools/build_assistant_data.py` | Pravi `assistant-data.js` iz pitanja i vodiča. |

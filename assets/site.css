@@ -753,3 +753,41 @@ a.nav-btn{text-decoration:none;display:inline-flex;align-items:center}
   .chat-form .btn{padding:0 12px}
   .chat-suggestions{padding:8px 9px}
 }
+
+/* --- Easter egg: drone break --- */
+body.game-open{overflow:hidden}
+.game-overlay{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(23,46,51,.38)}
+.game-overlay.hidden{display:none}
+.game-shell{width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;border:1px solid var(--ink);background:var(--paper);border-radius:2px}
+.game-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:16px 20px 13px;border-bottom:2px solid var(--ink)}
+.game-top h2{font-size:clamp(1.8rem,3.7vw,2.8rem);line-height:1}
+.game-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--orange-deep);margin-bottom:5px}
+.game-kicker::before{content:"";width:18px;height:2px;background:var(--orange);display:block}
+.game-close{width:34px;height:34px;border:1px solid var(--line-strong);background:transparent;border-radius:2px;cursor:pointer;color:var(--muted);display:grid;place-items:center;flex:0 0 auto}
+.game-close:hover{color:var(--ink);border-color:var(--ink);background:var(--paper-2)}
+.game-close svg{width:15px;height:15px}
+.game-stage{position:relative;background:#EEF4EE;overflow:hidden}
+#droneGame{display:block;width:100%;height:min(58vh,460px);touch-action:none;cursor:pointer}
+.game-hud{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font-family:var(--display);font-size:15px;font-weight:600;color:var(--ink);text-shadow:0 1px 0 rgba(251,252,248,.8)}
+.game-hud strong{font-size:20px;font-weight:600}
+.game-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(430px,calc(100% - 28px));background:rgba(251,252,248,.96);border:1px solid var(--ink);padding:22px 22px 20px;text-align:center}
+.game-panel .badge{margin-bottom:9px}
+.game-panel h3{font-size:1.8rem;line-height:1.05;margin-bottom:8px}
+.game-panel p{margin:0 auto 15px;font-size:.82rem;line-height:1.55;color:var(--muted);max-width:36ch}
+.game-panel .game-score-big{font-family:var(--display);font-size:3.8rem;font-weight:600;line-height:.85;color:var(--teal-deep);margin:4px 0 10px}
+.game-panel kbd{font-family:var(--display);font-size:12px;font-weight:600;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:2px;padding:1px 4px;background:var(--paper);color:var(--ink-2)}
+.game-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 20px;border-top:1px solid var(--line)}
+.game-foot p{margin:0;font-size:12px;color:var(--muted);line-height:1.45}
+.game-foot .btn{min-height:34px;padding:0 11px;font-size:12px}
+@media(max-width:600px){
+  .game-overlay{padding:10px}
+  .game-shell{max-height:calc(100vh - 20px)}
+  .game-top{padding:12px 14px 10px}
+  .game-top h2{font-size:1.55rem}
+  .game-stage #droneGame{height:min(58vh,390px)}
+  .game-panel{padding:17px 15px}
+  .game-panel h3{font-size:1.45rem}
+  .game-foot{display:block;padding:9px 14px}
+  .game-foot p{margin-bottom:7px}
+  .game-foot .btn{width:100%}
+}

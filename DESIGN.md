@@ -45,6 +45,10 @@ A daylight aeronautical briefing sheet. The page should feel like a chart folder
 - **Notice:** dashed amber slip, no colored left border.
 - **Inputs:** flat 1px rule, 2px radius, teal focus ring.
 
+## Break game
+
+A deliberately small canvas break: paper chart grid, pale restricted-zone columns, a drawn quadcopter, one-button lift, local high score. It lives in a quiet modal and is discoverable from the footer or by typing `dron` on the home screen.
+
 ## Local assistant
 
 The assistant is a working tool, not a chat toy: a compact transcript rail, source links under each answer, suggested prompts, and a clear “radi lokalno” status. It uses the same flat paper surfaces and avoids pretending to be a general chatbot.

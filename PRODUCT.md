@@ -37,6 +37,7 @@ Used in focused study sessions before the exam, often on a laptop at a desk or o
 - Interactive airspace map built from the CAD KMZ (11.10.2021): conditional zones, airports, 5 km and 1.5 km circles, and CTR layers, with a clear historical/informational warning.
 - A compact rules wiki: CAD and emergency contacts, sub-250 g rules, categories and registration, basic flight limits, and the transition to the 2027 EU-aligned regime with geo-zones.
 - A serverless local assistant over the question bank, wiki and contacts. It uses retrieval rather than a downloaded generative model, so it answers from approved content and stays fast and offline-friendly.
+- A small optional canvas break game (“Leti između zona”) hidden behind a footer link and the typed sequence `dron`; it never affects quiz progress.
 - Single-page app, no backend, no external account. Works when opened directly from disk.
 - Content is in Serbian; the interface should remain in Serbian.
 - Source material may contain wording or logic inconsistencies; preserve the official key and explain context.

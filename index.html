@@ -357,12 +357,45 @@
       <a href="vodic.html">Vodič</a>
       <a href="mapa.html">Mapa</a>
       <a href="asistent.html">Asistent</a>
+      <a href="#" data-game-open>Pauza</a>
       <a href="o-izvoru.html">O izvoru</a>
       <a href="komentari.html">Pravila komentara</a>
       <a href="https://cad.gov.rs/upload/Bespilotni%20vazduhoplovi/Dokumentacija/Sadrzaj%20ispita%20za%20sticanje%20%20potvrde.pdf" target="_blank" rel="noopener">Zvanični PDF</a>
     </div>
   </div>
 </footer>
+
+<div class="game-overlay hidden" id="gameOverlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+  <div class="game-shell">
+    <div class="game-top">
+      <div><span class="game-kicker">Mala pauza</span><h2 id="gameTitle">Leti između zona.</h2></div>
+      <button class="game-close" type="button" id="gameClose" aria-label="Zatvori igru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="game-stage">
+      <canvas id="droneGame" width="960" height="460" aria-label="Igra: leti dronom kroz praznine između zona">Tvoj pregledač ne podržava canvas.</canvas>
+      <div class="game-hud"><span>Pređeno <strong id="gameScore">0</strong> m</span><span>Rekord <strong id="gameBest">0</strong> m</span></div>
+      <div class="game-panel" id="gameStartPanel">
+        <span class="badge orange">Pauza</span>
+        <h3>Drži <kbd>Space</kbd> ili klikni da se podigneš.</h3>
+        <p>Prođi kroz praznine između zona. Ne diraj ivice. Jedna greška i let se završava.</p>
+        <button class="btn btn-primary" type="button" id="gameStart">Počni let</button>
+      </div>
+      <div class="game-panel hidden" id="gameOverPanel">
+        <span class="badge bad">Let je prekinut</span>
+        <div class="game-score-big" id="gameFinalScore">0 m</div>
+        <h3>Još jedan pokušaj?</h3>
+        <p id="gameOverText">Rekord se čuva samo u ovom pregledaču.</p>
+        <button class="btn btn-primary" type="button" id="gameRetry">Pokušaj ponovo</button>
+      </div>
+    </div>
+    <div class="game-foot">
+      <p>Pauza je lokalna i ne utiče na napredak kviza. Rekord se čuva u pregledaču.</p>
+      <button class="btn btn-quiet" type="button" id="gameBack">Nazad učenju</button>
+    </div>
+  </div>
+</div>
 
 <div class="confirm-toast hidden" id="confirmToast" role="alertdialog" aria-live="assertive" aria-labelledby="confirmText">
   <p id="confirmText"></p>
@@ -792,5 +825,6 @@ if(qParam){
   if(item) startQuiz('practice', [item], 1);
 }
 </script>
+<script src="assets/game.js" defer></script>
 </body>
 </html>
