@@ -27,10 +27,10 @@ LAYER_META = {
     "zone": {"label": "Uslovno zabranjene zone", "color": "#B94A27", "fill": "#E9B7A8", "order": 1},
     "radius5": {"label": "Krug 5 km od ARP", "color": "#9A7A22", "fill": "#F3E4B8", "order": 2},
     "radius1_5": {"label": "Krug 1,5 km od ARP", "color": "#9A7A22", "fill": None, "order": 3},
-    "ctr": {"label": "Kontrolisane zone (CTR)", "color": "#1D6F6A", "fill": "#CFE3DE", "order": 4},
-    "airport": {"label": "Aerodromi i ARP", "color": "#14514E", "fill": "#FBFCF8", "order": 5},
-    "airspace": {"label": "Oznake klasa prostora", "color": "#536B6F", "fill": "#FBFCF8", "order": 6},
-    "other": {"label": "Ostalo", "color": "#536B6F", "fill": "#EAF0E9", "order": 7},
+    "ctr": {"label": "Kontrolisane zone (CTR)", "color": "#1E5F8A", "fill": "#D7E6F2", "order": 4},
+    "airport": {"label": "Aerodromi i ARP", "color": "#123F63", "fill": "#FBFCFE", "order": 5},
+    "airspace": {"label": "Oznake klasa prostora", "color": "#4B6277", "fill": "#FBFCFE", "order": 6},
+    "other": {"label": "Ostalo", "color": "#4B6277", "fill": "#E7EDF5", "order": 7},
 }
 
 

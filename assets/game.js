@@ -135,9 +135,9 @@
   }
 
   function drawBackground() {
-    ctx.fillStyle = '#F4F6F0';
+    ctx.fillStyle = '#F2F5F9';
     ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#DCE7E0';
+    ctx.strokeStyle = '#DCE5EF';
     ctx.lineWidth = 1;
     for (let x = 0; x < W; x += 44) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
@@ -146,7 +146,7 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
     ctx.save();
-    ctx.strokeStyle = '#C9DAD2';
+    ctx.strokeStyle = '#C9D7E6';
     ctx.setLineDash([4, 9]);
     ctx.beginPath();
     ctx.moveTo(0, H * 0.72);
@@ -183,7 +183,7 @@
     ctx.rotate(drone.angle);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#14514E';
+    ctx.strokeStyle = '#123F63';
     ctx.lineWidth = 2;
     // arms and rotors
     [[-18, -7], [18, -7], [-18, 7], [18, 7]].forEach(([x, y]) => {
@@ -191,14 +191,14 @@
       ctx.moveTo(0, 0);
       ctx.lineTo(x * 0.62, y * 0.62);
       ctx.stroke();
-      ctx.fillStyle = '#FBFCF8';
+      ctx.fillStyle = '#FBFCFE';
       ctx.beginPath();
       ctx.arc(x, y, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     });
     // body
-    ctx.fillStyle = '#FBFCF8';
+    ctx.fillStyle = '#FBFCFE';
     ctx.beginPath();
     ctx.ellipse(0, 0, 10, 7, 0, 0, Math.PI * 2);
     ctx.fill();

@@ -251,7 +251,7 @@ def question_page(q: dict, prev_q: dict | None, next_q: dict | None, similar: li
     {statements}
     <div class="options">{''.join(options)}</div>
   </section>
-  <p class="note-strip">Tačan odgovor je označen zelenom bojom. Opcije su prikazane u nasumičnom redosledu; kod kombinovanih pitanja tvrdnje zadržavaju slova a–h.</p>
+  <p class="note-strip">Tačan odgovor je označen plavom bojom. Opcije su prikazane u nasumičnom redosledu; kod kombinovanih pitanja tvrdnje zadržavaju slova a–h.</p>
   <section class="explain-block">
     <h2>Objašnjenje</h2>
     <p>{esc(q['explanation'])}</p>

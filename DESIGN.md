@@ -8,17 +8,17 @@ A daylight aeronautical briefing sheet. The page should feel like a chart folder
 
 | Token | Value | Job |
 | --- | --- | --- |
-| `--paper` | `#F4F6F0` | Page ground; cool chart paper, not cream |
-| `--white` | `#FBFCF8` | Briefing panels and option rows |
-| `--ink` | `#172E33` | Primary text and structural rules |
-| `--muted` | `#536B6F` | Secondary text; AA on paper and teal-soft |
-| `--teal-deep` | `#14514E` | Primary action, progress, clear/proceed |
-| `--teal-soft` | `#DCEBE6` | Selected option wash |
+| `--paper` | `#F2F5F9` | Page ground; cool blue chart paper |
+| `--white` | `#FBFCFE` | Briefing panels and option rows |
+| `--ink` | `#132A3D` | Primary text and structural rules |
+| `--muted` | `#4B6277` | Secondary text; AA on paper and blue-soft |
+| `--blue-deep` | `#123F63` | Primary action, progress, clear/proceed |
+| `--blue-soft` | `#DCE9F4` | Soft blue wash for badges and info |
 | `--orange` | `#B94A27` | Restriction, error, wrong answer |
 | `--orange-deep` | `#A94225` | Orange text on soft orange |
 | `--amber` / `--amber-soft` | `#E9B949` / `#FBF0CF` | NOTAM-style notice |
-| `--green` | `#4F702C` | Correct answer |
-| `--green-soft` | `#E0EACD` | Correct answer wash |
+| `--success` | `#0A6AA8` | Correct answer |
+| `--success-soft` | `#D9EAF6` | Correct answer wash |
 
 ## Type
 
@@ -38,12 +38,12 @@ A daylight aeronautical briefing sheet. The page should feel like a chart folder
 
 ## Components
 
-- **Primary button:** flat `--teal-deep`, 2px radius, sentence case.
+- **Primary button:** flat `--blue-deep`, 2px radius, sentence case.
 - **Secondary:** 1px ink or line-strong outline, transparent fill.
-- **Option row:** 1px rule, 25px letter square, hover shifts 2px right; selected gets teal outline; correct/wrong get green/orange wash and a rotated dashed stamp.
+- **Option row:** 1px rule, 25px letter square, hover shifts 2px right; selected gets an ink outline; correct/wrong get blue/orange wash and a rotated dashed stamp.
 - **Statements:** ruled table with lowercase letter squares.
 - **Notice:** dashed amber slip, no colored left border.
-- **Inputs:** flat 1px rule, 2px radius, teal focus ring.
+- **Inputs:** flat 1px rule, 2px radius, blue focus ring.
 
 ## Break game
 

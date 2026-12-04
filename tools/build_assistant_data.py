@@ -44,7 +44,7 @@ def main() -> None:
     # Curated app-help documents.
     app_docs = [
         ("app-kviz", "Kako radi kviz", "Kviz ima 142 pitanja iz zvaničnog dokumenta. U režimu Vežba vidiš tačan odgovor i objašnjenje odmah; u režimu Ispit odgovaraš bez pauze, a analizu dobijaš na kraju. Opcije se mešaju pri svakom pokretanju.", "index.html"),
-        ("app-pitanja", "Baza pitanja", "Baza pitanja ima pretragu, filter po sedam oblasti i otvaranje objašnjenja. Tačan odgovor je označen zelenom bojom. Opcije se mešaju i u bazi.", "pitanja/index.html"),
+        ("app-pitanja", "Baza pitanja", "Baza pitanja ima pretragu, filter po sedam oblasti i otvaranje objašnjenja. Tačan odgovor je označen plavom bojom. Opcije se mešaju i u bazi.", "pitanja/index.html"),
         ("app-mapa", "Mapa", "Mapa prikazuje zone i aerodrome iz KMZ izdanja 11.10.2021: četiri uslovno zabranjene zone, krugove od 5 km i 1,5 km, CTR zone i aerodrome. To je istorijski prikaz, ne zamena za AIP/NOTAM.", "mapa.html"),
         ("app-komentari", "Komentari", "Komentari su po pitanju, preko GitHub Discussions. Potreban je GitHub nalog; nema anonimnog pristupa ni upload-a. Pravila su na stranici Komentari.", "komentari.html"),
         ("app-izvor", "Izvor pitanja", "Pitanja su iz dokumenta Sadržaj ispita za sticanje potvrde za upravljanje bespilotnim vazduhoplovima, izdanje 02, 01.03.2020. Aplikacija je mali lični projekat i nije povezana sa CAD-om.", "o-izvoru.html"),

@@ -18,7 +18,7 @@
   if (data.boundary) {
     boundaryLayer = L.geoJSON(data.boundary, {
       interactive: false,
-      style: {color: '#F7FAF4', weight: 2.2, fillOpacity: 0}
+      style: {color: '#F8FBFF', weight: 2.2, fillOpacity: 0}
     }).addTo(map);
   }
   const countryLabel = (lat, lng, text, className) => {
@@ -42,20 +42,20 @@
       case 'zone': return {color: '#B94A27', weight: 2, fillColor: '#E9B7A8', fillOpacity: .28, dashArray: '7 4'};
       case 'radius5': return {color: '#9A7A22', weight: 1.5, fillColor: '#F3E4B8', fillOpacity: .12};
       case 'radius1_5': return {color: '#9A7A22', weight: 1.2, dashArray: '4 4', fill: false};
-      case 'ctr': return {color: '#1D6F6A', weight: 1.3, fillColor: '#CFE3DE', fillOpacity: .12};
-      default: return {color: '#536B6F', weight: 1, fillColor: '#EAF0E9', fillOpacity: .1};
+      case 'ctr': return {color: '#1E5F8A', weight: 1.3, fillColor: '#D7E6F2', fillOpacity: .12};
+      default: return {color: '#4B6277', weight: 1, fillColor: '#E7EDF5', fillOpacity: .1};
     }
   }
 
   function pointToLayer(feature, latlng) {
     const layer = feature.properties.layer;
     if (layer === 'airport') {
-      return L.circleMarker(latlng, {radius: 5.5, color: '#0B3B39', weight: 2.4, fillColor: '#FFFFFF', fillOpacity: 1, className: 'map-dot'});
+      return L.circleMarker(latlng, {radius: 5.5, color: '#123F63', weight: 2.4, fillColor: '#FBFCFE', fillOpacity: 1, className: 'map-dot'});
     }
     if (layer === 'airspace') {
-      return L.circleMarker(latlng, {radius: 4.2, color: '#0B3B39', weight: 1.8, fillColor: '#FFFFFF', fillOpacity: .96, dashArray: '2 2', className: 'map-dot'});
+      return L.circleMarker(latlng, {radius: 4.2, color: '#123F63', weight: 1.8, fillColor: '#FBFCFE', fillOpacity: .96, dashArray: '2 2', className: 'map-dot'});
     }
-    return L.circleMarker(latlng, {radius: 4.2, color: '#0B3B39', weight: 1.8, fillColor: '#FFFFFF', fillOpacity: 1, className: 'map-dot'});
+    return L.circleMarker(latlng, {radius: 4.2, color: '#123F63', weight: 1.8, fillColor: '#FBFCFE', fillOpacity: 1, className: 'map-dot'});
   }
 
   function popupFor(p) {
@@ -118,7 +118,7 @@
   const list = document.getElementById('featureList');
   list.innerHTML = data.features.map(f => {
     const p = f.properties;
-    return `<button type="button" data-feature="${esc(p.id)}"><i class="dot" style="background:${esc(data.layers[p.layer]?.color || '#536B6F')}"></i><span class="ft">${esc(p.name)}</span></button>`;
+    return `<button type="button" data-feature="${esc(p.id)}"><i class="dot" style="background:${esc(data.layers[p.layer]?.color || '#4B6277')}"></i><span class="ft">${esc(p.name)}</span></button>`;
   }).join('');
 
   const search = document.getElementById('mapSearch');
