@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rejon — dron pravila, pitanja i mapa</title>
-<meta name="description" content="Interaktivna baza pitanja i kviz za pripremu ispita o bespilotnim vazduhoplovima. Mali projekat za vežbanje.">
+<meta name="description" content="Interaktivna baza pitanja, kviz i video kurs za pripremu ispita o bespilotnim vazduhoplovima. Mali projekat za vežbanje.">
 <meta name="theme-color" content="#F2F5F9">
 <link rel="canonical" href="https://leksarodic.github.io/rejon/">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
@@ -16,6 +16,7 @@
 <meta property="og:url" content="https://leksarodic.github.io/rejon/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rejon","url":"https://leksarodic.github.io/rejon/","description":"Mali projekat za vežbanje provere znanja o bespilotnim vazduhoplovima."}</script>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/course.css">
 </head>
 <body>
 <header class="site-header">
@@ -35,6 +36,7 @@
     <nav class="nav" aria-label="Glavna navigacija">
       <button class="nav-btn active" data-view="home">Kviz</button>
       <button class="nav-btn" data-view="browse">Baza pitanja</button>
+      <a class="nav-btn" href="kurs.html">Kurs</a>
       <a class="nav-btn" href="vodic.html">Vodič</a>
       <a class="nav-btn" href="mapa.html">Mapa</a>
       <a class="nav-btn" href="asistent.html">Asistent</a>
@@ -128,6 +130,19 @@
           </figcaption>
         </figure>
       </div>
+
+      <section class="course-callout" aria-labelledby="courseCalloutTitle">
+        <div>
+          <span class="badge teal">Video kurs</span>
+          <h2 id="courseCalloutTitle">Gledaj kurs pre vežbe.</h2>
+          <p>Sedam epizoda kroz sva pitanja: osnove, rejoni, aerodromi, bezbednost, odobrenja i odgovornosti operatera. Sa transkriptima i srpskim glasom.</p>
+          <p><a class="btn btn-primary" href="kurs.html">Otvori kurs</a></p>
+        </div>
+        <a class="course-callout-media" href="kurs.html" aria-label="Otvori video kurs">
+          <img src="assets/video/posters/ep01.webp" alt="Epizoda 1: Osnove i definicije" loading="lazy" width="1280" height="720">
+          <span><i aria-hidden="true">▶</i></span>
+        </a>
+      </section>
 
       <section class="plan" aria-labelledby="planTitle">
         <div class="plan-head">
@@ -354,6 +369,7 @@
       <a href="#" data-view="home">Kviz</a>
       <a href="#" data-view="browse">Baza pitanja</a>
       <a href="pitanja/index.html">Indeks pitanja</a>
+      <a href="kurs.html">Kurs</a>
       <a href="vodic.html">Vodič</a>
       <a href="mapa.html">Mapa</a>
       <a href="asistent.html">Asistent</a>

@@ -65,9 +65,10 @@ Ako se repozitorijum zove drugačije, promeni ovu vrednost pre objavljivanja i p
 ```bash
 cd dron
 python3 tools/build_seo.py
+python3 tools/build_course.py
 ```
 
-Generator osvežava kanonične URL-ove, sitemap, robots.txt i sve statičke stranice.
+Generator osvežava kanonične URL-ove, sitemap, robots.txt i sve statičke stranice. `build_course.py` pravi `kurs.html` i sedam stranica epizoda.
 
 Ako menjaš KMZ izvor, pokreni i:
 
@@ -121,8 +122,13 @@ Posle izmene pitanja ili vodiča pokreni:
 ```bash
 cd dron
 python3 tools/build_seo.py
+python3 tools/build_course.py
 python3 tools/build_assistant_data.py
 ```
+
+## Video kurs
+
+`kurs.html` je galerija i plejer kursa. Sedam epizoda je u `kurs/01.html`–`kurs/07.html`, sa video plejerom, titlovima, ključnim porukama i linkovima ka pitanjima iz oblasti. Video fajlovi su u `assets/video/` (MP4), posteri u `assets/video/posters/` (WebP), a transkripti u `assets/video/transcripts/` (VTT). Glas je generisan Gemini TTS modelom (voice Kore, `sr-RS`).
 
 ## Vodič
 
@@ -157,6 +163,10 @@ python3 -m http.server 8080
 | `assets/assistant.js` | BM25 pretraga i odgovori iz baze. |
 | `assets/assistant-data.js` | Generisana baza za asistenta. |
 | `tools/build_assistant_data.py` | Pravi `assistant-data.js` iz pitanja i vodiča. |
+| `kurs.html`, `kurs/` | Video kurs: galerija, plejer i sedam stranica epizoda. |
+| `assets/video/` | MP4 epizode, WebP posteri i VTT transkripti. |
+| `assets/course.css`, `assets/course.js` | Stil i plejer kursa. |
+| `tools/build_course.py` | Generator kursa i stranica epizoda. |
 | `mapa.html` | Interaktivna mapa vazdušnog prostora. |
 | `assets/map.js` | Leaflet logika, slojevi, pretraga i lista objekata. |
 | `assets/map-data.js` | GeoJSON iz KMZ fajla, generisan lokalno. |

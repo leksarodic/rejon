@@ -104,6 +104,7 @@ def header(prefix: str, active: str) -> str:
     <nav class="nav" aria-label="Glavna navigacija">
       <a class="nav-btn{' active' if active == 'quiz' else ''}" href="{prefix}index.html">Kviz</a>
       <a class="nav-btn{' active' if active == 'questions' else ''}" href="{prefix}pitanja/index.html">Baza pitanja</a>
+      <a class="nav-btn{' active' if active == 'course' else ''}" href="{prefix}kurs.html">Kurs</a>
       <a class="nav-btn{' active' if active == 'wiki' else ''}" href="{prefix}vodic.html">Vodič</a>
       <a class="nav-btn{' active' if active == 'map' else ''}" href="{prefix}mapa.html">Mapa</a>
       <a class="nav-btn{' active' if active == 'assistant' else ''}" href="{prefix}asistent.html">Asistent</a>
@@ -119,6 +120,7 @@ def footer(prefix: str) -> str:
     <div class="footer-links">
       <a href="{prefix}index.html">Kviz</a>
       <a href="{prefix}pitanja/index.html">Indeks pitanja</a>
+      <a href="{prefix}kurs.html">Kurs</a>
       <a href="{prefix}vodic.html">Vodič</a>
       <a href="{prefix}mapa.html">Mapa</a>
       <a href="{prefix}asistent.html">Asistent</a>
@@ -838,13 +840,14 @@ def main() -> None:
     urls = [
         f"{BASE}/",
         f"{BASE}/pitanja/",
+        f"{BASE}/kurs.html",
         f"{BASE}/vodic.html",
         f"{BASE}/asistent.html",
         f"{BASE}/mapa.html",
         f"{BASE}/o-izvoru.html",
         f"{BASE}/komentari.html",
-    ] + [f"{BASE}/pitanja/{q['id']:03d}.html" for q in QUESTIONS]
-    lastmod = "2026-12-03"
+    ] + [f"{BASE}/pitanja/{q['id']:03d}.html" for q in QUESTIONS] + [f"{BASE}/kurs/{i:02d}.html" for i in range(1, 8)]
+    lastmod = "2026-12-05"
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{esc(url)}</loc><lastmod>{lastmod}</lastmod></url>\n" for url in urls)
     sitemap += "</urlset>\n"
