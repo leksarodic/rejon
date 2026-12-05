@@ -235,7 +235,7 @@ def landing_page() -> str:
     <div class="course-player">
       <video id="coursePlayer" controls preload="metadata" playsinline poster="assets/video/posters/ep01.webp" width="1280" height="720">
         <source src="assets/video/ep01.mp4" type="video/mp4">
-        <track kind="captions" src="assets/video/transcripts/ep01.vtt" srclang="sr" label="Srpski" default>
+        <track kind="captions" src="assets/video/transcripts/ep01.vtt" srclang="sr" label="Srpski">
         <p>Pregledač ne podržava video. <a href="assets/video/ep01.mp4">Preuzmi epizodu</a>.</p>
       </video>
     </div>
@@ -322,7 +322,7 @@ def episode_page(ep: dict, prev_ep: dict | None, next_ep: dict | None) -> str:
   <div class="episode-video">
     <video controls preload="metadata" playsinline poster="../{ep["poster"]}" width="1280" height="720">
       <source src="../{ep["video"]}" type="video/mp4">
-      <track kind="captions" src="../{ep["captions"]}" srclang="sr" label="Srpski" default>
+      <track kind="captions" src="../{ep["captions"]}" srclang="sr" label="Srpski">
       <p>Pregledač ne podržava video. <a href="../{ep["video"]}">Preuzmi epizodu</a>.</p>
     </video>
   </div>

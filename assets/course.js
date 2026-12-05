@@ -30,7 +30,7 @@
     track.label = 'Srpski';
     track.srclang = 'sr';
     track.src = ep.captions;
-    track.default = true;
+    track.default = false;
     player.appendChild(track);
     player.load();
     meta.textContent = 'Epizoda ' + ep.num + ' · ' + ep.duration;
